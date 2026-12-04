@@ -38,16 +38,10 @@ An offline island strategy game that started as a Python/Pygame prototype and wa
 
 JavaScript · Canvas 2D · Node.js · Python/Pygame (original prototype)
 
-## What’s next
-
-**MyCircle** · Planned
-
-I’m planning MyCircle as my next zero-to-one project. I’ll start by defining the problem and testing a small, usable prototype.
-
 ## Tech stack
 
 - **AI and agents** — Python, LangGraph, DeepSeek API, Pydantic
-- **Backend and data** — Flask, SQLite, Haskell, Scotty
+- **Backend and data** — Flask, SQLite, Haskell, Scotty,MySQL
 - **Web and interactive development** — TypeScript, JavaScript, RxJS, HTML/CSS, Vite, Canvas 2D, Node.js
 - **Testing and delivery** — pytest, Vitest, Playwright, Docker, Bash/Linux, Git, GitHub Actions, GitLab CI
 - **Data analysis** — R, Shiny, dplyr, ggplot2, Quarto, Excel
