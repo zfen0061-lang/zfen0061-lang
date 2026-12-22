@@ -1,77 +1,36 @@
-# Hi, I'm Polo 👋
+# Polo · AI applications & backend engineering
 
-**Computer Science @ Monash University · AI Agent & LLM Application Developer**
+Computer Science at Monash University · Open to internships in AI engineering and software development
 
-I build practical AI applications and full-stack systems, with a focus on reliable agent workflows, retrieval quality, data integrity, and reproducible evaluation. I enjoy taking a product from problem definition through implementation, testing, and iteration.
+I build tools that help people check an answer against the evidence. In financial research, that means finding the right row in a filing. In a job search, it means tracing a skill match back to the job description and the candidate’s experience.
 
-[Portfolio source](https://github.com/zfen0061-lang/zfen0061-lang.github.io) · [Repositories](https://github.com/zfen0061-lang?tab=repositories) · [Contribution activity](https://github.com/zfen0061-lang#contributions)
+[Portfolio](https://zfen0061-lang.github.io/)  ·  [中文项目演示](https://github.com/zfen0061-lang/KnowledgeOps-AI/blob/main/docs/PORTFOLIO.zh-CN.md)  ·  [Repositories](https://github.com/zfen0061-lang?tab=repositories)
 
-## Featured AI Projects
+## Selected work
 
-### [KnowledgeOps AI](https://github.com/zfen0061-lang/KnowledgeOps-AI) — AI Financial Research & RAG Platform
+### [KnowledgeOps AI](https://github.com/zfen0061-lang/KnowledgeOps-AI) · Financial research and historical simulation
 
-A Chinese-first financial intelligence workspace for A-share and US equity research, extending the open-source [Kotaemon](https://github.com/Cinnamon/kotaemon) platform. Combines document retrieval, structured financial data, and market research in one application.
+I extended [Kotaemon](https://github.com/Cinnamon/kotaemon) with Chinese-language research for A-shares and US filings. Python handles the financial calculations, while MySQL FULLTEXT and Chroma retrieve passages for cited answers.
 
-**Published implementation**
-- SEC EDGAR filing discovery and ingestion, accession-based deduplication, structured financial observations, CNINFO A-share filings, company comparisons, and citation-linked research reports.
-- Chroma vector retrieval + MySQL FULLTEXT, reciprocal rank fusion (RRF), optional cross-encoder reranking, and experimental table-aware indexing and parent context.
-- Reproducible retrieval evaluation with candidate-rank and latency traces: V3 historical top-five evidence hits increased from **32/36 to 34/36**; both variants hit **11/24** on an independent five-issuer FinanceBench pilot.
+- **Retrieval evaluation.** Table-aware indexing and parent context improved top-five evidence hits from 32/36 to 34/36 in historical replay. Both versions scored 11/24 on a separate five-issuer pilot. [Read the evaluation](https://github.com/zfen0061-lang/KnowledgeOps-AI/blob/main/docs/EVALUATION.md)
+- **Data reliability.** I traced gaps in ETF charts to missing files and a rule that hid valid share counts whenever flows could not be estimated. I separated the two checks and verified eight fixed baskets. [See the coverage table](https://github.com/zfen0061-lang/KnowledgeOps-AI/blob/main/docs/V5.zh-CN.md)
+- **Strategy testing.** The simulator records signal and execution dates separately, applies costs and lets users inspect individual fills, drawdowns and non-overlapping holding periods. [Explore the tests](https://github.com/zfen0061-lang/KnowledgeOps-AI/blob/main/tests/test_research_checks.py)
 
-**Latest development (local, not yet published)**
-- A-share market dashboard: stock/index/ETF quotes, interactive K-line and intraday charts, watchlists, scheduled data refresh, cache and provider fallbacks.
-- Financial screening and peer comparisons, announcement digests, shareholder disclosures, and ETF share-change analysis with source attribution. The local implementation documents a fiscal-period dataset of **5,584 A-share company records**.
-- Strategy research lab: configurable factor screening, natural-language strategy drafts with structured validation, historical signal replay, portfolio simulations, benchmark comparisons, and drawdown/risk analysis; research simulations rather than live trading.
-- Python market-data tool interfaces, background synchronization, and dedicated tests for screening, risk, portfolio simulation, market history, and data providers.
+### [Job Gap Agent](https://github.com/zfen0061-lang/job-gap-agent) · Evidence-based job matching
 
-**Stack:** Python · Kotaemon · LlamaIndex · Gradio · MySQL · Chroma · SQLAlchemy · Alembic · pandas · OpenAI-compatible APIs · JavaScript · KLineChart
+A local career workspace that helps applicants compare their experience with a job description. It separates hard eligibility requirements from skills, links findings to the source text and lets users review a résumé before export.
 
-[Architecture](https://github.com/zfen0061-lang/KnowledgeOps-AI/blob/main/docs/ARCHITECTURE.md) · [Evaluation](https://github.com/zfen0061-lang/KnowledgeOps-AI/blob/main/docs/EVALUATION.md) · [Commit history](https://github.com/zfen0061-lang/KnowledgeOps-AI/commits/main/)
+I use LangGraph for resumable workflows, Pydantic for structured results and SQLite for checkpoints. A fictional profile and offline demo let reviewers try the workflow without an API key.
 
-### [Job Gap Agent](https://github.com/zfen0061-lang/job-gap-agent) — AI Career Intelligence
+[Product walkthrough](https://github.com/zfen0061-lang/job-gap-agent/blob/main/docs/v33-product.md) · [Architecture](https://github.com/zfen0061-lang/job-gap-agent/blob/main/docs/architecture-v1.0.md) · [CI runs](https://github.com/zfen0061-lang/job-gap-agent/actions)
 
-A local-first AI career workspace that connects job discovery, evidence-based candidate assessment, and tailored resume generation.
+## Backend and full-stack projects
 
-- Orchestrates multi-step workflows using LangGraph, structured Pydantic outputs, SQLite checkpointing, and offline evaluations.
-- Separates eligibility checks from skill-evidence matching; links recommendations to the original job description and verified candidate facts.
-- Maintains a directory of **473 employers, including 363 with verified recruitment entry points** (documented V2.1 coverage).
-- Supports versioned resume editing, review, DOCX/PDF export, and an offline demo without an API key.
+| Project | Engineering problem | Evidence |
+| --- | --- | --- |
+| [Certificate Admin Console](https://github.com/zfen0061-lang/certificate-admin-console) | Keep issuance, audit records and retries consistent across tenants. Four concurrent callers produced one certificate in the recorded test. | [Seven acceptance scenarios](https://github.com/zfen0061-lang/certificate-admin-console/blob/main/ai/verification.md) |
+| [FitWise](https://github.com/zfen0061-lang/FitWise) | Persist a multi-step assessment and handle conflicting edits with TypeScript, Express and PostgreSQL. | [Live demo](https://fitwise-assessment.onrender.com/) · [Tests](https://github.com/zfen0061-lang/FitWise/tree/main/tests) |
+| [Polo CopyTrade](https://github.com/zfen0061-lang/polo-copytrade) | Deduplicate public signals, persist order intents and reconcile uncertain outcomes. Live execution remains under validation. | [Implementation](https://github.com/zfen0061-lang/polo-copytrade/tree/main/backend) |
+| [Ocean Conquest](https://github.com/zfen0061-lang/ocean-conquest) | Share a JavaScript strategy game engine between browser and mini-game builds. | [Engine and gameplay](https://github.com/zfen0061-lang/ocean-conquest/tree/main/src) |
 
-**Stack:** Python · LangGraph · Flask · Pydantic · SQLite · DeepSeek API · Playwright
-
-[Architecture](https://github.com/zfen0061-lang/job-gap-agent/blob/main/docs/architecture-v1.0.md) · [Product walkthrough](https://github.com/zfen0061-lang/job-gap-agent/blob/main/docs/v33-product.md) · [Commit history](https://github.com/zfen0061-lang/job-gap-agent/commits/main/) · [CI checks](https://github.com/zfen0061-lang/job-gap-agent/actions)
-
-## Backend & Full-Stack Engineering
-
-| Project | Engineering highlights |
-| :--- | :--- |
-| **[Certificate Admin Console](https://github.com/zfen0061-lang/certificate-admin-console)** · Technical assessment | Multi-tenant data isolation, transactional idempotency, audit trails, stable CSV streaming. All 7 documented local acceptance scenarios passed, including a 100,000-row export. **FastAPI · React · TypeScript · SQLAlchemy · SQLite**. [Verification](https://github.com/zfen0061-lang/certificate-admin-console/blob/main/ai/verification.md) · [Commits](https://github.com/zfen0061-lang/certificate-admin-console/commits/main/) |
-| **[Polo CopyTrade](https://github.com/zfen0061-lang/polo-copytrade)** · Development / preview | Public signal collection, risk controls, durable order intents, uncertain-outcome reconciliation, and separate simulation and account-execution workspaces. No completed real-money execution cycle is claimed. **Python · JavaScript · SQLite · Playwright · REST APIs**. [Commits](https://github.com/zfen0061-lang/polo-copytrade/commits/main/) |
-| **[FitWise](https://github.com/zfen0061-lang/FitWise)** · Full-stack demo | Multi-step assessment, persisted sessions, optimistic concurrency control, server-side access checks, PostgreSQL transactions, and automated API/browser tests. Payment is simulated. **TypeScript · Node.js · PostgreSQL · Playwright**. [Commits](https://github.com/zfen0061-lang/FitWise/commits/main/) |
-
-## Other Projects
-
-| Project | Highlights |
-| :--- | :--- |
-| **[Ocean Conquest: Tidal Routes](https://github.com/zfen0061-lang/ocean-conquest)** | Original 2D strategy game with 200 battles, randomized maps, rival AI and a shared browser/Douyin Mini Game engine. **JavaScript · Canvas 2D · Node.js**. Web build and local runtime tests; platform review not claimed. |
-| **Polaris Quant AI** | Private early-stage research project exploring reproducible backtesting, strategy experimentation, risk review, and paper-trading architecture. |
-| **[Developer Portfolio](https://github.com/zfen0061-lang/zfen0061-lang.github.io)** | Responsive developer portfolio with static export, project case studies, dark mode and automated browser checks. **Next.js · TypeScript · Tailwind CSS · Motion**. |
-
-## Technical Toolkit
-
-| Area | Technologies & concepts |
-| :--- | :--- |
-| **Languages** | Python · C++ · TypeScript · JavaScript · R |
-| **AI & Agents** | LangGraph · LlamaIndex · DeepSeek API · OpenAI-compatible APIs · Pydantic · RAG · structured outputs · offline evals |
-| **Retrieval & Data** | Chroma · MySQL FULLTEXT · hybrid search · RRF · cross-encoder reranking · PostgreSQL · SQLite · SQLAlchemy · Alembic |
-| **Backend & Automation** | Flask · FastAPI · Node.js · REST APIs · Playwright · retries · deduplication · transactions · idempotency |
-| **Frontend** | React · Next.js · Vite · HTML/CSS · Tailwind CSS · Gradio · Canvas 2D |
-| **Testing & Delivery** | pytest · Vitest · Playwright · Docker · Git · GitHub Actions · GitLab CI · Linux/Bash |
-| **Coursework & Analysis** | Haskell · Scotty · RxJS · pandas · R Shiny · dplyr · ggplot2 · Quarto |
-
-## Current Focus
-
-- Reliable agent workflows, tool integration, and evidence-grounded generation
-- RAG retrieval evaluation, structured financial data, and citation quality
-- Robust backend services, state management, and measurable engineering quality
-
-Open to **AI Agent development, LLM application engineering, and software engineering internships**.
+**Daily tools** · Python, TypeScript, SQL, FastAPI, React, pandas, Playwright and GitHub Actions
