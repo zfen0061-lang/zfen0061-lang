@@ -8,6 +8,25 @@ I build practical AI applications and full-stack systems, with a focus on reliab
 
 ## Featured AI Projects
 
+### [KnowledgeOps AI](https://github.com/zfen0061-lang/KnowledgeOps-AI) — AI Financial Research & RAG Platform
+
+A Chinese-first financial intelligence workspace for A-share and US equity research, extending the open-source [Kotaemon](https://github.com/Cinnamon/kotaemon) platform. Combines document retrieval, structured financial data, and market research in one application.
+
+**Published implementation**
+- SEC EDGAR filing discovery and ingestion, accession-based deduplication, structured financial observations, CNINFO A-share filings, company comparisons, and citation-linked research reports.
+- Chroma vector retrieval + MySQL FULLTEXT, reciprocal rank fusion (RRF), optional cross-encoder reranking, and experimental table-aware indexing and parent context.
+- Reproducible retrieval evaluation with candidate-rank and latency traces: V3 historical top-five evidence hits increased from **32/36 to 34/36**; both variants hit **11/24** on an independent five-issuer FinanceBench pilot.
+
+**Latest development (local, not yet published)**
+- A-share market dashboard: stock/index/ETF quotes, interactive K-line and intraday charts, watchlists, scheduled data refresh, cache and provider fallbacks.
+- Financial screening and peer comparisons, announcement digests, shareholder disclosures, and ETF share-change analysis with source attribution. The local implementation documents a fiscal-period dataset of **5,584 A-share company records**.
+- Strategy research lab: configurable factor screening, natural-language strategy drafts with structured validation, historical signal replay, portfolio simulations, benchmark comparisons, and drawdown/risk analysis; research simulations rather than live trading.
+- Python market-data tool interfaces, background synchronization, and dedicated tests for screening, risk, portfolio simulation, market history, and data providers.
+
+**Stack:** Python · Kotaemon · LlamaIndex · Gradio · MySQL · Chroma · SQLAlchemy · Alembic · pandas · OpenAI-compatible APIs · JavaScript · KLineChart
+
+[Architecture](https://github.com/zfen0061-lang/KnowledgeOps-AI/blob/main/docs/ARCHITECTURE.md) · [Evaluation](https://github.com/zfen0061-lang/KnowledgeOps-AI/blob/main/docs/EVALUATION.md) · [Commit history](https://github.com/zfen0061-lang/KnowledgeOps-AI/commits/main/)
+
 ### [Job Gap Agent](https://github.com/zfen0061-lang/job-gap-agent) — AI Career Intelligence
 
 A local-first AI career workspace that connects job discovery, evidence-based candidate assessment, and tailored resume generation.
@@ -20,19 +39,6 @@ A local-first AI career workspace that connects job discovery, evidence-based ca
 **Stack:** Python · LangGraph · Flask · Pydantic · SQLite · DeepSeek API · Playwright
 
 [Architecture](https://github.com/zfen0061-lang/job-gap-agent/blob/main/docs/architecture-v1.0.md) · [Product walkthrough](https://github.com/zfen0061-lang/job-gap-agent/blob/main/docs/v33-product.md) · [Commit history](https://github.com/zfen0061-lang/job-gap-agent/commits/main/) · [CI checks](https://github.com/zfen0061-lang/job-gap-agent/actions)
-
-### [KnowledgeOps AI](https://github.com/zfen0061-lang/KnowledgeOps-AI) — Financial RAG & Research Workspace
-
-A Chinese-first A-share and US financial research application extending the open-source [Kotaemon](https://github.com/Cinnamon/kotaemon) platform.
-
-- Adds SEC EDGAR filing discovery, accession-based deduplication, structured financial observations, Chinese research workflows, and source-linked reports.
-- Integrates Chroma vector retrieval, MySQL FULLTEXT, reciprocal rank fusion (RRF), and optional cross-encoder reranking.
-- Extends retrieval evaluation with table-aware indexing, parent context, and candidate-rank/latency traces.
-- In the V3 historical replay, top-five evidence hits improved from **32/36 to 34/36**; both variants hit **11/24** on the independent five-issuer FinanceBench pilot. V3 remains experimental.
-
-**Stack:** Python · Kotaemon · LlamaIndex · Gradio · MySQL · Chroma · SQLAlchemy · Alembic · OpenAI-compatible APIs
-
-[Architecture](https://github.com/zfen0061-lang/KnowledgeOps-AI/blob/main/docs/ARCHITECTURE.md) · [Evaluation](https://github.com/zfen0061-lang/KnowledgeOps-AI/blob/main/docs/EVALUATION.md) · [Commit history](https://github.com/zfen0061-lang/KnowledgeOps-AI/commits/main/)
 
 ## Backend & Full-Stack Engineering
 
@@ -60,7 +66,7 @@ A Chinese-first A-share and US financial research application extending the open
 | **Backend & Automation** | Flask · FastAPI · Node.js · REST APIs · Playwright · retries · deduplication · transactions · idempotency |
 | **Frontend** | React · Next.js · Vite · HTML/CSS · Tailwind CSS · Gradio · Canvas 2D |
 | **Testing & Delivery** | pytest · Vitest · Playwright · Docker · Git · GitHub Actions · GitLab CI · Linux/Bash |
-| **Coursework & Analysis** | Haskell · Scotty · RxJS · R Shiny · dplyr · ggplot2 · Quarto |
+| **Coursework & Analysis** | Haskell · Scotty · RxJS · pandas · R Shiny · dplyr · ggplot2 · Quarto |
 
 ## Current Focus
 
