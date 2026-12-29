@@ -4,9 +4,9 @@
 
 我在莫纳什大学学习计算机科学，正在寻找软件工程和 AI 方向的实习。我喜欢把一个复杂的判断做成可以亲手检验的工具。比如，追溯财报里一个数字的来源，或者换一次调度权重，看看哪些请求会等得更久。
 
-**动手试一试**　[调度 3,921 个请求](https://zfen0061-lang.github.io/queueweave-llm/) · [核对财报引用](https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/#example) · [重放并发签发](https://zfen0061-lang.github.io/zh/engineering/#retries) · [查看已合并的开源修复](https://github.com/matraic/m3e/pull/222)
+**动手试一试**　[调度 3,921 个请求](https://zfen0061-lang.github.io/queueweave-llm/) · [核对财报引用](https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/#example) · [找出漏跑的 10 个测试](https://zfen0061-lang.github.io/pytest-rollcall/#zh) · [查看已合并的开源修复](https://github.com/matraic/m3e/pull/222)
 
-> [13 个项目的介绍](https://zfen0061-lang.github.io/zh/projects/)都可公开阅读。5 个仓库已公开，另外 8 个暂未开源，后续可能开放。带 🔒 的仓库仅限获授权的账号访问，其他访客可能看到 404。账本、财报和简历的交互示例使用虚构数据。
+> [14 个项目的介绍](https://zfen0061-lang.github.io/zh/projects/)都可公开阅读。6 个仓库已公开，另外 8 个暂未开源，后续可能开放。带 🔒 的仓库仅限获授权的账号访问，其他访客可能看到 404。账本、财报和简历的交互示例使用虚构数据。
 
 ## 重点项目
 
@@ -88,6 +88,7 @@ React 19 编辑器通过 FastAPI 保存到 PostgreSQL 17。每次修订追加一
 
 | 项目与技术栈 | 应用场景和工程验证 | 仓库 |
 | --- | --- | --- |
+| [pytest-rollcall 测试遗漏检查](https://zfen0061-lang.github.io/zh/projects/pytest-rollcall/)<br>Python · pytest · xdist | [两轮各通过 60 项](https://zfen0061-lang.github.io/pytest-rollcall/#zh)，去重后只覆盖了 100 项里的 90 项。按 ID 补跑遗漏并识别过期结果。两个真实 Python 包的 **186 项结果**与独立全量执行逐项一致。 | [代码](https://github.com/zfen0061-lang/pytest-rollcall) |
 | [多租户证书管理控制台](https://zfen0061-lang.github.io/zh/projects/certificate-admin-console/)<br>FastAPI · React · SQLAlchemy Core | [模拟重复签发](https://zfen0061-lang.github.io/zh/engineering/#retries)。四个请求并发到达，重试、重启回放后仍只有一张证书和一条审计。两次 10 万行 CSV 导出逐字节一致。 | [代码](https://github.com/zfen0061-lang/certificate-admin-console) |
 | [FitWise 生活计划](https://zfen0061-lang.github.io/zh/projects/fitwise/)<br>PostgreSQL · TypeScript · Express 5 | [从上次进度继续测评](https://fitwise-assessment.onrender.com/)，生成七日计划。事务内行锁和版本检查防止旧标签页覆盖新答案，重复提交同样内容不增加版本。 | [代码](https://github.com/zfen0061-lang/FitWise) |
 | [乡野集 · 农产品电商](https://zfen0061-lang.github.io/zh/projects/xiangye-platform/)<br>Java · Spring Boot · Vue 3 | 多人抢最后一件库存时防止超卖，多件商品有一件不足时整单回滚。12 项后端测试覆盖库存、角色隔离与订单流转。 | [🔒 私有](https://github.com/zfen0061-lang/xiangye-platform) |
