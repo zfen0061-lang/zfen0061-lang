@@ -2,6 +2,16 @@
 
 [English](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/README.md) · [GitHub 主页](https://github.com/zfen0061-lang)
 
+## 只用键盘，如何读完长对话框？
+
+[M3E 用户反馈](https://github.com/matraic/m3e/issues/219) · [已合并的 PR #222](https://github.com/matraic/m3e/pull/222) · [主分支提交](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [维护者反馈](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935)
+
+原版按 Tab 可以到达页脚按钮，焦点却进不了可滚动的正文区。继续按 PageDown 也读不到下面的内容。
+
+修复后，只有正文溢出且内部没有其他可用的 Tab 停靠点时，正文区才加入 Tab 顺序。插入链接、改变尺寸或替换正文时，组件会重新判断。这样既能用键盘滚动长文，也能避免短消息多出一次按键。
+
+两个新增场景在原版均失败。修复后，Chromium 的 **42 个对话框场景全部通过**。其中一个测试会依次发送 Tab 和 PageDown，检查正文是否真的滚动。此次浏览器验证限于 Chromium。
+
 ## 数据更新时，用户正在编辑的内容怎么办？
 
 [Apache ECharts 用户反馈](https://github.com/apache/echarts/issues/12594) · [提交的修复与评审记录](https://github.com/apache/echarts/pull/22125) · [5 个回归测试](https://github.com/zfen0061-lang/echarts/blob/e3f858e966e711b2250d1781b664445aa2c333e4/test/ut/spec/component/toolbox/dataView.test.ts)
@@ -49,4 +59,4 @@ python -m scripts.benchmark_retrieval --top-k 3
 
 在 [FitWise](https://github.com/zfen0061-lang/FitWise) 中，我处理了另一类重复写入。用户从旧页面提交的修改如果和新版本冲突，服务端会返回 HTTP 409。相同内容的重试不会增加版本号。[查看接口和浏览器测试](https://github.com/zfen0061-lang/FitWise/tree/main/tests)
 
-两份开源提交均使用了 OpenAI Codex 辅助开发。合并与评审状态以对应 PR 为准。
+以上开源提交均使用了 OpenAI Codex 辅助开发与测试。合并与评审状态以对应 PR 为准。

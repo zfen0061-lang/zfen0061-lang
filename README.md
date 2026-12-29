@@ -6,6 +6,12 @@ I build retrieval tools that show where an answer came from and backend services
 
 ## Open source
 
+### [M3E · Merged PR #222](https://github.com/matraic/m3e/pull/222) &nbsp; / &nbsp; TypeScript · Accessibility
+
+Keyboard users could reach the footer of a long dialog but had no way to scroll the message. The fix adds a tab stop when text overflows and the message has no other tabbable elements. Both new scenarios failed on the original build. **All 42 Chromium dialog scenarios passed** with the fix, including Tab and PageDown.
+
+[User report](https://github.com/matraic/m3e/issues/219) · [Commit on main](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [Maintainer feedback](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) · [Contributors](https://github.com/matraic/m3e/graphs/contributors)
+
 ### [Apache ECharts · PR #22125](https://github.com/apache/echarts/pull/22125) &nbsp; / &nbsp; TypeScript
 
 A chart updated from 10 to 20 while its open data view still showed 10. I submitted a fix that refreshes the existing editor and preserves unsaved edits. Three of the five new tests failed on the original code. **All five passed with the patch.**
@@ -17,6 +23,8 @@ A chart updated from 10 to 20 while its open data view still showed 10. I submit
 I submitted an offline retrieval benchmark with eight questions over nine synthetic pages. The first result was relevant for every query, yet one comparison needed a second page ranked fourth. That left **Recall@3 at 93.75%** even with MRR@3 of 1.00. A community member reproduced the results on Linux.
 
 [Benchmark](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/benchmark_retrieval.py) · [Questions and labels](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/retrieval_cases.json) · [Linux reproduction](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8189896328)
+
+OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+is%3Amerged&type=pullrequests)
 
 ## Selected projects
 
