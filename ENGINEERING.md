@@ -24,7 +24,7 @@ OpenAI Codex assisted with the code and tests for these contributions. [View mer
 
 ## Application verification
 
-**[Certificate Admin Console](https://github.com/zfen0061-lang/certificate-admin-console)** · FastAPI, React, SQLite
+**[Certificate Admin Console](https://github.com/zfen0061-lang/certificate-admin-console)** · FastAPI, React, SQLAlchemy Core
 
 Four simultaneous requests, a retry and a replay after restart produced one certificate and one issuance audit entry. Two exports of 100,000 rows matched byte for byte. [Acceptance results](https://github.com/zfen0061-lang/certificate-admin-console/blob/main/ai/verification.md)
 

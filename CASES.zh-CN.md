@@ -1,67 +1,144 @@
 # Polo 的项目与工程笔记
 
-[English](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/README.md) · [中文作品集](https://zfen0061-lang.github.io/zh/) · [开源贡献](https://zfen0061-lang.github.io/zh/open-source/) · [交互式技术笔记](https://zfen0061-lang.github.io/zh/engineering/) · [GitHub 主页](https://github.com/zfen0061-lang)
+[English](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/README.md) · [中文作品集](https://zfen0061-lang.github.io/zh/) · [技术栈与实践](https://zfen0061-lang.github.io/zh/about/) · [开源贡献](https://zfen0061-lang.github.io/zh/open-source/) · [GitHub 主页](https://github.com/zfen0061-lang)
 
-我在莫纳什大学学习计算机科学，正在寻找软件工程和 AI 方向的实习。最近做的几个项目都涉及一个具体问题。系统给出结果后，使用者怎样回到原始材料，判断这个结果是否可靠？
+我在莫纳什大学学习计算机科学，正在寻找软件工程和 AI 方向的实习。我喜欢把一个复杂的判断做成可以亲手检验的工具。比如，追溯财报里一个数字的来源，或者换一次调度权重，看看哪些请求会等得更久。
 
-> **所有项目名都能点开阅读。** 部分项目暂未开源，后续可能开放。带 🔒 的仓库地址仅限已获授权的账号访问，其他访客可能看到 GitHub 的 404 页面。以下三个交互示例使用虚构数据，不会访问私有系统。
+**动手试一试**　[调度 3,921 个请求](https://zfen0061-lang.github.io/queueweave-llm/) · [核对财报引用](https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/#example) · [找出漏跑的 10 个测试](https://zfen0061-lang.github.io/pytest-rollcall/#zh) · [查看已合并的开源修复](https://github.com/matraic/m3e/pull/222)
 
-## 最近在做什么
+> [14 个项目的介绍](https://zfen0061-lang.github.io/zh/projects/)都可公开阅读。6 个仓库已公开，另外 8 个暂未开源，后续可能开放。带 🔒 的仓库仅限获授权的账号访问，其他访客可能看到 404。账本、财报和简历的交互示例使用虚构数据。
 
-### [QuantLab 量化实验室](https://zfen0061-lang.github.io/zh/projects/quantlab/)
+## 重点项目
 
-**Python · JavaScript · SQLite · DuckDB**　[模拟账本示例](https://zfen0061-lang.github.io/zh/projects/quantlab/#example) · [🔒 QuantLab](https://github.com/zfen0061-lang/QuantLab)
+### [QuantLab 量化实验室 · 时点回测与模型验证](https://zfen0061-lang.github.io/zh/projects/quantlab/)
 
-<a href="https://zfen0061-lang.github.io/zh/projects/quantlab/#example"><img align="right" width="24%" src="./art/quantlab.svg" alt="查看交互示例"></a>
+<a href="https://zfen0061-lang.github.io/zh/projects/quantlab/#example"><img align="right" width="22%" src="./art/quantlab.svg" alt="试着核对三天的模拟账本"></a>
 
-一天没有发生任何成交，为什么收盘时的账户总额变了？我把交易判断、模拟成交、持仓估值和现金变动分开记录。可以从某一天的余额往前查，看到当时有哪些持仓、哪些委托成交了，哪些因为条件不满足而留在记录里。
+**Python · DuckDB · Parquet · LightGBM · Optuna**
 
-研究假设经过人工核对后才能保存。修改条件会生成新版本，已冻结的版本能继续用后续日期的行情做前瞻观察。实验室目前只做研究和模拟，没有连接券商。
+**拿掉当时还不知道的数据，过去的选择会变吗？** 在量化实验室里，用自然语言写下假设，检查解析出的条件，再用 DuckDB 读取 Parquet 行情。训练 LightGBM 和用 Optuna 搜索参数时，系统按决策日期限制训练样本。冻结一个版本后，还能用后续日期继续做模拟观察。
 
-### [Job Gap Agent 求职助手](https://zfen0061-lang.github.io/zh/projects/job-gap-agent/)
+我做了两种独立核对。第一种扰动当时还不可知的结果，重新训练和搜索，**10,944 份历史名单保持一致**。第二种把回测提前截断，再检查重叠时段。456 份账本里的 220,704 次日终估值和 99,829 笔模拟委托逐项一致。两组数字只反映这些检查的结果。实验室没有接入券商。
 
-**Flask · LangGraph · Pydantic · SQLite**　[核对三条岗位要求](https://zfen0061-lang.github.io/zh/projects/job-gap-agent/#example) · [🔒 job-gap-agent](https://github.com/zfen0061-lang/job-gap-agent)
+[试着核对三天的模拟账本](https://zfen0061-lang.github.io/zh/projects/quantlab/#example) &nbsp; · &nbsp; [🔒 QuantLab](https://github.com/zfen0061-lang/QuantLab)
 
-<a href="https://zfen0061-lang.github.io/zh/projects/job-gap-agent/#example"><img align="right" width="24%" src="./art/job-gap-agent.svg" alt="查看交互示例"></a>
+### [KnowledgeOps AI · 跨语言财报问答与证据检索](https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/)
 
-团队的项目使用了 PostgreSQL，能否在个人简历上写自己负责数据库？工作台把岗位原文、本人确认的经历和建议改写放在一起，让人能看清职责范围。证据不足时先追问，改稿时可以逐条采纳或拒绝。
+<a href="https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/#example"><img align="right" width="22%" src="./art/knowledgeops-ai.svg" alt="回查一个单季数字的两份来源"></a>
 
-同一个人可以保留多份岗位简历。回看旧版时，仍能找到对应的岗位要求和经历依据。内置示例可以离线体验，使用虚构档案。
+**MySQL 8.4 · Chroma · LlamaIndex · SQLAlchemy · FastEmbed**
 
-### [KnowledgeOps AI 财报检索与 RAG](https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/)
+**财报只披露了累计现金流，问单季数字时，该引用哪一份？** 我在 Kotaemon 基础上接入 A 股公告与美股 SEC EDGAR，支持同一市场最多四家公司对齐报告期。用中文提问后，可以查到英文原文。遇到累计值相减才能得到的单季数字，界面标明推算过程，保留两份报告。
 
-**Python · Chroma · MySQL · 混合检索**　[追溯单季数字](https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/#example) · [🔒 KnowledgeOps-AI](https://github.com/zfen0061-lang/KnowledgeOps-AI)
+MySQL 全文检索和 Chroma 语义检索分别找候选，用 RRF 融合排名，再按需交给 Cross-Encoder 重排。**两轮 MySQL 8.4 迁移**都核对了五份 SEC 文件中的 7,636 条索引关系、3,818 个文本块和 1,751 条财务事实，复用已有向量。加入表格证据后，历史题集前五条命中从 32/36 升到 34/36。换到另五家公司，两版同为 11/24，仍需继续优化。
 
-<a href="https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/#example"><img align="right" width="24%" src="./art/knowledgeops-ai.svg" alt="查看交互示例"></a>
+[回查一个单季数字的两份来源](https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/#example) &nbsp; · &nbsp; [🔒 KnowledgeOps-AI](https://github.com/zfen0061-lang/KnowledgeOps-AI)
 
-我在 Kotaemon 基础上开发了财报研究工作台。用户可以把同一市场的同行放在同一报告期比较，从利润表查到现金流量表，再通过引用回到原文。只有累计披露值时，用两期差额推算单季，并保留两份材料供核查。
+### [镜序 FrameCue · 智能选题与一键成片](https://zfen0061-lang.github.io/zh/projects/framecue-studio/)
 
-检索时分别使用 Chroma 语义检索和 MySQL 全文检索，融合两组排序。加入表格识别后，历史回放里前五条结果命中证据的题数从 32/36 提高到 34/36。换用另外五家公司的 24 道试题，两版均为 11/24。这次改进能否推广到其他公司，还需要更多样本。
+<a href="https://zfen0061-lang.github.io/zh/projects/framecue-studio/#case"><img align="right" width="22%" src="./art/framecue-studio.svg" alt="了解从选题到导出的工作流程"></a>
 
-## 可以直接体验或运行的项目
+**Python · Flask · FFmpeg · Pillow · JavaScript**
 
-| 项目与技术栈 | 具体做了什么 | 公开仓库 |
+**有几张照片，想介绍一件产品，却不知道从哪句开场、怎么排镜头。** 选 1–10 张自己的照片，写下受众、场景和想传达的事实。配置大模型后可以辅助起草口播与分镜，也可以直接用自己的原稿。镜序自动排镜、配字幕，在人声出现时压低背景音乐。想换掉一句台词，可以锁定满意的镜头，只改这一句。
+
+**选题库收录 5,517 条公开作品索引**，其中 B 站 2,545 条、抖音 2,289 条、小红书 683 条。可以按行业、关键词和发布时间筛选，比较同类内容在各自平台的表现，再把选题拆成开场、主体和结尾。库里保留来源链接与可用互动数据，原视频留在原平台。
+
+纯文字模式按阅读量安排 15–60 秒节奏。照片和文字剪辑都能在本机完成，一次导出 MP4、封面、独立字幕和发布文案。云端生成式视频接入仍在验证。
+
+[了解从选题到导出的工作流程](https://zfen0061-lang.github.io/zh/projects/framecue-studio/#case) &nbsp; · &nbsp; [🔒 FrameCue-Studio](https://github.com/zfen0061-lang/FrameCue-Studio)
+
+### [QueueWeave LLM · 可交互的推理调度实验](https://zfen0061-lang.github.io/zh/projects/queueweave-llm/)
+
+<a href="https://zfen0061-lang.github.io/queueweave-llm/"><img align="right" width="22%" src="./art/queueweave-llm.svg" alt="在浏览器调节权重并重放"></a>
+
+**Go · WebAssembly · Server-Sent Events**
+
+**首个输出更快了，谁付出了代价？** 我把同一套 Go 调度器编译为 WebAssembly，让访客在浏览器里重放 3,921 个请求，给聊天与代码任务分配权重。输入采用公开 Azure 记录的到达时间与词元数，服务耗时由公式模拟。
+
+在后续验证窗口，选定权重比先进先出多达标 **457 次**，同时多拒绝 108 次，完成请求的首个输出耗时 P95 从 4,215 毫秒增至 9,019 毫秒。另用本机 SSE 服务验证慢客户端、取消与过载。
+
+[在浏览器调节权重并重放](https://zfen0061-lang.github.io/queueweave-llm/) &nbsp; · &nbsp; [查看代码](https://github.com/zfen0061-lang/queueweave-llm)
+
+### [Job Gap Agent · 岗位发现、定制简历与模拟面试](https://zfen0061-lang.github.io/zh/projects/job-gap-agent/)
+
+<a href="https://zfen0061-lang.github.io/zh/projects/job-gap-agent/#example"><img align="right" width="22%" src="./art/job-gap-agent.svg" alt="逐条核对岗位与经历"></a>
+
+**LangGraph · Pydantic · Flask · Playwright · Chrome Extension**
+
+**同一个项目写进不同岗位的简历，哪些能力有证据，哪些还要补？** 一次北森招聘采样覆盖 **515 个企业门户、8,715 条去重职位标题**。标题只作为找岗线索。拿到职位正文后，系统从技能、项目、专业、硬性资格、偏好和迁移能力六个维度对照本人经历，改写建议保留原文依据。
+
+10 个 LangGraph 节点保存检查点和输入指纹，避免恢复任务时串用另一份简历。支持导出 PDF 和 Word，提供八类模拟面试和逐题追问。BOSS 直聘一键投递入口负责打开专用浏览器和扩展。由本人登录、选岗、预览招呼语并确认沟通，不自动附加简历。登录后的流程在模拟会话中验证。
+
+[逐条核对岗位与经历](https://zfen0061-lang.github.io/zh/projects/job-gap-agent/#example) &nbsp; · &nbsp; [🔒 job-gap-agent](https://github.com/zfen0061-lang/job-gap-agent)
+
+### [灵帧 FrameFlow · 本地配音、精细剪辑与版本管理](https://zfen0061-lang.github.io/zh/projects/frameflow-studio/)
+
+<a href="https://zfen0061-lang.github.io/zh/projects/frameflow-studio/#case"><img align="right" width="22%" src="./art/frameflow-studio.svg" alt="了解版本锁定与任务恢复"></a>
+
+**FastAPI · PostgreSQL 17 · React 19 · Qwen3-4B · Kokoro**
+
+**改一句旁白，能不能保留已录好的声音和正在导出的那一版？** 灵帧用本地千问起草台词，用 Kokoro 做中文配音。每个 5 秒镜头给人声预留 4.55 秒。系统标出超时的句子，允许单独改稿、试听和重配，其余已锁定的镜头保持原样。
+
+React 19 编辑器通过 FastAPI 保存到 PostgreSQL 17。每次修订追加一份 JSONB 记录，渲染任务绑定提交时的版本。工作进程用行锁领取任务，重启后可接续排队工作。**本地验收通过 71 项测试**，并验证了四镜 20 秒短片。
+
+[了解版本锁定与任务恢复](https://zfen0061-lang.github.io/zh/projects/frameflow-studio/#case) &nbsp; · &nbsp; [🔒 FrameFlow-Studio](https://github.com/zfen0061-lang/FrameFlow-Studio)
+
+## 更多项目
+
+| 项目与技术栈 | 应用场景和工程验证 | 仓库 |
 | --- | --- | --- |
-| [QueueWeave LLM](https://zfen0061-lang.github.io/zh/projects/queueweave-llm/)<br>Go · WebAssembly · SSE | [回放 3,921 个请求](https://zfen0061-lang.github.io/queueweave-llm/)，比较调度策略。选定权重比 FIFO 多达标 457 次，同时多拒绝 108 次。服务耗时由公式模拟。 | [代码](https://github.com/zfen0061-lang/queueweave-llm) |
-| [证书管理控制台](https://zfen0061-lang.github.io/zh/projects/certificate-admin-console/)<br>FastAPI · React · SQLite | [重放同一请求](https://zfen0061-lang.github.io/zh/engineering/#retries)，观察多个并发请求、重试和重启回放如何只产生一张证书和一条签发审计。 | [代码](https://github.com/zfen0061-lang/certificate-admin-console) |
-| [镜序 FrameCue](https://zfen0061-lang.github.io/zh/projects/framecue-studio/)<br>Python · JavaScript · FFmpeg | 用照片起稿、核对口播、逐镜调整时长，最后在本机导出 MP4。 | [代码](https://github.com/zfen0061-lang/FrameCue-Studio) |
-| [FitWise](https://zfen0061-lang.github.io/zh/projects/fitwise/)<br>TypeScript · Express · PostgreSQL | [体验多步测评](https://fitwise-assessment.onrender.com/)，刷新后继续，提交时处理版本冲突，跟踪七日计划。 | [代码](https://github.com/zfen0061-lang/FitWise) |
-| [海岛战争 · 潮汐航线](https://zfen0061-lang.github.io/zh/projects/ocean-conquest/)<br>JavaScript · Canvas | [在浏览器里试玩](https://zfen0061-lang.github.io/play/ocean-conquest/)。四片海域、200 场战役，浏览器和抖音小游戏共用战斗逻辑。 | [代码](https://github.com/zfen0061-lang/ocean-conquest) |
-| [Polo CopyTrade](https://zfen0061-lang.github.io/zh/projects/polo-copytrade/)<br>Python · SQLite · Playwright | 持久化委托意图，核对超时、重试和重启后的状态。已记录的是模拟资金验证。 | [代码](https://github.com/zfen0061-lang/polo-copytrade) |
+| [pytest-rollcall 测试遗漏检查](https://zfen0061-lang.github.io/zh/projects/pytest-rollcall/)<br>Python · pytest · xdist | [两轮各通过 60 项](https://zfen0061-lang.github.io/pytest-rollcall/#zh)，去重后只覆盖了 100 项里的 90 项。按 ID 补跑遗漏并识别过期结果。两个真实 Python 包的 **186 项结果**与独立全量执行逐项一致。 | [代码](https://github.com/zfen0061-lang/pytest-rollcall) |
+| [多租户证书管理控制台](https://zfen0061-lang.github.io/zh/projects/certificate-admin-console/)<br>FastAPI · React · SQLAlchemy Core | [模拟重复签发](https://zfen0061-lang.github.io/zh/engineering/#retries)。四个请求并发到达，重试、重启回放后仍只有一张证书和一条审计。两次 10 万行 CSV 导出逐字节一致。 | [代码](https://github.com/zfen0061-lang/certificate-admin-console) |
+| [FitWise 生活计划](https://zfen0061-lang.github.io/zh/projects/fitwise/)<br>PostgreSQL · TypeScript · Express 5 | [从上次进度继续测评](https://fitwise-assessment.onrender.com/)，生成七日计划。事务内行锁和版本检查防止旧标签页覆盖新答案，重复提交同样内容不增加版本。 | [代码](https://github.com/zfen0061-lang/FitWise) |
+| [乡野集 · 农产品电商](https://zfen0061-lang.github.io/zh/projects/xiangye-platform/)<br>Java · Spring Boot · Vue 3 | 多人抢最后一件库存时防止超卖，多件商品有一件不足时整单回滚。12 项后端测试覆盖库存、角色隔离与订单流转。 | [🔒 私有](https://github.com/zfen0061-lang/xiangye-platform) |
+| [海岛战争 · 潮汐航线](https://zfen0061-lang.github.io/zh/projects/ocean-conquest/)<br>Canvas · JavaScript · Node.js | [浏览器试玩](https://zfen0061-lang.github.io/play/ocean-conquest/)。四片海域、200 场战役，浏览器和抖音小游戏共用战斗逻辑，扩充地图后保留前 40 关的存档编号。 | [代码](https://github.com/zfen0061-lang/ocean-conquest) |
+| [极光创作台 Aurora](https://zfen0061-lang.github.io/zh/projects/aurora-creator-studio/)<br>Canvas 2D · Web Audio · MediaRecorder | 小商家用 1–3 张照片在浏览器里一键成片。可对照五种叙事模板，加入自己的录音，录制 720 × 1280 竖屏宣传片。 | [🔒 私有](https://github.com/zfen0061-lang/aurora-creator-studio) |
+| [Polo CopyTrade](https://zfen0061-lang.github.io/zh/projects/polo-copytrade/)<br>Python · Playwright · Futures API | 请求超时后先核对委托状态，降低重复发送风险。[模拟资金验证](https://github.com/zfen0061-lang/polo-copytrade/blob/main/docs/DEMO_VERIFICATION.md)覆盖四笔委托和一次撤单状态恢复。 | [代码](https://github.com/zfen0061-lang/polo-copytrade) |
+| [熬鹰 · 活动提醒](https://zfen0061-lang.github.io/zh/projects/aoying-monitor/)<br>Python · Playwright · SMTP | 区分同一秒出现的相似记录，避免把历史补页当成新活动。重启后恢复未发送的通知，监控与模拟模块合计通过 17 项离线测试。 | [🔒 私有](https://github.com/zfen0061-lang/aoying-monitor) |
 
-## 其他私有项目
+## 开源贡献
 
-| 公开介绍 | 工程重点 | 仓库地址 |
-| --- | --- | --- |
-| [灵帧 FrameFlow](https://zfen0061-lang.github.io/zh/projects/frameflow-studio/)<br>Python · TypeScript · PostgreSQL | 单镜头重做、配音时长约束、修订锁定和渲染恢复。 | [🔒 私有](https://github.com/zfen0061-lang/FrameFlow-Studio) |
-| [乡野集](https://zfen0061-lang.github.io/zh/projects/xiangye-platform/)<br>Java · Spring Boot · Vue 3 | 处理多角色订单、最后一件库存的并发争抢和整单回滚。12 项后端测试通过。 | [🔒 私有](https://github.com/zfen0061-lang/xiangye-platform) |
-| [熬鹰 · 活动提醒](https://zfen0061-lang.github.io/zh/projects/aoying-monitor/)<br>Python · Playwright · SQLite | 跨重启识别重复事件、区分同秒记录、恢复未送达的通知。17 项离线测试通过。 | [🔒 私有](https://github.com/zfen0061-lang/aoying-monitor) |
-| [极光创作台 Aurora](https://zfen0061-lang.github.io/zh/projects/aurora-creator-studio/)<br>JavaScript · MediaRecorder | 在浏览器内用少量照片、口播和不同叙事模板预览并录制竖屏短片。 | [🔒 私有](https://github.com/zfen0061-lang/aurora-creator-studio) |
-| [Polaris Quant AI 北极星](https://zfen0061-lang.github.io/zh/projects/polaris-quant-ai/)<br>Python · pytest · Ruff | 设计阶段。已有基础包与模拟研究工作流的验收计划，交易引擎尚未实现。 | [🔒 私有](https://github.com/zfen0061-lang/Polaris-Quant-AI) |
+这里收录了 **24 个向其他开源项目提交的 PR**。星数属于对应的上游仓库。星数和状态记录于 2026-12-30，点 PR 可查看最新评审与代码差异。
 
-## 开源补丁与工程验证
+| 上游与 PR | 上游星数 | 我解决的问题 |
+| --- | ---: | --- |
+| [M3E #222](https://github.com/matraic/m3e/pull/222)<br>**已合并** | ★&nbsp;381 | 恢复键盘滚动长弹窗正文的能力。新增的两个场景在原版失败，修复后 Chromium 弹窗测试 **42/42** 通过。[合并提交](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [维护者反馈](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) |
+| [REA #26551](https://github.com/morluto/rea/pull/26551)<br>未合并 | ★&nbsp;515,470 | 修复语言提示条遮挡页脚焦点的问题，在 320 × 540 的窗口下放大文字到 125% 复测键盘导航。 |
+| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>未合并 | ★&nbsp;222,763 | 允许同一主机上的多个工作区共用 Git 并发上限，复用成功获取的目录列表，保留原有默认行为。 |
+| [Apache ECharts #22125](https://github.com/apache/echarts/pull/22125)<br>未合并 | ★&nbsp;68,113 | 刷新数据视图的同时保留未提交编辑。5 个回归测试在原版失败 3 项，补丁版全部通过。[体验编辑器](https://zfen0061-lang.github.io/zh/engineering/#editor) |
+| [pyparsing #831](https://github.com/pyparsing/pyparsing/pull/831)<br>未合并 | ★&nbsp;2,498 | 减少语法子树重复复制。80 层嵌套用例中，词项复制调用从 3,320 次降到 81 次。 |
+| [Editor.js #3125](https://github.com/codex-team/editor.js/pull/3125)<br>未合并 | ★&nbsp;32,032 | 跳过隐藏输入框，用第一个实际显示的控件定位工具栏。两个新增场景复现原版问题，修复后 11 项 Cypress 测试通过。 |
+| [PaperMindAI #44](https://github.com/sat-06/PaperMindAI/pull/44)<br>未合并 | ★&nbsp;2 | 8 个合成问题中，平均倒数排名为 1，取前三条证据的召回率只有 93.75%。[调整检索深度](https://zfen0061-lang.github.io/zh/engineering/#retrieval) · [Linux 复现](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8189896328) |
 
-[浏览全部贡献](https://zfen0061-lang.github.io/zh/open-source/) · [试用三个交互示例](https://zfen0061-lang.github.io/zh/engineering/) · [英文验证记录](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/ENGINEERING.md)
+<details>
+<summary>展开其余 17 个上游补丁</summary>
+
+| 上游与 PR | 上游星数 | 我解决的问题 |
+| --- | ---: | --- |
+| [MDX #2723](https://github.com/mdx-js/mdx/pull/2723)<br>未合并 | ★&nbsp;19,918 | 编译为函数体时，把 recma 插件追加的导出也纳入最终结果。 |
+| [Spotify Luigi #3559](https://github.com/spotify/luigi/pull/3559)<br>未合并 | ★&nbsp;18,813 | Windows 本地目标使用 Python 流式 gzip，同时保留原子写入语义。 |
+| [Chartist #1571](https://github.com/chartist-js/chartist/pull/1571)<br>未合并 | ★&nbsp;13,471 | 为柱状图增加可设置的基线，展示正数低于目标时的差额。 |
+| [AntV G2 #8653](https://github.com/antvis/G2/pull/8653)<br>未合并 | ★&nbsp;12,700 | 柱宽受限时，让堆叠柱之间的连接线贴合实际渲染边缘。 |
+| [Prompt Toolkit #2230](https://github.com/prompt-toolkit/python-prompt-toolkit/pull/2230)<br>未合并 | ★&nbsp;10,647 | 路径补全可选追加本机目录分隔符，避免重复斜杠。 |
+| [Sphinx #15046](https://github.com/sphinx-doc/sphinx/pull/15046)<br>未合并 | ★&nbsp;8,132 | 从书名生成 EPUB 默认文件名时，保留中文等 Unicode 字母和数字。 |
+| [AlaSQL #3407](https://github.com/AlaSQL/alasql/pull/3407)<br>未合并 | ★&nbsp;7,304 | 保留索引创建时绑定的参数，使后续插入和已有行使用同一套键值。 |
+| [Choices.js #1523](https://github.com/Choices-js/Choices/pull/1523)<br>未合并 | ★&nbsp;6,816 | 多选搜索控件将删除按钮放到列表选项之外，改善辅助技术下的交互。 |
+| [Chrono #760](https://github.com/wanasit/chrono/pull/760)<br>未合并 | ★&nbsp;5,312 | 解析英语中的 “Monday after next”，并正确合并后面的时间。 |
+| [autopep8 #888](https://github.com/hhatto/autopep8/pull/888)<br>未合并 | ★&nbsp;4,654 | 选区覆盖整份文件时执行全局修复，局部选区仍限制修改范围。 |
+| [taze #362](https://github.com/made-in-common/taze/pull/362)<br>未合并 | ★&nbsp;4,315 | 支持按名称排除 pnpm、Yarn 与 Bun 工作区的依赖目录。 |
+| [spartan #2007](https://github.com/spartan-ng/spartan/pull/2007)<br>未合并 | ★&nbsp;3,039 | 让组合框选项跟随父控件的禁用状态。 |
+| [Django Tables 2 #1078](https://github.com/jieter/django-tables2/pull/1078)<br>未合并 | ★&nbsp;2,005 | 允许表格和列为表头排序链接设置自定义 HTML 属性。 |
+| [Django REST JSON:API #1375](https://github.com/django-json-api/django-rest-framework-json-api/pull/1375)<br>未合并 | ★&nbsp;1,254 | 把序列化得到的 StringRelatedField 值用作关联标识，省去重复查询。 |
+| [Advanced Camera Card #3043](https://github.com/dermotduffy/advanced-camera-card/pull/3043)<br>未合并 | ★&nbsp;1,253 | 调整媒体筛选下拉层，让较矮抽屉外的最后一个选项仍可点击。 |
+| [Optimus UI #2664](https://github.com/openng-org/optimus-ui/pull/2664)<br>未合并 | ★&nbsp;878 | 从正确的起始边计算从右向左界面的浮层位置，防止面板越界。 |
+| [Frictionless #1918](https://github.com/frictionlessdata/frictionless-py/pull/1918)<br>未合并 | ★&nbsp;870 | 读写日期字段时保留 0001 等四位年份，避免写回后丢失前导零。 |
+
+</details>
+
+[按方向浏览贡献](https://zfen0061-lang.github.io/zh/open-source/) · [技术笔记与交互示例](https://zfen0061-lang.github.io/zh/engineering/) · [英文验收记录](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/ENGINEERING.md)
+
+## 从问题到验证
 
 ### 只用键盘，如何读完长对话框？
 
@@ -95,7 +172,7 @@
 
 [PaperMindAI 需求](https://github.com/sat-06/PaperMindAI/issues/21) · [提交的评测工具](https://github.com/sat-06/PaperMindAI/pull/44) · [标注数据](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/retrieval_cases.json) · [测试](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/tests/test_benchmark_retrieval.py)
 
-我用 3 篇虚构的交通研究、9 页材料和 8 个问题验证检索链路。其中 2 题需要来自不同研究的证据。[脚本](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/benchmark_retrieval.py)使用项目已有的切分与查询逻辑、本地 ONNX 嵌入、内存 SQLite 和 FAISS。准备好依赖与模型之后，可在 `backend/` 下离线复现。
+我用 3 篇虚构的交通研究、9 页材料和 8 个问题验证检索链路。其中 2 题需要来自不同研究的证据。[脚本](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/benchmark_retrieval.py)使用项目已有的切分与查询逻辑、本地 ONNX 嵌入和 FAISS。准备好依赖与模型之后，可在 `backend/` 下离线复现。
 
 ```sh
 python -m scripts.benchmark_retrieval --top-k 3
