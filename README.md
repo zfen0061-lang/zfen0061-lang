@@ -92,11 +92,11 @@ I study **Computer Science at Monash University** and I’m looking for software
 | Upstream PR | Repo stars | What I worked on |
 | --- | ---: | --- |
 | [M3E #222](https://github.com/matraic/m3e/pull/222)<br>**Merged** | ★&nbsp;381 | Restored keyboard access to long dialogs. Two new regression tests failed on the original build. **42/42** Chromium dialog scenarios passed after the fix. [Merged commit](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [Maintainer feedback](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) |
-| [REA #26551](https://github.com/morluto/rea/pull/26551)<br>Open PR | ★&nbsp;515,461 | Keep focused footer links visible under the language prompt on small screens. Checked at 320 × 540 with text at 125%. |
-| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>Open PR | ★&nbsp;222,753 | Let busy hosts cap concurrent Git jobs across workspaces and reuse successful directory listings. Keep the existing defaults. |
+| [REA #26551](https://github.com/morluto/rea/pull/26551)<br>Open PR | ★&nbsp;515,470 | Keep focused footer links visible under the language prompt on small screens. Checked at 320 × 540 with text at 125%. |
+| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>Open PR | ★&nbsp;222,763 | Let busy hosts cap concurrent Git jobs across workspaces and reuse successful directory listings. Keep the existing defaults. |
 | [Apache ECharts #22125](https://github.com/apache/echarts/pull/22125)<br>Open PR | ★&nbsp;68,113 | Refresh a chart’s open data view without losing unsaved edits. [Try it](https://zfen0061-lang.github.io/engineering/#editor) · [Five regression tests](https://github.com/zfen0061-lang/echarts/blob/e3f858e966e711b2250d1781b664445aa2c333e4/test/ut/spec/component/toolbox/dataView.test.ts) |
 | [pyparsing #831](https://github.com/pyparsing/pyparsing/pull/831)<br>Open PR | ★&nbsp;2,498 | Avoid copying the same grammar subtree repeatedly. An 80-level test went from 3,320 word copies to 81. |
-| [workmux #411](https://github.com/raine/workmux/pull/411)<br>Open PR | ★&nbsp;3,140 | Restore the correct tmux pane status after a detached Claude Code job changes sessions. The real-pane regression failed before the patch. All 30 Rust window-status tests passed with it. |
+| [Editor.js #3125](https://github.com/codex-team/editor.js/pull/3125)<br>Open PR | ★&nbsp;32,032 | Anchor the toolbar to a visible input when a hidden field comes first. Two new Cypress tests reproduced the bug. All 11 passed with the patch. |
 | [PaperMindAI #44](https://github.com/sat-06/PaperMindAI/pull/44)<br>Open PR | ★&nbsp;2 | Built an offline retrieval benchmark. On 8 synthetic questions, MRR was 1.00 but Recall@3 was 93.75%. [Adjust the cutoff](https://zfen0061-lang.github.io/engineering/#retrieval) · [Linux reproduction](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8189896328) |
 
 <details>

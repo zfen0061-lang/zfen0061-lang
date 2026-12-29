@@ -104,11 +104,11 @@ React 19 编辑器通过 FastAPI 保存到 PostgreSQL 17。每次修订追加一
 | 上游与 PR | 上游星数 | 我解决的问题 |
 | --- | ---: | --- |
 | [M3E #222](https://github.com/matraic/m3e/pull/222)<br>**已合并** | ★&nbsp;381 | 恢复键盘滚动长弹窗正文的能力。新增的两个场景在原版失败，修复后 Chromium 弹窗测试 **42/42** 通过。[合并提交](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [维护者反馈](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) |
-| [REA #26551](https://github.com/morluto/rea/pull/26551)<br>未合并 | ★&nbsp;515,461 | 修复语言提示条遮挡页脚焦点的问题，在 320 × 540 的窗口下放大文字到 125% 复测键盘导航。 |
-| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>未合并 | ★&nbsp;222,753 | 允许同一主机上的多个工作区共用 Git 并发上限，复用成功获取的目录列表，保留原有默认行为。 |
+| [REA #26551](https://github.com/morluto/rea/pull/26551)<br>未合并 | ★&nbsp;515,470 | 修复语言提示条遮挡页脚焦点的问题，在 320 × 540 的窗口下放大文字到 125% 复测键盘导航。 |
+| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>未合并 | ★&nbsp;222,763 | 允许同一主机上的多个工作区共用 Git 并发上限，复用成功获取的目录列表，保留原有默认行为。 |
 | [Apache ECharts #22125](https://github.com/apache/echarts/pull/22125)<br>未合并 | ★&nbsp;68,113 | 刷新数据视图的同时保留未提交编辑。5 个回归测试在原版失败 3 项，补丁版全部通过。[体验编辑器](https://zfen0061-lang.github.io/zh/engineering/#editor) |
 | [pyparsing #831](https://github.com/pyparsing/pyparsing/pull/831)<br>未合并 | ★&nbsp;2,498 | 减少语法子树重复复制。80 层嵌套用例中，词项复制调用从 3,320 次降到 81 次。 |
-| [workmux #411](https://github.com/raine/workmux/pull/411)<br>未合并 | ★&nbsp;3,140 | 后台任务切换会话后，准确更新原 tmux 窗格。真实窗格复现原版问题，修复后 30 项 Rust 窗口状态测试通过。 |
+| [Editor.js #3125](https://github.com/codex-team/editor.js/pull/3125)<br>未合并 | ★&nbsp;32,032 | 跳过隐藏输入框，用第一个实际显示的控件定位工具栏。两个新增场景复现原版问题，修复后 11 项 Cypress 测试通过。 |
 | [PaperMindAI #44](https://github.com/sat-06/PaperMindAI/pull/44)<br>未合并 | ★&nbsp;2 | 8 个合成问题中，平均倒数排名为 1，取前三条证据的召回率只有 93.75%。[调整检索深度](https://zfen0061-lang.github.io/zh/engineering/#retrieval) · [Linux 复现](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8189896328) |
 
 <details>
