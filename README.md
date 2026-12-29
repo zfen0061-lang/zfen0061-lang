@@ -4,9 +4,9 @@
 
 I study **Computer Science at Monash University** and I’m looking for software and AI engineering internships. I build tools that let people trace a financial claim, test a scheduling decision or turn a rough brief into an editable film.
 
-**Try it in your browser** &nbsp; [Schedule 3,921 requests](https://zfen0061-lang.github.io/queueweave-llm/) &nbsp; · &nbsp; [Check a filing](https://zfen0061-lang.github.io/projects/knowledgeops-ai/#example) &nbsp; · &nbsp; [Find 10 missed tests](https://zfen0061-lang.github.io/pytest-rollcall/) &nbsp; · &nbsp; [See a merged fix](https://github.com/matraic/m3e/pull/222)
+**Try it in your browser** &nbsp; [Trace 6 extra CSV matches](https://zfen0061-lang.github.io/csv-keycheck/?lang=en&demo=join) · [Find 10 missed tests](https://zfen0061-lang.github.io/pytest-rollcall/#en) · [Schedule 3,921 requests](https://zfen0061-lang.github.io/queueweave-llm/) · [Check a filing](https://zfen0061-lang.github.io/projects/knowledgeops-ai/#example) · [See a merged fix](https://github.com/matraic/m3e/pull/222)
 
-> All [14 project write-ups](https://zfen0061-lang.github.io/projects/) are public. Six repositories are open. The other eight are private for now and may be open-sourced later. 🔒 links require access and GitHub may show a 404 to other visitors.
+> All [15 project write-ups](https://zfen0061-lang.github.io/projects/) are public. Seven repositories are open. The other eight are private for now and may be open-sourced later. 🔒 links require access and GitHub may show a 404 to other visitors.
 >
 > 项目名可直接打开介绍。部分源码暂未公开，后续可能开源。带锁的仓库仅限授权访问。[阅读中文项目介绍](https://zfen0061-lang.github.io/zh/projects/)
 
@@ -76,7 +76,8 @@ I study **Computer Science at Monash University** and I’m looking for software
 
 | Project and tools | What you can verify | Source |
 | --- | --- | --- |
-| [pytest-rollcall](https://zfen0061-lang.github.io/projects/pytest-rollcall/)<br>Python · pytest · xdist | [Two green runs of 60 tests](https://zfen0061-lang.github.io/pytest-rollcall/) still missed 10 of 100. The CLI identifies the gaps, runs the missing tests and flags stale results. **186 case outcomes** across two packages matched independent full runs. | [Code](https://github.com/zfen0061-lang/pytest-rollcall) |
+| [CSV KeyCheck](https://zfen0061-lang.github.io/projects/csv-keycheck/)<br>JavaScript · Web Workers · Node.js | [Why did 8 matches become 14?](https://zfen0061-lang.github.io/csv-keycheck/?lang=en&demo=join) I built an offline tool that counts extra matches without building the whole join, points to the original lines and checks each XLSX cell on export. I reproduced the **6 extra pairs** in desktop Excel. | [Code](https://github.com/zfen0061-lang/csv-keycheck) |
+| [pytest-rollcall](https://zfen0061-lang.github.io/projects/pytest-rollcall/)<br>Python · pytest · xdist | [Two green runs of 60 tests](https://zfen0061-lang.github.io/pytest-rollcall/#en) still missed 10 of 100. The CLI identifies the gaps, runs the missing tests and flags stale results. **186 case outcomes** across two packages matched independent full runs. | [Code](https://github.com/zfen0061-lang/pytest-rollcall) |
 | [Certificate Admin Console](https://zfen0061-lang.github.io/projects/certificate-admin-console/)<br>FastAPI · React · SQLAlchemy Core | [Retry issuance](https://zfen0061-lang.github.io/engineering/#retries) after four simultaneous requests and a restart. One certificate and one audit entry remain. Two 100,000-row CSV exports matched byte for byte. | [Code](https://github.com/zfen0061-lang/certificate-admin-console) |
 | [FitWise](https://zfen0061-lang.github.io/projects/fitwise/)<br>PostgreSQL · TypeScript · Express 5 | [Resume a multi-step assessment](https://fitwise-assessment.onrender.com/) after refresh. A row lock and revision check stop an older tab from overwriting a newer answer. | [Code](https://github.com/zfen0061-lang/FitWise) |
 | [Xiangye Market](https://zfen0061-lang.github.io/projects/xiangye-platform/)<br>Java · Spring Boot · Vue 3 | Reserve the last unit under concurrent demand. If any line fails, the entire order rolls back. **12 backend tests** cover stock, roles and the order lifecycle. | [🔒 Private](https://github.com/zfen0061-lang/xiangye-platform) |
