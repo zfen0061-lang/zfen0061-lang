@@ -1,0 +1,35 @@
+# Engineering records
+
+[Profile](https://github.com/zfen0061-lang) · [Interactive examples](https://zfen0061-lang.github.io/engineering/) · [中文项目笔记](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/CASES.zh-CN.md)
+
+## [M3E · Merged PR #222](https://github.com/matraic/m3e/pull/222) &nbsp; / &nbsp; TypeScript · Accessibility
+
+Keyboard users could reach the footer of a long dialog but had no way to scroll the message. The fix adds a tab stop when text overflows and the message has no other tabbable elements. Both new scenarios failed on the original build. **All 42 Chromium dialog scenarios passed** with the fix, including Tab and PageDown.
+
+[User report](https://github.com/matraic/m3e/issues/219) · [Commit on main](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [Maintainer feedback](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) · [Contributors](https://github.com/matraic/m3e/graphs/contributors)
+
+## [Apache ECharts · PR #22125](https://github.com/apache/echarts/pull/22125) &nbsp; / &nbsp; TypeScript
+
+A chart updated from 10 to 20 while its open data view still showed 10. I submitted a fix that refreshes the existing editor and preserves unsaved edits. Three of the five new tests failed on the original code. **All five passed with the patch.**
+
+[User report](https://github.com/apache/echarts/issues/12594) · [Implementation](https://github.com/zfen0061-lang/echarts/blob/e3f858e966e711b2250d1781b664445aa2c333e4/src/component/toolbox/feature/DataView.ts) · [Regression tests](https://github.com/zfen0061-lang/echarts/blob/e3f858e966e711b2250d1781b664445aa2c333e4/test/ut/spec/component/toolbox/dataView.test.ts)
+
+## [PaperMindAI · PR #44](https://github.com/sat-06/PaperMindAI/pull/44) &nbsp; / &nbsp; Python · ONNX · FAISS
+
+I submitted an offline retrieval benchmark with eight questions over nine synthetic pages. The first result was relevant for every query, yet one comparison needed a second page ranked fourth. That left **Recall@3 at 93.75%** even with MRR@3 of 1.00. A community member reproduced the results on Linux.
+
+[Benchmark](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/benchmark_retrieval.py) · [Questions and labels](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/retrieval_cases.json) · [Linux reproduction](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8189896328)
+
+OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+is%3Amerged&type=pullrequests)
+
+## Application verification
+
+**[Certificate Admin Console](https://github.com/zfen0061-lang/certificate-admin-console)** · FastAPI, React, SQLite
+
+Four simultaneous requests, a retry and a replay after restart produced one certificate and one issuance audit entry. Two exports of 100,000 rows matched byte for byte. [Acceptance results](https://github.com/zfen0061-lang/certificate-admin-console/blob/main/ai/verification.md)
+
+**[FitWise](https://github.com/zfen0061-lang/FitWise)** · TypeScript, Express, PostgreSQL
+
+A multi-step assessment resumes after refresh and rejects conflicting edits with HTTP 409. The test suite covers API behavior and desktop and mobile browser flows. [Tests](https://github.com/zfen0061-lang/FitWise/tree/main/tests) · [Interface](https://github.com/zfen0061-lang/FitWise/blob/main/docs/home.png)
+
+I also built [Ocean Conquest](https://github.com/zfen0061-lang/ocean-conquest/tree/main/src), a 200-level strategy game with shared simulation code for the browser and Douyin.
