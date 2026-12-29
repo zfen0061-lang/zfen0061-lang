@@ -100,7 +100,7 @@ React 19 编辑器通过 FastAPI 保存到 PostgreSQL 17。每次修订追加一
 
 ## 开源贡献
 
-这里收录了 **24 个向其他开源项目提交的 PR**。星数属于对应的上游仓库。星数和状态记录于 2026-12-30，点 PR 可查看最新评审与代码差异。
+这里收录了 **向开源项目提交的 24 个 PR 和 1 份问题报告**。星数属于对应的上游仓库。星数和状态记录于 2026-12-30，点 PR 可查看最新评审与代码差异。
 
 | 上游与 PR | 上游星数 | 我解决的问题 |
 | --- | ---: | --- |
@@ -136,6 +136,8 @@ React 19 编辑器通过 FastAPI 保存到 PostgreSQL 17。每次修订追加一
 | [Frictionless #1918](https://github.com/frictionlessdata/frictionless-py/pull/1918)<br>未合并 | ★&nbsp;870 | 读写日期字段时保留 0001 等四位年份，避免写回后丢失前导零。 |
 
 </details>
+
+**问题报告 · [QwenPaw #9554](https://github.com/agentscope-ai/QwenPaw/issues/9554) · 上游 ★ 38,829**　排在有效通知前面的失效记录从 499 条增加到 500 条后，较早的任务连续三轮都没收到通知。[离线对照记录](https://zfen0061-lang.github.io/zh/open-source/#notification-report)使用合成数据，由 AI 编程助手执行，尚待独立复核。
 
 [按方向浏览贡献](https://zfen0061-lang.github.io/zh/open-source/) · [技术笔记与交互示例](https://zfen0061-lang.github.io/zh/engineering/) · [英文验收记录](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/ENGINEERING.md)
 

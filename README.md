@@ -88,7 +88,7 @@ I study **Computer Science at Monash University** and I’m looking for software
 
 ## Open source
 
-**24 pull requests to other open-source projects.** Stars belong to the upstream repositories. Counts and states are a snapshot from 30 Dec 2026. Follow each PR for current reviews and code changes.
+**24 pull requests and one bug report in other open-source projects.** Stars belong to the upstream repositories. Counts and states are a snapshot from 30 Dec 2026. Follow each PR for current reviews and code changes.
 
 | Upstream PR | Repo stars | What I worked on |
 | --- | ---: | --- |
@@ -124,6 +124,8 @@ I study **Computer Science at Monash University** and I’m looking for software
 | [Frictionless #1918](https://github.com/frictionlessdata/frictionless-py/pull/1918)<br>Open PR | ★&nbsp;870 | Preserve four-digit years such as 0001 through a calendar field round trip. |
 
 </details>
+
+**Bug report · [QwenPaw #9554](https://github.com/agentscope-ai/QwenPaw/issues/9554) · ★ 38,829 upstream.** One valid notification arrived with 499 newer records for missing chats ahead of it. With 500, it never arrived in three passes. The AI-assisted [offline reproduction](https://zfen0061-lang.github.io/open-source/#notification-report) uses synthetic data and awaits independent verification.
 
 [Search the patch index](https://zfen0061-lang.github.io/open-source/) · [Engineering evidence](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/ENGINEERING.md) · [Merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+is%3Amerged&type=pullrequests)
 
