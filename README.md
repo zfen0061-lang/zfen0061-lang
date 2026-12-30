@@ -4,16 +4,36 @@
 
 I study **Computer Science at Monash University** and I’m looking for software and AI engineering internships. My tools trace financial figures to their source tables, turn scripts into short films and find tests that never ran.
 
-**[M3E contributor](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9)** &nbsp; Restored keyboard scrolling in long dialogs. All 42 dialog tests passed. [All contributions](https://zfen0061-lang.github.io/open-source/#patches) · [GitHub calendar](https://github.com/zfen0061-lang#contributions)
+**[M3E contributor](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9)** &nbsp; Restored keyboard scrolling in long dialogs. All 42 dialog tests passed. [Maintainer feedback](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) · [All contributions](https://zfen0061-lang.github.io/open-source/#patches) · [GitHub calendar](https://github.com/zfen0061-lang#contributions)
 
-### Try a problem in your browser
+## Recent projects
 
-| Interactive demo | What to look for |
-| --- | --- |
-| [CSV KeyCheck](https://zfen0061-lang.github.io/csv-keycheck/six/?lang=en) | Two joins each return six pairs. Can you spot the two incorrect matches? |
-| [pytest-rollcall](https://zfen0061-lang.github.io/pytest-rollcall/#en) | Two runs each pass 60 tests. Find the 10 tests out of 100 that never ran. |
-| [QueueWeave LLM](https://zfen0061-lang.github.io/queueweave-llm/) | Replay 3,921 requests and see who waits longer when chat gets priority over code. |
-| [Under One Roof · 中文](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2) | Split ¥10 between three roommates and check where the last cent goes. |
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="https://zfen0061-lang.github.io/csv-keycheck/?lang=en&demo=join"><img src="./art/csv-keycheck.svg" width="100%" alt="Order IDs with and without leading zeroes"></a>
+<p><strong><a href="https://zfen0061-lang.github.io/projects/csv-keycheck/">CSV KeyCheck</a></strong><br><sub>JavaScript · Web Workers</sub></p>
+<p>Catch spreadsheet joins that silently duplicate orders. In the sample, Excel turns <b>8 matches into 14</b>. Trace each extra pair back to the original rows.</p>
+</td>
+<td width="33%" valign="top">
+<a href="https://zfen0061-lang.github.io/pytest-rollcall/#en"><img src="./art/pytest-rollcall.svg" width="100%" alt="Overlapping test runs and untested cases"></a>
+<p><strong><a href="https://zfen0061-lang.github.io/projects/pytest-rollcall/">pytest-rollcall</a></strong><br><sub>Python · pytest · xdist</sub></p>
+<p>Two green runs each passed 60 tests but missed <b>10 of 100</b>. Compare test IDs, rerun the gaps and flag stale results.</p>
+</td>
+<td width="33%" valign="top">
+<a href="https://zfen0061-lang.github.io/queueweave-llm/"><img src="./art/queueweave-llm.svg" width="100%" alt="A scheduling experiment with two request queues"></a>
+<p><strong><a href="https://zfen0061-lang.github.io/projects/queueweave-llm/">QueueWeave LLM</a></strong><br><sub>Go · WebAssembly · SSE</sub></p>
+<p>Replay <b>3,921 requests</b> through a Go scheduler. Adjust priority for chat and code, then compare wait times, missed deadlines and rejections.</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://zfen0061-lang.github.io/csv-keycheck/?lang=en&demo=join">Demo</a> · <a href="https://github.com/zfen0061-lang/csv-keycheck">Code</a> · <a href="https://github.com/zfen0061-lang/csv-keycheck/commits/main/?author=zfen0061-lang">Commits</a></td>
+<td><a href="https://zfen0061-lang.github.io/pytest-rollcall/#en">Demo</a> · <a href="https://github.com/zfen0061-lang/pytest-rollcall">Code</a> · <a href="https://github.com/zfen0061-lang/pytest-rollcall/commits/main/?author=zfen0061-lang">Commits</a></td>
+<td><a href="https://zfen0061-lang.github.io/queueweave-llm/">Demo</a> · <a href="https://github.com/zfen0061-lang/queueweave-llm">Code</a> · <a href="https://github.com/zfen0061-lang/queueweave-llm/commits/main/?author=zfen0061-lang">Commits</a></td>
+</tr>
+</table>
+
+[CSV challenge · Six matches. Which two are wrong?](https://zfen0061-lang.github.io/csv-keycheck/six/?lang=en) &nbsp; · &nbsp; [All public projects](https://zfen0061-lang.github.io/open-source/?category=projects#patches)
 
 **16 projects to explore** &nbsp; [15 case studies](https://zfen0061-lang.github.io/projects/) and the standalone [expense calculator](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2). Seven projects have public source. 🔒 marks eight private repositories with public write-ups.
 
@@ -29,7 +49,7 @@ I study **Computer Science at Monash University** and I’m looking for software
 
 **Could the model have known this on the day it chose a stock?** QuantLab turns a research idea into rules I can inspect, then records each simulated order, fill and end-of-day balance. I changed the outcomes that were still unknown at each decision, retrained the model and repeated the search. **All 10,944 historical selection lists matched** in that run. The lab is for research and paper simulations.
 
-[Inspect a three-day ledger](https://zfen0061-lang.github.io/projects/quantlab/#example) &nbsp; · &nbsp; [🔒 QuantLab](https://github.com/zfen0061-lang/QuantLab)
+[Inspect a three-day ledger](https://zfen0061-lang.github.io/projects/quantlab/#example) &nbsp; · &nbsp; [🔒 Private code](https://zfen0061-lang.github.io/projects/quantlab/#repository)
 
 ### [KnowledgeOps AI · Financial RAG](https://zfen0061-lang.github.io/projects/knowledgeops-ai/)
 
@@ -39,7 +59,7 @@ I study **Computer Science at Monash University** and I’m looking for software
 
 **One quarterly figure can depend on two different filings.** I extended Kotaemon to compare Chinese and US disclosures, combine full-text and semantic search, and keep both citations when a quarter is derived by subtraction. Two migrations to MySQL reconciled **7,636 index relationships, 3,818 text chunks and 1,751 financial facts** across five SEC filings without re-embedding them.
 
-[Trace a figure to its sources](https://zfen0061-lang.github.io/projects/knowledgeops-ai/#example) &nbsp; · &nbsp; [🔒 KnowledgeOps-AI](https://github.com/zfen0061-lang/KnowledgeOps-AI)
+[Trace a figure to its sources](https://zfen0061-lang.github.io/projects/knowledgeops-ai/#example) &nbsp; · &nbsp; [🔒 Private code](https://zfen0061-lang.github.io/projects/knowledgeops-ai/#repository)
 
 ### [FrameCue Studio · 镜序 · Automated short-form editing](https://zfen0061-lang.github.io/projects/framecue-studio/)
 
@@ -49,7 +69,7 @@ I study **Computer Science at Monash University** and I’m looking for software
 
 **Start with 1–10 photos and a sentence about the audience.** A connected language model can draft the narration and shot list. FrameCue arranges the shots, fits the captions and lowers the music under speech. Edit one line, lock a shot, then export the MP4, cover, subtitles and post copy together. The research library indexes **5,517 public posts** across three platforms and links back to the originals.
 
-[Follow the editing process](https://zfen0061-lang.github.io/projects/framecue-studio/#case) &nbsp; · &nbsp; [🔒 FrameCue-Studio](https://github.com/zfen0061-lang/FrameCue-Studio)
+[Follow the editing process](https://zfen0061-lang.github.io/projects/framecue-studio/#case) &nbsp; · &nbsp; [🔒 Private code](https://zfen0061-lang.github.io/projects/framecue-studio/#repository)
 
 ### [QueueWeave LLM · Inference scheduling](https://zfen0061-lang.github.io/projects/queueweave-llm/)
 
@@ -69,7 +89,7 @@ I study **Computer Science at Monash University** and I’m looking for software
 
 **Which résumé claim can the applicant defend in an interview?** A ten-node workflow compares six dimensions of a job description with confirmed experience, drafts a role-specific résumé and prepares follow-up questions. One snapshot covered **515 employer portals and 8,715 distinct job titles**. The BOSS Zhipin assistant lets the applicant select roles and review each greeting before contact.
 
-[Check three requirements](https://zfen0061-lang.github.io/projects/job-gap-agent/#example) &nbsp; · &nbsp; [🔒 job-gap-agent](https://github.com/zfen0061-lang/job-gap-agent)
+[Check three requirements](https://zfen0061-lang.github.io/projects/job-gap-agent/#example) &nbsp; · &nbsp; [🔒 Private code](https://zfen0061-lang.github.io/projects/job-gap-agent/#repository)
 
 ### [FrameFlow Studio · 灵帧 · Versioned AI editing](https://zfen0061-lang.github.io/projects/frameflow-studio/)
 
@@ -79,7 +99,7 @@ I study **Computer Science at Monash University** and I’m looking for software
 
 **A voice-over runs half a second too long.** FrameFlow flags the sentence, lets the editor redo that shot and protects approved audio. A render is tied to an immutable JSONB revision, so editing can continue during export. A local acceptance run covered **71 passing tests** and a 20-second, four-shot cut.
 
-[Explore revision control for video](https://zfen0061-lang.github.io/projects/frameflow-studio/#case) &nbsp; · &nbsp; [🔒 FrameFlow-Studio](https://github.com/zfen0061-lang/FrameFlow-Studio)
+[Explore revision control for video](https://zfen0061-lang.github.io/projects/frameflow-studio/#case) &nbsp; · &nbsp; [🔒 Private code](https://zfen0061-lang.github.io/projects/frameflow-studio/#repository)
 
 ## More projects
 
@@ -89,11 +109,12 @@ I study **Computer Science at Monash University** and I’m looking for software
 | [pytest-rollcall](https://zfen0061-lang.github.io/projects/pytest-rollcall/)<br>Python · pytest · xdist | [Two green runs of 60 tests](https://zfen0061-lang.github.io/pytest-rollcall/#en) still missed 10 of 100. The CLI identifies the gaps, runs the missing tests and flags stale results. **186 case outcomes** across two packages matched independent full runs. | [Code](https://github.com/zfen0061-lang/pytest-rollcall) |
 | [Certificate Admin Console](https://zfen0061-lang.github.io/projects/certificate-admin-console/)<br>FastAPI · React · SQLAlchemy Core | [Retry issuance](https://zfen0061-lang.github.io/engineering/#retries) after four simultaneous requests and a restart. One certificate and one audit entry remain. Two 100,000-row CSV exports matched byte for byte. | [Code](https://github.com/zfen0061-lang/certificate-admin-console) |
 | [FitWise](https://zfen0061-lang.github.io/projects/fitwise/)<br>PostgreSQL · TypeScript · Express 5 | [Resume a multi-step assessment](https://fitwise-assessment.onrender.com/) after refresh. A row lock and revision check stop an older tab from overwriting a newer answer. | [Code](https://github.com/zfen0061-lang/FitWise) |
-| [Xiangye Market](https://zfen0061-lang.github.io/projects/xiangye-platform/)<br>Java · Spring Boot · Vue 3 | Reserve the last unit under concurrent demand. If any line fails, the entire order rolls back. **12 backend tests** cover stock, roles and the order lifecycle. | [🔒 Private](https://github.com/zfen0061-lang/xiangye-platform) |
+| [Xiangye Market](https://zfen0061-lang.github.io/projects/xiangye-platform/)<br>Java · Spring Boot · Vue 3 | Reserve the last unit under concurrent demand. If any line fails, the entire order rolls back. **12 backend tests** cover stock, roles and the order lifecycle. | [🔒 Private code](https://zfen0061-lang.github.io/projects/xiangye-platform/#repository) |
 | [Ocean Conquest](https://zfen0061-lang.github.io/projects/ocean-conquest/)<br>Canvas · JavaScript · Node.js | [Play 200 scenarios](https://zfen0061-lang.github.io/play/ocean-conquest/) across four regions. The browser and Douyin builds share one simulation and preserve early save IDs. | [Code](https://github.com/zfen0061-lang/ocean-conquest) |
-| [Aurora Creator Studio](https://zfen0061-lang.github.io/projects/aurora-creator-studio/)<br>Canvas 2D · Web Audio · MediaRecorder | Turn one to three shop photos into a portrait promo in a browser. Compare five story templates, add optional narration and record at 720 × 1280. | [🔒 Private](https://github.com/zfen0061-lang/aurora-creator-studio) |
+| [Aurora Creator Studio](https://zfen0061-lang.github.io/projects/aurora-creator-studio/)<br>Canvas 2D · Web Audio · MediaRecorder | Turn one to three shop photos into a portrait promo in a browser. Compare five story templates, add optional narration and record at 720 × 1280. | [🔒 Private code](https://zfen0061-lang.github.io/projects/aurora-creator-studio/#repository) |
 | [Polo CopyTrade](https://zfen0061-lang.github.io/projects/polo-copytrade/)<br>Python · Playwright · Futures API | Reconcile uncertain responses before retrying an order. [Virtual-fund verification](https://github.com/zfen0061-lang/polo-copytrade/blob/main/docs/DEMO_VERIFICATION.md) covered four orders and a recovered cancellation. | [Code](https://github.com/zfen0061-lang/polo-copytrade) |
-| [Aoying Monitor](https://zfen0061-lang.github.io/projects/aoying-monitor/)<br>Python · Playwright · SMTP | Distinguish same-second events, ignore old pages and resume failed notifications after restart. **17 offline tests** passed across monitoring and simulation. | [🔒 Private](https://github.com/zfen0061-lang/aoying-monitor) |
+| [Aoying Monitor](https://zfen0061-lang.github.io/projects/aoying-monitor/)<br>Python · Playwright · SMTP | Distinguish same-second events, ignore old pages and resume failed notifications after restart. **17 offline tests** passed across monitoring and simulation. | [🔒 Private code](https://zfen0061-lang.github.io/projects/aoying-monitor/#repository) |
+| [Under One Roof](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2)<br>Shared expenses | Split bills for 2–10 roommates by participant or custom amount. A ¥10 bill divides into ¥3.34, ¥3.33 and ¥3.33. Copy the settlement list to see who owes whom. | [Live demo · 中文](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2) |
 
 ## Open source
 

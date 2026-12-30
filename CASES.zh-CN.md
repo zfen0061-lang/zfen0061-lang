@@ -4,16 +4,36 @@
 
 我在莫纳什大学读计算机科学，正在寻找软件工程与 AI 应用开发实习。我做的工具可以把财报里的数字追溯到原始表格，把口播稿剪成短片，也能找出测试通过时漏掉的用例。
 
-**[M3E 贡献者](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9)**　修复键盘无法滚动长弹窗正文的问题，42 项弹窗测试全部通过。 [全部贡献](https://zfen0061-lang.github.io/zh/open-source/#patches) · [GitHub 贡献日历](https://github.com/zfen0061-lang#contributions)
+**[M3E 贡献者](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9)**　修复键盘无法滚动长弹窗正文的问题，42 项弹窗测试全部通过。 [维护者反馈](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) · [全部贡献](https://zfen0061-lang.github.io/zh/open-source/#patches) · [GitHub 贡献日历](https://github.com/zfen0061-lang#contributions)
 
-### 选一个问题，动手验证
+## 近期项目
 
-| 场景 | 可以验证什么 |
-| --- | --- |
-| [CSV KeyCheck · 六对匹配](https://zfen0061-lang.github.io/csv-keycheck/six/?lang=zh) | 两种方案都返回六对。逐行核对，找出其中一种方案的两对错配。 |
-| [pytest-rollcall · 测试遗漏](https://zfen0061-lang.github.io/pytest-rollcall/#zh) | 两轮各通过 60 项，为什么 100 个测试里还有 10 个没跑？ |
-| [QueueWeave LLM · 请求调度](https://zfen0061-lang.github.io/queueweave-llm/) | 回放 3,921 个请求，调整聊天和代码任务的权重，比较等待时间。 |
-| [屋檐下 · 合租分账器](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2) | 三个人分 10 元，核对每人应付的金额和最终转账清单。 |
+<table>
+<tr>
+<td width="33%" valign="top">
+<a href="https://zfen0061-lang.github.io/csv-keycheck/?lang=zh&demo=join"><img src="./art/csv-keycheck.svg" width="100%" alt="保留前导零的订单号"></a>
+<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/csv-keycheck/">CSV KeyCheck</a></strong><br><sub>JavaScript · Web Workers</sub></p>
+<p>离线核对两张表的编号。样例经 Excel 导入后，原来 <b>8 对匹配变成了 14 对</b>。逐行追查额外的 6 对来自哪里。</p>
+</td>
+<td width="33%" valign="top">
+<a href="https://zfen0061-lang.github.io/pytest-rollcall/#zh"><img src="./art/pytest-rollcall.svg" width="100%" alt="对照多轮测试的覆盖范围"></a>
+<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/pytest-rollcall/">pytest-rollcall</a></strong><br><sub>Python · pytest · xdist</sub></p>
+<p>两轮各通过 60 项，合起来却<b>漏跑了 10 项</b>。按测试 ID 对照记录，补跑遗漏用例，识别过期结果。</p>
+</td>
+<td width="33%" valign="top">
+<a href="https://zfen0061-lang.github.io/queueweave-llm/"><img src="./art/queueweave-llm.svg" width="100%" alt="聊天和代码任务的调度队列"></a>
+<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/queueweave-llm/">QueueWeave LLM</a></strong><br><sub>Go · WebAssembly · SSE</sub></p>
+<p>在浏览器中用 Go 调度器回放 <b>3,921 个请求</b>。调整聊天和代码任务的优先级，比较等待时间、超时和拒绝数。</p>
+</td>
+</tr>
+<tr>
+<td><a href="https://zfen0061-lang.github.io/csv-keycheck/?lang=zh&demo=join">演示</a> · <a href="https://github.com/zfen0061-lang/csv-keycheck">源码</a> · <a href="https://github.com/zfen0061-lang/csv-keycheck/commits/main/?author=zfen0061-lang">提交</a></td>
+<td><a href="https://zfen0061-lang.github.io/pytest-rollcall/#zh">演示</a> · <a href="https://github.com/zfen0061-lang/pytest-rollcall">源码</a> · <a href="https://github.com/zfen0061-lang/pytest-rollcall/commits/main/?author=zfen0061-lang">提交</a></td>
+<td><a href="https://zfen0061-lang.github.io/queueweave-llm/">演示</a> · <a href="https://github.com/zfen0061-lang/queueweave-llm">源码</a> · <a href="https://github.com/zfen0061-lang/queueweave-llm/commits/main/?author=zfen0061-lang">提交</a></td>
+</tr>
+</table>
+
+[合表挑战 · 同样匹配六对，哪两对有误？](https://zfen0061-lang.github.io/csv-keycheck/six/?lang=zh)　·　[查看全部公开项目](https://zfen0061-lang.github.io/zh/open-source/?category=projects#patches)
 
 **16 个可体验或阅读的作品**　[15 个项目案例](https://zfen0061-lang.github.io/zh/projects/)和独立在线工具[屋檐下](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2)。7 个项目已公开源码，另 8 个标有 🔒，可阅读介绍，访问仓库需要权限。账本、财报、简历和订单演示使用虚构数据。
 
@@ -29,7 +49,7 @@
 
 我做了两种独立核对。第一种扰动当时还不可知的结果，重新训练和搜索，**10,944 份历史名单保持一致**。第二种把回测提前截断，再检查重叠时段。456 份账本里的 220,704 次日终估值和 99,829 笔模拟委托逐项一致。两组数字只反映这些检查的结果。实验室没有接入券商。
 
-[试着核对三天的模拟账本](https://zfen0061-lang.github.io/zh/projects/quantlab/#example) &nbsp; · &nbsp; [🔒 QuantLab](https://github.com/zfen0061-lang/QuantLab)
+[试着核对三天的模拟账本](https://zfen0061-lang.github.io/zh/projects/quantlab/#example) &nbsp; · &nbsp; [🔒 源码私有](https://zfen0061-lang.github.io/zh/projects/quantlab/#repository)
 
 ### [KnowledgeOps AI · 跨语言财报问答与证据检索](https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/)
 
@@ -41,7 +61,7 @@
 
 MySQL 全文检索和 Chroma 语义检索分别找候选，用 RRF 融合排名，再按需交给 Cross-Encoder 重排。**两轮 MySQL 8.4 迁移**都核对了五份 SEC 文件中的 7,636 条索引关系、3,818 个文本块和 1,751 条财务事实，复用已有向量。加入表格证据后，历史题集前五条命中从 32/36 升到 34/36。换到另五家公司，两版同为 11/24，仍需继续优化。
 
-[回查一个单季数字的两份来源](https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/#example) &nbsp; · &nbsp; [🔒 KnowledgeOps-AI](https://github.com/zfen0061-lang/KnowledgeOps-AI)
+[回查一个单季数字的两份来源](https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/#example) &nbsp; · &nbsp; [🔒 源码私有](https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/#repository)
 
 ### [镜序 FrameCue · 智能选题与一键成片](https://zfen0061-lang.github.io/zh/projects/framecue-studio/)
 
@@ -55,7 +75,7 @@ MySQL 全文检索和 Chroma 语义检索分别找候选，用 RRF 融合排名�
 
 纯文字模式按阅读量安排 15–60 秒节奏。照片和文字剪辑都能在本机完成，一次导出 MP4、封面、独立字幕和发布文案。云端生成式视频接入仍在验证。
 
-[了解从选题到导出的工作流程](https://zfen0061-lang.github.io/zh/projects/framecue-studio/#case) &nbsp; · &nbsp; [🔒 FrameCue-Studio](https://github.com/zfen0061-lang/FrameCue-Studio)
+[了解从选题到导出的工作流程](https://zfen0061-lang.github.io/zh/projects/framecue-studio/#case) &nbsp; · &nbsp; [🔒 源码私有](https://zfen0061-lang.github.io/zh/projects/framecue-studio/#repository)
 
 ### [QueueWeave LLM · 可交互的推理调度实验](https://zfen0061-lang.github.io/zh/projects/queueweave-llm/)
 
@@ -79,7 +99,7 @@ MySQL 全文检索和 Chroma 语义检索分别找候选，用 RRF 融合排名�
 
 10 个 LangGraph 节点保存检查点和输入指纹，避免恢复任务时串用另一份简历。支持导出 PDF 和 Word，提供八类模拟面试和逐题追问。BOSS 直聘一键投递入口负责打开专用浏览器和扩展。由本人登录、选岗、预览招呼语并确认沟通，不自动附加简历。登录后的流程在模拟会话中验证。
 
-[逐条核对岗位与经历](https://zfen0061-lang.github.io/zh/projects/job-gap-agent/#example) &nbsp; · &nbsp; [🔒 job-gap-agent](https://github.com/zfen0061-lang/job-gap-agent)
+[逐条核对岗位与经历](https://zfen0061-lang.github.io/zh/projects/job-gap-agent/#example) &nbsp; · &nbsp; [🔒 源码私有](https://zfen0061-lang.github.io/zh/projects/job-gap-agent/#repository)
 
 ### [灵帧 FrameFlow · 本地配音、精细剪辑与版本管理](https://zfen0061-lang.github.io/zh/projects/frameflow-studio/)
 
@@ -91,7 +111,7 @@ MySQL 全文检索和 Chroma 语义检索分别找候选，用 RRF 融合排名�
 
 React 19 编辑器通过 FastAPI 保存到 PostgreSQL 17。每次修订追加一份 JSONB 记录，渲染任务绑定提交时的版本。工作进程用行锁领取任务，重启后可接续排队工作。**本地验收通过 71 项测试**，并验证了四镜 20 秒短片。
 
-[了解版本锁定与任务恢复](https://zfen0061-lang.github.io/zh/projects/frameflow-studio/#case) &nbsp; · &nbsp; [🔒 FrameFlow-Studio](https://github.com/zfen0061-lang/FrameFlow-Studio)
+[了解版本锁定与任务恢复](https://zfen0061-lang.github.io/zh/projects/frameflow-studio/#case) &nbsp; · &nbsp; [🔒 源码私有](https://zfen0061-lang.github.io/zh/projects/frameflow-studio/#repository)
 
 ## 更多项目
 
@@ -101,11 +121,12 @@ React 19 编辑器通过 FastAPI 保存到 PostgreSQL 17。每次修订追加一
 | [pytest-rollcall 测试遗漏检查](https://zfen0061-lang.github.io/zh/projects/pytest-rollcall/)<br>Python · pytest · xdist | [两轮各通过 60 项](https://zfen0061-lang.github.io/pytest-rollcall/#zh)，去重后只覆盖了 100 项里的 90 项。按 ID 补跑遗漏并识别过期结果。两个真实 Python 包的 **186 项结果**与独立全量执行逐项一致。 | [代码](https://github.com/zfen0061-lang/pytest-rollcall) |
 | [多租户证书管理控制台](https://zfen0061-lang.github.io/zh/projects/certificate-admin-console/)<br>FastAPI · React · SQLAlchemy Core | [模拟重复签发](https://zfen0061-lang.github.io/zh/engineering/#retries)。四个请求并发到达，重试、重启回放后仍只有一张证书和一条审计。两次 10 万行 CSV 导出逐字节一致。 | [代码](https://github.com/zfen0061-lang/certificate-admin-console) |
 | [FitWise 生活计划](https://zfen0061-lang.github.io/zh/projects/fitwise/)<br>PostgreSQL · TypeScript · Express 5 | [从上次进度继续测评](https://fitwise-assessment.onrender.com/)，生成七日计划。事务内行锁和版本检查防止旧标签页覆盖新答案，重复提交同样内容不增加版本。 | [代码](https://github.com/zfen0061-lang/FitWise) |
-| [乡野集 · 农产品电商](https://zfen0061-lang.github.io/zh/projects/xiangye-platform/)<br>Java · Spring Boot · Vue 3 | 多人抢最后一件库存时防止超卖，多件商品有一件不足时整单回滚。12 项后端测试覆盖库存、角色隔离与订单流转。 | [🔒 私有](https://github.com/zfen0061-lang/xiangye-platform) |
+| [乡野集 · 农产品电商](https://zfen0061-lang.github.io/zh/projects/xiangye-platform/)<br>Java · Spring Boot · Vue 3 | 多人抢最后一件库存时防止超卖，多件商品有一件不足时整单回滚。12 项后端测试覆盖库存、角色隔离与订单流转。 | [🔒 源码私有](https://zfen0061-lang.github.io/zh/projects/xiangye-platform/#repository) |
 | [海岛战争 · 潮汐航线](https://zfen0061-lang.github.io/zh/projects/ocean-conquest/)<br>Canvas · JavaScript · Node.js | [浏览器试玩](https://zfen0061-lang.github.io/play/ocean-conquest/)。四片海域、200 场战役，浏览器和抖音小游戏共用战斗逻辑，扩充地图后保留前 40 关的存档编号。 | [代码](https://github.com/zfen0061-lang/ocean-conquest) |
-| [极光创作台 Aurora](https://zfen0061-lang.github.io/zh/projects/aurora-creator-studio/)<br>Canvas 2D · Web Audio · MediaRecorder | 小商家用 1–3 张照片在浏览器里一键成片。可对照五种叙事模板，加入自己的录音，录制 720 × 1280 竖屏宣传片。 | [🔒 私有](https://github.com/zfen0061-lang/aurora-creator-studio) |
+| [极光创作台 Aurora](https://zfen0061-lang.github.io/zh/projects/aurora-creator-studio/)<br>Canvas 2D · Web Audio · MediaRecorder | 小商家用 1–3 张照片在浏览器里一键成片。可对照五种叙事模板，加入自己的录音，录制 720 × 1280 竖屏宣传片。 | [🔒 源码私有](https://zfen0061-lang.github.io/zh/projects/aurora-creator-studio/#repository) |
 | [Polo CopyTrade](https://zfen0061-lang.github.io/zh/projects/polo-copytrade/)<br>Python · Playwright · Futures API | 请求超时后先核对委托状态，降低重复发送风险。[模拟资金验证](https://github.com/zfen0061-lang/polo-copytrade/blob/main/docs/DEMO_VERIFICATION.md)覆盖四笔委托和一次撤单状态恢复。 | [代码](https://github.com/zfen0061-lang/polo-copytrade) |
-| [熬鹰 · 活动提醒](https://zfen0061-lang.github.io/zh/projects/aoying-monitor/)<br>Python · Playwright · SMTP | 区分同一秒出现的相似记录，避免把历史补页当成新活动。重启后恢复未发送的通知，监控与模拟模块合计通过 17 项离线测试。 | [🔒 私有](https://github.com/zfen0061-lang/aoying-monitor) |
+| [熬鹰 · 活动提醒](https://zfen0061-lang.github.io/zh/projects/aoying-monitor/)<br>Python · Playwright · SMTP | 区分同一秒出现的相似记录，避免把历史补页当成新活动。重启后恢复未发送的通知，监控与模拟模块合计通过 17 项离线测试。 | [🔒 源码私有](https://zfen0061-lang.github.io/zh/projects/aoying-monitor/#repository) |
+| [屋檐下 · 合租分账器](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2)<br>在线小工具 | 支持 2 至 10 位室友按参与人均摊或指定金额。把 10 元分成 3.34、3.33 和 3.33 元，按整分生成可复制的转账清单。 | [在线体验](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2) |
 
 ## 开源贡献
 
@@ -183,6 +204,8 @@ React 19 编辑器通过 FastAPI 保存到 PostgreSQL 17。每次修订追加一
 同一组测试在上游 `bd49044` 上失败 3 项，另外 2 项用于保护已有行为。补丁版通过全部 5 项。完整 Jest 测试在本地通过 40 个套件、287 项测试。多条同向坐标轴的稀疏数组合并是另一个问题，本次保留了原有合并逻辑。
 
 ### 第一条结果总是相关，为什么答案还会缺证据？
+
+下面的表格对应初版数据。[收到维护者意见](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8196835778)后，我在[修订版](https://github.com/zfen0061-lang/PaperMindAI/commit/ef35b958407bd22dd5e82a73c5f2047b8380079c)中加入论文的方法、结果和局限段落，逐个标注可引用的页面。把检索深度从 3 调到 6 时，证据齐全的题目从 7 道增加到 8 道，证据精确率从 37.50% 降到 20.83%。
 
 [PaperMindAI 需求](https://github.com/sat-06/PaperMindAI/issues/21) · [提交的评测工具](https://github.com/sat-06/PaperMindAI/pull/44) · [标注数据](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/retrieval_cases.json) · [测试](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/tests/test_benchmark_retrieval.py)
 
