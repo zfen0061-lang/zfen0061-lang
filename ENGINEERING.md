@@ -8,6 +8,12 @@ Keyboard users could reach the footer of a long dialog but had no way to scroll 
 
 [User report](https://github.com/matraic/m3e/issues/219) · [Commit on main](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [Maintainer feedback](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) · [Contributors](https://github.com/matraic/m3e/graphs/contributors)
 
+## [Optimus UI · PR #2664](https://github.com/openng-org/optimus-ui/pull/2664) &nbsp; / &nbsp; Angular · In review
+
+A date picker could slide off either side of a 414 px screen in a right-to-left layout. The [first review](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397) caught a second problem. Repositioning a partially scaled panel during its opening animation could leave a 5.25 px gap even in left-to-right mode.
+
+The [revision](https://github.com/zfen0061-lang/optimus-ui/commit/66fe3a5f3756de350631508da831bbba6837c8dc) uses the layout width and chooses the starting edge from the text direction. All 154 focused tests passed. The full run passed 7,706 tests and skipped 90, including the focused suite in those totals. Separate Chromium and WebKit checks covered both directions. Firefox verification remains incomplete.
+
 ## [Apache ECharts · PR #22125](https://github.com/apache/echarts/pull/22125) &nbsp; / &nbsp; TypeScript
 
 A chart updated from 10 to 20 while its open data view still showed 10. I submitted a fix that refreshes the existing editor and preserves unsaved edits. Three of the five new tests failed on the original code. **All five passed with the patch.**
@@ -16,11 +22,13 @@ A chart updated from 10 to 20 while its open data view still showed 10. I submit
 
 ## [PaperMindAI · PR #44](https://github.com/sat-06/PaperMindAI/pull/44) &nbsp; / &nbsp; Python · ONNX · FAISS
 
-I submitted an offline retrieval benchmark with eight questions over nine synthetic pages. The first result was relevant for every query, yet one comparison needed a second page ranked fourth. That left **Recall@3 at 93.75%** even with MRR@3 of 1.00. A community member reproduced the results on Linux.
+The original offline retrieval benchmark covered eight questions over nine synthetic pages. The first result was relevant for every query, yet one comparison needed a second page ranked fourth. That left **Recall@3 at 93.75%** even with MRR@3 of 1.00. A community member reproduced the results on Linux.
 
-[Benchmark](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/benchmark_retrieval.py) · [Questions and labels](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/retrieval_cases.json) · [Linux reproduction](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8189896328)
+After [the maintainer asked about citation coverage](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8196835778), I [reworked the fixture and the metrics](https://github.com/zfen0061-lang/PaperMindAI/commit/ef35b958407bd22dd5e82a73c5f2047b8380079c). Each expected page maps to its first source number, or to a missing value. Moving from three to six results raised complete evidence from 7/8 to 8/8 questions. Mean evidence precision fell from 37.50% to 20.83%. Claim support still needs a separate review of the answer.
 
-OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+is%3Amerged&type=pullrequests)
+[Original benchmark](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/benchmark_retrieval.py) · [Questions and labels](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/retrieval_cases.json) · [Linux reproduction](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8189896328)
+
+OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+-user%3Azfen0061-lang+is%3Amerged&type=pullrequests)
 
 ## Application verification
 
