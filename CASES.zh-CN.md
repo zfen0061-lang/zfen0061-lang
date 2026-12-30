@@ -12,17 +12,17 @@
 <tr>
 <td width="33%" valign="top">
 <a href="https://zfen0061-lang.github.io/csv-keycheck/?lang=zh&demo=join"><img src="./art/csv-keycheck.svg" width="100%" alt="保留前导零的订单号"></a>
-<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/csv-keycheck/">CSV KeyCheck</a></strong><br><sub>JavaScript · Web Workers</sub></p>
+<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/csv-keycheck/">CSV KeyCheck</a></strong><br><sub>JavaScript · Web Workers · <a href="https://github.com/zfen0061-lang/csv-keycheck/releases/tag/v0.2.0">v0.2.0</a></sub></p>
 <p>离线核对两张表的编号。样例经 Excel 导入后，原来 <b>8 对匹配变成了 14 对</b>。逐行追查额外的 6 对来自哪里。</p>
 </td>
 <td width="33%" valign="top">
 <a href="https://zfen0061-lang.github.io/pytest-rollcall/#zh"><img src="./art/pytest-rollcall.svg" width="100%" alt="对照多轮测试的覆盖范围"></a>
-<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/pytest-rollcall/">pytest-rollcall</a></strong><br><sub>Python · pytest · xdist</sub></p>
+<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/pytest-rollcall/">pytest-rollcall</a></strong><br><sub>Python · pytest · xdist · <a href="https://github.com/zfen0061-lang/pytest-rollcall/releases/tag/v0.1.0">v0.1.0</a></sub></p>
 <p>两轮各通过 60 项，合起来却<b>漏跑了 10 项</b>。按测试 ID 对照记录，补跑遗漏用例，识别过期结果。</p>
 </td>
 <td width="33%" valign="top">
 <a href="https://zfen0061-lang.github.io/queueweave-llm/"><img src="./art/queueweave-llm.svg" width="100%" alt="聊天和代码任务的调度队列"></a>
-<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/queueweave-llm/">QueueWeave LLM</a></strong><br><sub>Go · WebAssembly · SSE</sub></p>
+<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/queueweave-llm/">QueueWeave LLM</a></strong><br><sub>Go · WebAssembly · SSE · <a href="https://github.com/zfen0061-lang/queueweave-llm/releases/tag/v1.1.0">v1.1.0</a></sub></p>
 <p>在浏览器中用 Go 调度器回放 <b>3,921 个请求</b>。调整聊天和代码任务的优先级，比较等待时间、超时和拒绝数。</p>
 </td>
 </tr>
@@ -36,6 +36,58 @@
 [合表挑战 · 同样匹配六对，哪两对有误？](https://zfen0061-lang.github.io/csv-keycheck/six/?lang=zh)　·　[查看全部公开项目](https://zfen0061-lang.github.io/zh/open-source/?category=projects#patches)
 
 **16 个可体验或阅读的作品**　[15 个项目案例](https://zfen0061-lang.github.io/zh/projects/)和独立在线工具[屋檐下](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2)。7 个项目已公开源码，另 8 个标有 🔒，可阅读介绍，访问仓库需要权限。账本、财报、简历和订单演示使用虚构数据。
+
+## 开源贡献
+
+**24 个外部 PR**　[已合并 1](https://zfen0061-lang.github.io/zh/open-source/?category=merged#patches) · [评审中 1](https://zfen0061-lang.github.io/zh/open-source/?category=review#patches) · [其他开放 PR 21](https://zfen0061-lang.github.io/zh/open-source/?category=open#patches) · [草稿 1](https://zfen0061-lang.github.io/zh/open-source/?category=draft#patches)
+
+“评审中”指项目已添加 `in-review` 标签。“其他开放 PR”指其余仍开放的非草稿。各组按上游星数降序排列。数据截至 2026-12-30 UTC。
+
+| 项目与原始问题 | 进度 | 上游星数 | 解决的问题与验证 |
+| --- | --- | ---: | --- |
+| [M3E #222](https://github.com/matraic/m3e/pull/222)<br>[原始问题 #219](https://github.com/matraic/m3e/issues/219) | **已合并** | 382 | 恢复键盘滚动长弹窗正文的能力。新增的两个场景在原版失败，修复后 Chromium 弹窗测试 **42/42** 通过。[合并提交](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [维护者反馈](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) |
+| [Optimus UI #2664](https://github.com/openng-org/optimus-ui/pull/2664)<br>[原始问题 #2662](https://github.com/openng-org/optimus-ui/issues/2662) | 评审中 | 878 | 修复从右向左布局时浮层越界的问题。根据[评审反馈](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397)缩小改动范围，消除浮层在展开动画中的 5.25 像素偏移。[修订版](https://github.com/zfen0061-lang/optimus-ui/commit/66fe3a5f3756de350631508da831bbba6837c8dc)通过 154 项针对性测试。 |
+| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>[原始问题 #86002](https://github.com/stablyai/orca/issues/86002)<br>[自动检查](https://github.com/stablyai/orca/pull/93592/checks) | 开放中 | 225,431 | 允许同一主机上的多个工作区共用 Git 并发上限，复用成功获取的目录列表，保留原有默认行为。 |
+| [Apache ECharts #22125](https://github.com/apache/echarts/pull/22125)<br>[原始问题 #12594](https://github.com/apache/echarts/issues/12594) | 开放中 | 68,158 | 刷新数据视图的同时保留未提交编辑。5 个回归测试在原版失败 3 项，补丁版全部通过。[体验编辑器](https://zfen0061-lang.github.io/zh/engineering/#editor) · 等待评审 |
+| [Editor.js #3125](https://github.com/codex-team/editor.js/pull/3125)<br>[原始问题 #2976](https://github.com/codex-team/editor.js/issues/2976) | 开放中 | 32,028 | 跳过隐藏输入框，用第一个实际显示的控件定位工具栏。两个新增场景复现原版问题，修复后 11 项 Cypress 测试通过。 |
+| [MDX #2723](https://github.com/mdx-js/mdx/pull/2723)<br>[原始问题 #2722](https://github.com/mdx-js/mdx/issues/2722) | 开放中 | 19,916 | 编译为函数体时，把 recma 插件追加的导出也纳入最终结果。 |
+| [Spotify Luigi #3559](https://github.com/spotify/luigi/pull/3559)<br>[原始问题 #3036](https://github.com/spotify/luigi/issues/3036)<br>[自动检查](https://github.com/spotify/luigi/pull/3559/checks) | 开放中 | 18,812 | 让 Windows 使用 Python 流式 gzip 并保留原子写入。3 项新增测试通过。[调度器用例](https://github.com/spotify/luigi/actions/runs/52566787316/job/162648089489)在 Python 3.13 上失败。 |
+
+<details>
+<summary>展开其余 16 个开放 PR</summary>
+
+| 项目与原始问题 | 进度 | 上游星数 | 解决的问题与验证 |
+| --- | --- | ---: | --- |
+| [Chartist #1571](https://github.com/chartist-js/chartist/pull/1571)<br>[原始问题 #701](https://github.com/chartist-js/chartist/issues/701) | 开放中 | 13,472 | 为柱状图增加可设置的基线，展示正数低于目标时的差额。 |
+| [AntV G2 #8653](https://github.com/antvis/G2/pull/8653)<br>[原始问题 #5500](https://github.com/antvis/G2/issues/5500) | 开放中 | 12,700 | 柱宽受限时，让堆叠柱之间的连接线贴合实际渲染边缘。 |
+| [Prompt Toolkit #2230](https://github.com/prompt-toolkit/python-prompt-toolkit/pull/2230)<br>[原始问题 #1864](https://github.com/prompt-toolkit/python-prompt-toolkit/issues/1864) | 开放中 | 10,647 | 路径补全可选追加本机目录分隔符，避免重复斜杠。 |
+| [Sphinx #15046](https://github.com/sphinx-doc/sphinx/pull/15046)<br>[原始问题 #9502](https://github.com/sphinx-doc/sphinx/issues/9502) | 开放中 | 8,133 | 从书名生成 EPUB 默认文件名时，保留中文等 Unicode 字母和数字。 |
+| [AlaSQL #3407](https://github.com/AlaSQL/alasql/pull/3407)<br>[原始问题 #3326](https://github.com/AlaSQL/alasql/issues/3326) | 开放中 | 7,304 | 保留索引创建时绑定的参数，使后续插入和已有行使用同一套键值。 |
+| [Choices.js #1523](https://github.com/Choices-js/Choices/pull/1523)<br>[原始问题 #1348](https://github.com/Choices-js/Choices/issues/1348) | 开放中 | 6,816 | 多选搜索控件将删除按钮放到列表选项之外，改善辅助技术下的交互。 |
+| [Chrono #760](https://github.com/wanasit/chrono/pull/760)<br>[原始问题 #438](https://github.com/wanasit/chrono/issues/438) | 开放中 | 5,312 | 解析英语中的 “Monday after next”，并正确合并后面的时间。 [覆盖率检查](https://github.com/wanasit/chrono/pull/760#issuecomment-8206841677)通过。 |
+| [autopep8 #888](https://github.com/hhatto/autopep8/pull/888)<br>[原始问题 #241](https://github.com/hhatto/autopep8/issues/241) | 开放中 | 4,653 | 选区覆盖整份文件时执行全局修复，局部选区仍限制修改范围。 |
+| [taze #362](https://github.com/made-in-common/taze/pull/362)<br>[原始问题 #206](https://github.com/made-in-common/taze/issues/206) | 开放中 | 4,316 | 支持按名称排除 pnpm、Yarn 与 Bun 工作区的依赖目录。 |
+| [spartan #2007](https://github.com/spartan-ng/spartan/pull/2007)<br>[原始问题 #2006](https://github.com/spartan-ng/spartan/issues/2006) | 开放中 | 3,038 | 让组合框选项跟随父控件的禁用状态。 |
+| [pyparsing #831](https://github.com/pyparsing/pyparsing/pull/831)<br>[原始问题 #525](https://github.com/pyparsing/pyparsing/issues/525) | 开放中 | 2,498 | 减少语法子树重复复制。80 层嵌套用例中，词项复制调用从 3,320 次降到 81 次。 |
+| [Django Tables 2 #1078](https://github.com/jieter/django-tables2/pull/1078)<br>[原始问题 #908](https://github.com/jieter/django-tables2/issues/908) | 开放中 | 2,005 | 允许表格和列为表头排序链接设置自定义 HTML 属性。 |
+| [Django REST JSON:API #1375](https://github.com/django-json-api/django-rest-framework-json-api/pull/1375)<br>[原始问题 #1236](https://github.com/django-json-api/django-rest-framework-json-api/issues/1236) | 开放中 | 1,254 | 把序列化得到的 StringRelatedField 值用作关联标识，省去重复查询。 |
+| [Advanced Camera Card #3043](https://github.com/dermotduffy/advanced-camera-card/pull/3043)<br>[原始问题 #2638](https://github.com/dermotduffy/advanced-camera-card/issues/2638) | 开放中 | 1,253 | 调整媒体筛选下拉层，让较矮抽屉外的最后一个选项仍可点击。 |
+| [Frictionless #1918](https://github.com/frictionlessdata/frictionless-py/pull/1918)<br>[原始问题 #1849](https://github.com/frictionlessdata/frictionless-py/issues/1849) | 开放中 | 870 | 读写日期字段时保留 0001 等四位年份，避免写回后丢失前导零。 |
+| [PaperMindAI #44](https://github.com/sat-06/PaperMindAI/pull/44)<br>[原始问题 #21](https://github.com/sat-06/PaperMindAI/issues/21)<br>[自动检查](https://github.com/sat-06/PaperMindAI/pull/44/checks) | 开放中 | 2 | 根据[维护者反馈](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8196835778)加入论文样例和引用位置映射。[新版评测](https://github.com/zfen0061-lang/PaperMindAI/commit/ef35b958407bd22dd5e82a73c5f2047b8380079c)把检索深度从 3 调到 6，证据齐全的问题由 7/8 增至 8/8。 |
+
+</details>
+
+**草稿 · [REA #26551](https://github.com/morluto/rea/pull/26551) · ★ 516,841**
+
+语言提示条换行后会挡住键盘选中的页脚链接。我让提示条按自身高度留出空间。在 320 像素宽、125% 字号下，26 种语言提示均通过 Tab 导航和点击验证。 [改动与回归测试](https://github.com/morluto/rea/pull/26551/files) · [待作者本人确认](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md#pull-request-ownership-and-readiness)
+
+### 问题报告与讨论
+
+**问题报告 · [QwenPaw #9554](https://github.com/agentscope-ai/QwenPaw/issues/9554) · 上游 ★ 38,834**　排在有效通知前面的失效记录从 499 条增加到 500 条后，较早的任务连续三轮都没收到通知。[离线对照记录](https://zfen0061-lang.github.io/zh/open-source/#notification-report)使用合成数据，由 AI 编程助手执行，尚待独立复核。
+
+**复现与讨论**　我在 Hello-Agents 对照了[预报遗漏和温度错误](https://github.com/datawhalechina/hello-agents/issues/542#issuecomment-8190831108)，并为另一位作者的 PR 补充了[多行笔记重载用例](https://github.com/datawhalechina/hello-agents/pull/1129#issuecomment-8190822996)。在 Orca 讨论了[中文回退字体](https://github.com/stablyai/orca/discussions/6231#discussioncomment-20884344)和[补充本地提交](https://github.com/stablyai/orca/discussions/7833#discussioncomment-20884411)，也在 workmux 提出[隔离依赖目录的方案](https://github.com/raine/workmux/discussions/409#discussioncomment-20884401)。
+
+[搜索全部贡献](https://zfen0061-lang.github.io/zh/open-source/#patches) · [技术笔记与交互示例](https://zfen0061-lang.github.io/zh/engineering/) · [英文验收记录](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/ENGINEERING.md)
 
 ## 重点项目
 
@@ -127,51 +179,6 @@ React 19 编辑器通过 FastAPI 保存到 PostgreSQL 17。每次修订追加一
 | [Polo CopyTrade](https://zfen0061-lang.github.io/zh/projects/polo-copytrade/)<br>Python · Playwright · Futures API | 请求超时后先核对委托状态，降低重复发送风险。[模拟资金验证](https://github.com/zfen0061-lang/polo-copytrade/blob/main/docs/DEMO_VERIFICATION.md)覆盖四笔委托和一次撤单状态恢复。 | [代码](https://github.com/zfen0061-lang/polo-copytrade) |
 | [熬鹰 · 活动提醒](https://zfen0061-lang.github.io/zh/projects/aoying-monitor/)<br>Python · Playwright · SMTP | 区分同一秒出现的相似记录，避免把历史补页当成新活动。重启后恢复未发送的通知，监控与模拟模块合计通过 17 项离线测试。 | [🔒 源码私有](https://zfen0061-lang.github.io/zh/projects/aoying-monitor/#repository) |
 | [屋檐下 · 合租分账器](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2)<br>在线小工具 | 支持 2 至 10 位室友按参与人均摊或指定金额。把 10 元分成 3.34、3.33 和 3.33 元，按整分生成可复制的转账清单。 | [在线体验](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2) |
-
-## 开源贡献
-
-**24 个外部 PR** 中，1 个已合并，22 个开放中，1 个为草稿。另有 [7 个原创公开项目](https://zfen0061-lang.github.io/zh/open-source/?category=projects#patches) 和 [6 条社区记录](https://zfen0061-lang.github.io/zh/open-source/?category=community#patches)。上游星数与状态记录于 2026-12-30 UTC，可点开各条记录查看进展。
-
-| 上游与 PR | 上游星数 | 我解决的问题 |
-| --- | ---: | --- |
-| [M3E #222](https://github.com/matraic/m3e/pull/222)<br>**已合并** | ★&nbsp;382 | 恢复键盘滚动长弹窗正文的能力。新增的两个场景在原版失败，修复后 Chromium 弹窗测试 **42/42** 通过。[合并提交](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [维护者反馈](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) |
-| [Optimus UI #2664](https://github.com/openng-org/optimus-ui/pull/2664)<br>评审中 | ★&nbsp;878 | 根据[评审反馈](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397)缩小改动范围，消除浮层在展开动画中的 5.25 像素偏移。[修订版](https://github.com/zfen0061-lang/optimus-ui/commit/66fe3a5f3756de350631508da831bbba6837c8dc)通过 154 项针对性测试。 |
-| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>未合并 | ★&nbsp;225,314 | 允许同一主机上的多个工作区共用 Git 并发上限，复用成功获取的目录列表，保留原有默认行为。 |
-| [Apache ECharts #22125](https://github.com/apache/echarts/pull/22125)<br>未合并 | ★&nbsp;68,158 | 刷新数据视图的同时保留未提交编辑。5 个回归测试在原版失败 3 项，补丁版全部通过。[体验编辑器](https://zfen0061-lang.github.io/zh/engineering/#editor) |
-| [pyparsing #831](https://github.com/pyparsing/pyparsing/pull/831)<br>未合并 | ★&nbsp;2,498 | 减少语法子树重复复制。80 层嵌套用例中，词项复制调用从 3,320 次降到 81 次。 |
-| [Editor.js #3125](https://github.com/codex-team/editor.js/pull/3125)<br>未合并 | ★&nbsp;32,028 | 跳过隐藏输入框，用第一个实际显示的控件定位工具栏。两个新增场景复现原版问题，修复后 11 项 Cypress 测试通过。 |
-| [PaperMindAI #44](https://github.com/sat-06/PaperMindAI/pull/44)<br>未合并 | ★&nbsp;2 | 根据[维护者反馈](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8196835778)加入论文样例和引用位置映射。[新版评测](https://github.com/zfen0061-lang/PaperMindAI/commit/ef35b958407bd22dd5e82a73c5f2047b8380079c)把检索深度从 3 调到 6，证据齐全的问题由 7/8 增至 8/8。 |
-
-<details>
-<summary>展开其余 17 个上游补丁</summary>
-
-| 上游与 PR | 上游星数 | 我解决的问题 |
-| --- | ---: | --- |
-| [MDX #2723](https://github.com/mdx-js/mdx/pull/2723)<br>未合并 | ★&nbsp;19,916 | 编译为函数体时，把 recma 插件追加的导出也纳入最终结果。 |
-| [Spotify Luigi #3559](https://github.com/spotify/luigi/pull/3559)<br>未合并 | ★&nbsp;18,813 | Windows 本地目标使用 Python 流式 gzip，同时保留原子写入语义。 |
-| [Chartist #1571](https://github.com/chartist-js/chartist/pull/1571)<br>未合并 | ★&nbsp;13,472 | 为柱状图增加可设置的基线，展示正数低于目标时的差额。 |
-| [AntV G2 #8653](https://github.com/antvis/G2/pull/8653)<br>未合并 | ★&nbsp;12,700 | 柱宽受限时，让堆叠柱之间的连接线贴合实际渲染边缘。 |
-| [Prompt Toolkit #2230](https://github.com/prompt-toolkit/python-prompt-toolkit/pull/2230)<br>未合并 | ★&nbsp;10,647 | 路径补全可选追加本机目录分隔符，避免重复斜杠。 |
-| [Sphinx #15046](https://github.com/sphinx-doc/sphinx/pull/15046)<br>未合并 | ★&nbsp;8,133 | 从书名生成 EPUB 默认文件名时，保留中文等 Unicode 字母和数字。 |
-| [AlaSQL #3407](https://github.com/AlaSQL/alasql/pull/3407)<br>未合并 | ★&nbsp;7,304 | 保留索引创建时绑定的参数，使后续插入和已有行使用同一套键值。 |
-| [Choices.js #1523](https://github.com/Choices-js/Choices/pull/1523)<br>未合并 | ★&nbsp;6,816 | 多选搜索控件将删除按钮放到列表选项之外，改善辅助技术下的交互。 |
-| [Chrono #760](https://github.com/wanasit/chrono/pull/760)<br>未合并 | ★&nbsp;5,312 | 解析英语中的 “Monday after next”，并正确合并后面的时间。 [覆盖率检查](https://github.com/wanasit/chrono/pull/760#issuecomment-8206841677)通过。 |
-| [autopep8 #888](https://github.com/hhatto/autopep8/pull/888)<br>未合并 | ★&nbsp;4,653 | 选区覆盖整份文件时执行全局修复，局部选区仍限制修改范围。 |
-| [taze #362](https://github.com/made-in-common/taze/pull/362)<br>未合并 | ★&nbsp;4,316 | 支持按名称排除 pnpm、Yarn 与 Bun 工作区的依赖目录。 |
-| [spartan #2007](https://github.com/spartan-ng/spartan/pull/2007)<br>未合并 | ★&nbsp;3,038 | 让组合框选项跟随父控件的禁用状态。 |
-| [Django Tables 2 #1078](https://github.com/jieter/django-tables2/pull/1078)<br>未合并 | ★&nbsp;2,005 | 允许表格和列为表头排序链接设置自定义 HTML 属性。 |
-| [Django REST JSON:API #1375](https://github.com/django-json-api/django-rest-framework-json-api/pull/1375)<br>未合并 | ★&nbsp;1,254 | 把序列化得到的 StringRelatedField 值用作关联标识，省去重复查询。 |
-| [Advanced Camera Card #3043](https://github.com/dermotduffy/advanced-camera-card/pull/3043)<br>未合并 | ★&nbsp;1,253 | 调整媒体筛选下拉层，让较矮抽屉外的最后一个选项仍可点击。 |
-| [REA #26551](https://github.com/morluto/rea/pull/26551)<br>草稿 | ★&nbsp;516,786 | 修复语言提示条遮挡页脚焦点的问题，在 320 × 540 的窗口下放大文字到 125% 复测键盘导航。 |
-| [Frictionless #1918](https://github.com/frictionlessdata/frictionless-py/pull/1918)<br>未合并 | ★&nbsp;870 | 读写日期字段时保留 0001 等四位年份，避免写回后丢失前导零。 |
-
-</details>
-
-**问题报告 · [QwenPaw #9554](https://github.com/agentscope-ai/QwenPaw/issues/9554) · 上游 ★ 38,832**　排在有效通知前面的失效记录从 499 条增加到 500 条后，较早的任务连续三轮都没收到通知。[离线对照记录](https://zfen0061-lang.github.io/zh/open-source/#notification-report)使用合成数据，由 AI 编程助手执行，尚待独立复核。
-
-**复现与讨论**　我在 Hello-Agents 对照了[预报遗漏和温度错误](https://github.com/datawhalechina/hello-agents/issues/542#issuecomment-8190831108)，并为另一位作者的 PR 补充了[多行笔记重载用例](https://github.com/datawhalechina/hello-agents/pull/1129#issuecomment-8190822996)。在 Orca 讨论了[中文回退字体](https://github.com/stablyai/orca/discussions/6231#discussioncomment-20884344)和[补充本地提交](https://github.com/stablyai/orca/discussions/7833#discussioncomment-20884411)，也在 workmux 提出[隔离依赖目录的方案](https://github.com/raine/workmux/discussions/409#discussioncomment-20884401)。
-
-[搜索全部贡献](https://zfen0061-lang.github.io/zh/open-source/#patches) · [技术笔记与交互示例](https://zfen0061-lang.github.io/zh/engineering/) · [英文验收记录](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/ENGINEERING.md)
 
 ## 从问题到验证
 

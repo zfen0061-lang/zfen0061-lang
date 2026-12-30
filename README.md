@@ -12,17 +12,17 @@ I study **Computer Science at Monash University** and I’m looking for software
 <tr>
 <td width="33%" valign="top">
 <a href="https://zfen0061-lang.github.io/csv-keycheck/?lang=en&demo=join"><img src="./art/csv-keycheck.svg" width="100%" alt="Order IDs with and without leading zeroes"></a>
-<p><strong><a href="https://zfen0061-lang.github.io/projects/csv-keycheck/">CSV KeyCheck</a></strong><br><sub>JavaScript · Web Workers</sub></p>
+<p><strong><a href="https://zfen0061-lang.github.io/projects/csv-keycheck/">CSV KeyCheck</a></strong><br><sub>JavaScript · Web Workers · <a href="https://github.com/zfen0061-lang/csv-keycheck/releases/tag/v0.2.0">v0.2.0</a></sub></p>
 <p>Catch spreadsheet joins that silently duplicate orders. In the sample, Excel turns <b>8 matches into 14</b>. Trace each extra pair back to the original rows.</p>
 </td>
 <td width="33%" valign="top">
 <a href="https://zfen0061-lang.github.io/pytest-rollcall/#en"><img src="./art/pytest-rollcall.svg" width="100%" alt="Overlapping test runs and untested cases"></a>
-<p><strong><a href="https://zfen0061-lang.github.io/projects/pytest-rollcall/">pytest-rollcall</a></strong><br><sub>Python · pytest · xdist</sub></p>
+<p><strong><a href="https://zfen0061-lang.github.io/projects/pytest-rollcall/">pytest-rollcall</a></strong><br><sub>Python · pytest · xdist · <a href="https://github.com/zfen0061-lang/pytest-rollcall/releases/tag/v0.1.0">v0.1.0</a></sub></p>
 <p>Two green runs each passed 60 tests but missed <b>10 of 100</b>. Compare test IDs, rerun the gaps and flag stale results.</p>
 </td>
 <td width="33%" valign="top">
 <a href="https://zfen0061-lang.github.io/queueweave-llm/"><img src="./art/queueweave-llm.svg" width="100%" alt="A scheduling experiment with two request queues"></a>
-<p><strong><a href="https://zfen0061-lang.github.io/projects/queueweave-llm/">QueueWeave LLM</a></strong><br><sub>Go · WebAssembly · SSE</sub></p>
+<p><strong><a href="https://zfen0061-lang.github.io/projects/queueweave-llm/">QueueWeave LLM</a></strong><br><sub>Go · WebAssembly · SSE · <a href="https://github.com/zfen0061-lang/queueweave-llm/releases/tag/v1.1.0">v1.1.0</a></sub></p>
 <p>Replay <b>3,921 requests</b> through a Go scheduler. Adjust priority for chat and code, then compare wait times, missed deadlines and rejections.</p>
 </td>
 </tr>
@@ -38,6 +38,58 @@ I study **Computer Science at Monash University** and I’m looking for software
 **16 projects to explore** &nbsp; [15 case studies](https://zfen0061-lang.github.io/projects/) and the standalone [expense calculator](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2). Seven projects have public source. 🔒 marks eight private repositories with public write-ups.
 
 [中文项目介绍](https://zfen0061-lang.github.io/zh/projects/) · [开源贡献与评审记录](https://zfen0061-lang.github.io/zh/open-source/)
+
+## Open source
+
+**24 upstream pull requests** &nbsp; [1 Merged](https://zfen0061-lang.github.io/open-source/?category=merged#patches) · [1 In review](https://zfen0061-lang.github.io/open-source/?category=review#patches) · [21 Open PRs](https://zfen0061-lang.github.io/open-source/?category=open#patches) · [1 Draft](https://zfen0061-lang.github.io/open-source/?category=draft#patches)
+
+“In review” follows the project’s `in-review` label. The other open, non-draft submissions appear under “Open PR”. Each group is sorted by upstream stars as of 30 Dec 2026 UTC.
+
+| Pull request & issue | Stage | Upstream ★ | Change and evidence |
+| --- | --- | ---: | --- |
+| [M3E #222](https://github.com/matraic/m3e/pull/222)<br>[Issue #219](https://github.com/matraic/m3e/issues/219) | **Merged** | 382 | Restored keyboard access to long dialogs. Two new regression tests failed on the original build. **42/42** Chromium dialog scenarios passed after the fix. [Merged commit](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [Maintainer feedback](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) |
+| [Optimus UI #2664](https://github.com/openng-org/optimus-ui/pull/2664)<br>[Issue #2662](https://github.com/openng-org/optimus-ui/issues/2662) | In review | 878 | Fixed overlay placement in right-to-left layouts. After [review](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397), narrowed the fix and removed a 5.25 px drift during the opening animation. All 154 focused tests passed on the [revision](https://github.com/zfen0061-lang/optimus-ui/commit/66fe3a5f3756de350631508da831bbba6837c8dc). |
+| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>[Issue #86002](https://github.com/stablyai/orca/issues/86002)<br>[Checks](https://github.com/stablyai/orca/pull/93592/checks) | Open PR | 225,431 | Let busy hosts cap concurrent Git jobs across workspaces and reuse successful directory listings. Keep the existing defaults. |
+| [Apache ECharts #22125](https://github.com/apache/echarts/pull/22125)<br>[Issue #12594](https://github.com/apache/echarts/issues/12594) | Open PR | 68,158 | Refresh a chart’s open data view without losing unsaved edits. [Try it](https://zfen0061-lang.github.io/engineering/#editor) · [Five regression tests](https://github.com/zfen0061-lang/echarts/blob/e3f858e966e711b2250d1781b664445aa2c333e4/test/ut/spec/component/toolbox/dataView.test.ts) · Awaiting review. |
+| [Editor.js #3125](https://github.com/codex-team/editor.js/pull/3125)<br>[Issue #2976](https://github.com/codex-team/editor.js/issues/2976) | Open PR | 32,028 | Anchor the toolbar to a visible input when a hidden field comes first. Two new Cypress tests reproduced the bug. All 11 passed with the patch. |
+| [MDX #2723](https://github.com/mdx-js/mdx/pull/2723)<br>[Issue #2722](https://github.com/mdx-js/mdx/issues/2722) | Open PR | 19,916 | Include exports added by recma plugins when compiling an MDX function body. |
+| [Spotify Luigi #3559](https://github.com/spotify/luigi/pull/3559)<br>[Issue #3036](https://github.com/spotify/luigi/issues/3036)<br>[Checks](https://github.com/spotify/luigi/pull/3559/checks) | Open PR | 18,812 | Stream gzip on Windows while retaining atomic writes. All three new tests passed. A [scheduler test](https://github.com/spotify/luigi/actions/runs/52566787316/job/162648089489) failed on Python 3.13. |
+
+<details>
+<summary>Show 16 more open pull requests</summary>
+
+| Pull request & issue | Stage | Upstream ★ | Change and evidence |
+| --- | --- | ---: | --- |
+| [Chartist #1571](https://github.com/chartist-js/chartist/pull/1571)<br>[Issue #701](https://github.com/chartist-js/chartist/issues/701) | Open PR | 13,472 | Draw bars from a custom baseline so a positive value can sit below its target. |
+| [AntV G2 #8653](https://github.com/antvis/G2/pull/8653)<br>[Issue #5500](https://github.com/antvis/G2/issues/5500) | Open PR | 12,700 | Align links to the visible edges of stacked bars when the maximum width limits the rendered bar. |
+| [Prompt Toolkit #2230](https://github.com/prompt-toolkit/python-prompt-toolkit/pull/2230)<br>[Issue #1864](https://github.com/prompt-toolkit/python-prompt-toolkit/issues/1864) | Open PR | 10,647 | Offer a native directory separator on path completion without adding a second slash. |
+| [Sphinx #15046](https://github.com/sphinx-doc/sphinx/pull/15046)<br>[Issue #9502](https://github.com/sphinx-doc/sphinx/issues/9502) | Open PR | 8,133 | Keep Unicode letters and numbers when creating a default EPUB filename from a book title. |
+| [AlaSQL #3407](https://github.com/AlaSQL/alasql/pull/3407)<br>[Issue #3326](https://github.com/AlaSQL/alasql/issues/3326) | Open PR | 7,304 | Keep the parameter values bound when creating an index so later inserts use the same keys. |
+| [Choices.js #1523](https://github.com/Choices-js/Choices/pull/1523)<br>[Issue #1348](https://github.com/Choices-js/Choices/issues/1348) | Open PR | 6,816 | Keep remove buttons outside listbox options in searchable multiple selects. |
+| [Chrono #760](https://github.com/wanasit/chrono/pull/760)<br>[Issue #438](https://github.com/wanasit/chrono/issues/438) | Open PR | 5,312 | Parse English dates such as “Monday after next” and keep the following time attached. [Coverage check passed](https://github.com/wanasit/chrono/pull/760#issuecomment-8206841677). |
+| [autopep8 #888](https://github.com/hhatto/autopep8/pull/888)<br>[Issue #241](https://github.com/hhatto/autopep8/issues/241) | Open PR | 4,653 | Apply whole-file fixes when a line range covers every line, while respecting smaller selections. |
+| [taze #362](https://github.com/made-in-common/taze/pull/362)<br>[Issue #206](https://github.com/made-in-common/taze/issues/206) | Open PR | 4,316 | Exclude named workspace catalogs from dependency updates across pnpm, Yarn and Bun. |
+| [spartan #2007](https://github.com/spartan-ng/spartan/pull/2007)<br>[Issue #2006](https://github.com/spartan-ng/spartan/issues/2006) | Open PR | 3,038 | Disable combobox options when the parent control is disabled. |
+| [pyparsing #831](https://github.com/pyparsing/pyparsing/pull/831)<br>[Issue #525](https://github.com/pyparsing/pyparsing/issues/525) | Open PR | 2,498 | Avoid copying the same grammar subtree repeatedly. An 80-level test went from 3,320 word copies to 81. |
+| [Django Tables 2 #1078](https://github.com/jieter/django-tables2/pull/1078)<br>[Issue #908](https://github.com/jieter/django-tables2/issues/908) | Open PR | 2,005 | Let tables and columns add custom HTML attributes to sortable header links. |
+| [Django REST JSON:API #1375](https://github.com/django-json-api/django-rest-framework-json-api/pull/1375)<br>[Issue #1236](https://github.com/django-json-api/django-rest-framework-json-api/issues/1236) | Open PR | 1,254 | Use serialized StringRelatedField values for relationship identifiers without another lookup. |
+| [Advanced Camera Card #3043](https://github.com/dermotduffy/advanced-camera-card/pull/3043)<br>[Issue #2638](https://github.com/dermotduffy/advanced-camera-card/issues/2638) | Open PR | 1,253 | Keep the last media filter option clickable beyond the edge of a short drawer. |
+| [Frictionless #1918](https://github.com/frictionlessdata/frictionless-py/pull/1918)<br>[Issue #1849](https://github.com/frictionlessdata/frictionless-py/issues/1849) | Open PR | 870 | Preserve four-digit years such as 0001 through a calendar field round trip. |
+| [PaperMindAI #44](https://github.com/sat-06/PaperMindAI/pull/44)<br>[Issue #21](https://github.com/sat-06/PaperMindAI/issues/21)<br>[Checks](https://github.com/sat-06/PaperMindAI/pull/44/checks) | Open PR | 2 | After [review](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8196835778), added paper-like fixtures and mapped citation positions. In the [revision](https://github.com/zfen0061-lang/PaperMindAI/commit/ef35b958407bd22dd5e82a73c5f2047b8380079c), increasing retrieval depth from 3 to 6 raised complete evidence from 7/8 questions to 8/8. |
+
+</details>
+
+**Draft · [REA #26551](https://github.com/morluto/rea/pull/26551) · ★ 516,841**
+
+A wrapped language prompt hid the focused footer link. The prompt now reserves its own height. At 320 px and 125% text, the link was reachable by Tab and click across 26 language suggestions. [Patch and regression test](https://github.com/morluto/rea/pull/26551/files) · [Awaiting author sign-off](https://github.com/morluto/rea/blob/main/CONTRIBUTING.md#pull-request-ownership-and-readiness)
+
+### Reports and discussions
+
+**Bug report · [QwenPaw #9554](https://github.com/agentscope-ai/QwenPaw/issues/9554) · ★ 38,834 upstream.** One valid notification arrived with 499 newer records for missing chats ahead of it. With 500, it never arrived in three passes. The AI-assisted [offline reproduction](https://zfen0061-lang.github.io/open-source/#notification-report) uses synthetic data and awaits independent verification.
+
+**Reproductions and discussions** &nbsp; In Hello-Agents I traced [missing forecasts and incorrect temperatures](https://github.com/datawhalechina/hello-agents/issues/542#issuecomment-8190831108) and shared a [multiline note regression](https://github.com/datawhalechina/hello-agents/pull/1129#issuecomment-8190822996) on another author’s PR. I also wrote about [Chinese fallback fonts](https://github.com/stablyai/orca/discussions/6231#discussioncomment-20884344) and [amending a local commit](https://github.com/stablyai/orca/discussions/7833#discussioncomment-20884411) in Orca, and [isolating build directories](https://github.com/raine/workmux/discussions/409#discussioncomment-20884401) in workmux.
+
+[Search all contributions](https://zfen0061-lang.github.io/open-source/#patches) · [Engineering evidence](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/ENGINEERING.md) · [Upstream merges](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+-user%3Azfen0061-lang+is%3Amerged&type=pullrequests)
 
 ## Selected projects
 
@@ -115,51 +167,6 @@ I study **Computer Science at Monash University** and I’m looking for software
 | [Polo CopyTrade](https://zfen0061-lang.github.io/projects/polo-copytrade/)<br>Python · Playwright · Futures API | Reconcile uncertain responses before retrying an order. [Virtual-fund verification](https://github.com/zfen0061-lang/polo-copytrade/blob/main/docs/DEMO_VERIFICATION.md) covered four orders and a recovered cancellation. | [Code](https://github.com/zfen0061-lang/polo-copytrade) |
 | [Aoying Monitor](https://zfen0061-lang.github.io/projects/aoying-monitor/)<br>Python · Playwright · SMTP | Distinguish same-second events, ignore old pages and resume failed notifications after restart. **17 offline tests** passed across monitoring and simulation. | [🔒 Private code](https://zfen0061-lang.github.io/projects/aoying-monitor/#repository) |
 | [Under One Roof](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2)<br>Shared expenses | Split bills for 2–10 roommates by participant or custom amount. A ¥10 bill divides into ¥3.34, ¥3.33 and ¥3.33. Copy the settlement list to see who owes whom. | [Live demo · 中文](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2) |
-
-## Open source
-
-**24 upstream pull requests** include 1 merged, 22 open and 1 draft. The index also covers [7 public projects](https://zfen0061-lang.github.io/open-source/?category=projects#patches) and [6 community posts](https://zfen0061-lang.github.io/open-source/?category=community#patches). Stars belong to the upstream repositories. Counts and states are a snapshot from 30 Dec 2026 UTC.
-
-| Upstream PR | Repo stars | What I worked on |
-| --- | ---: | --- |
-| [M3E #222](https://github.com/matraic/m3e/pull/222)<br>**Merged** | ★&nbsp;382 | Restored keyboard access to long dialogs. Two new regression tests failed on the original build. **42/42** Chromium dialog scenarios passed after the fix. [Merged commit](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [Maintainer feedback](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) |
-| [Optimus UI #2664](https://github.com/openng-org/optimus-ui/pull/2664)<br>In review | ★&nbsp;878 | After [review](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397), narrowed the fix and removed a 5.25 px drift during the opening animation. All 154 focused tests passed on the [revision](https://github.com/zfen0061-lang/optimus-ui/commit/66fe3a5f3756de350631508da831bbba6837c8dc). |
-| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>Open PR | ★&nbsp;225,314 | Let busy hosts cap concurrent Git jobs across workspaces and reuse successful directory listings. Keep the existing defaults. |
-| [Apache ECharts #22125](https://github.com/apache/echarts/pull/22125)<br>Open PR | ★&nbsp;68,158 | Refresh a chart’s open data view without losing unsaved edits. [Try it](https://zfen0061-lang.github.io/engineering/#editor) · [Five regression tests](https://github.com/zfen0061-lang/echarts/blob/e3f858e966e711b2250d1781b664445aa2c333e4/test/ut/spec/component/toolbox/dataView.test.ts) |
-| [pyparsing #831](https://github.com/pyparsing/pyparsing/pull/831)<br>Open PR | ★&nbsp;2,498 | Avoid copying the same grammar subtree repeatedly. An 80-level test went from 3,320 word copies to 81. |
-| [Editor.js #3125](https://github.com/codex-team/editor.js/pull/3125)<br>Open PR | ★&nbsp;32,028 | Anchor the toolbar to a visible input when a hidden field comes first. Two new Cypress tests reproduced the bug. All 11 passed with the patch. |
-| [PaperMindAI #44](https://github.com/sat-06/PaperMindAI/pull/44)<br>Open PR | ★&nbsp;2 | After [review](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8196835778), added paper-like fixtures and mapped citation positions. In the [revision](https://github.com/zfen0061-lang/PaperMindAI/commit/ef35b958407bd22dd5e82a73c5f2047b8380079c), increasing retrieval depth from 3 to 6 raised complete evidence from 7/8 questions to 8/8. |
-
-<details>
-<summary>View 17 more upstream patches</summary>
-
-| Upstream PR | Repo stars | What I worked on |
-| --- | ---: | --- |
-| [MDX #2723](https://github.com/mdx-js/mdx/pull/2723)<br>Open PR | ★&nbsp;19,916 | Include exports added by recma plugins when compiling an MDX function body. |
-| [Spotify Luigi #3559](https://github.com/spotify/luigi/pull/3559)<br>Open PR | ★&nbsp;18,813 | Use Python’s streaming gzip on Windows and keep the target’s atomic write behavior intact. |
-| [Chartist #1571](https://github.com/chartist-js/chartist/pull/1571)<br>Open PR | ★&nbsp;13,472 | Draw bars from a custom baseline so a positive value can sit below its target. |
-| [AntV G2 #8653](https://github.com/antvis/G2/pull/8653)<br>Open PR | ★&nbsp;12,700 | Align links to the visible edges of stacked bars when the maximum width limits the rendered bar. |
-| [Prompt Toolkit #2230](https://github.com/prompt-toolkit/python-prompt-toolkit/pull/2230)<br>Open PR | ★&nbsp;10,647 | Offer a native directory separator on path completion without adding a second slash. |
-| [Sphinx #15046](https://github.com/sphinx-doc/sphinx/pull/15046)<br>Open PR | ★&nbsp;8,133 | Keep Unicode letters and numbers when creating a default EPUB filename from a book title. |
-| [AlaSQL #3407](https://github.com/AlaSQL/alasql/pull/3407)<br>Open PR | ★&nbsp;7,304 | Keep the parameter values bound when creating an index so later inserts use the same keys. |
-| [Choices.js #1523](https://github.com/Choices-js/Choices/pull/1523)<br>Open PR | ★&nbsp;6,816 | Keep remove buttons outside listbox options in searchable multiple selects. |
-| [Chrono #760](https://github.com/wanasit/chrono/pull/760)<br>Open PR | ★&nbsp;5,312 | Parse English dates such as “Monday after next” and keep the following time attached. [Coverage check passed](https://github.com/wanasit/chrono/pull/760#issuecomment-8206841677). |
-| [autopep8 #888](https://github.com/hhatto/autopep8/pull/888)<br>Open PR | ★&nbsp;4,653 | Apply whole-file fixes when a line range covers every line, while respecting smaller selections. |
-| [taze #362](https://github.com/made-in-common/taze/pull/362)<br>Open PR | ★&nbsp;4,316 | Exclude named workspace catalogs from dependency updates across pnpm, Yarn and Bun. |
-| [spartan #2007](https://github.com/spartan-ng/spartan/pull/2007)<br>Open PR | ★&nbsp;3,038 | Disable combobox options when the parent control is disabled. |
-| [Django Tables 2 #1078](https://github.com/jieter/django-tables2/pull/1078)<br>Open PR | ★&nbsp;2,005 | Let tables and columns add custom HTML attributes to sortable header links. |
-| [Django REST JSON:API #1375](https://github.com/django-json-api/django-rest-framework-json-api/pull/1375)<br>Open PR | ★&nbsp;1,254 | Use serialized StringRelatedField values for relationship identifiers without another lookup. |
-| [Advanced Camera Card #3043](https://github.com/dermotduffy/advanced-camera-card/pull/3043)<br>Open PR | ★&nbsp;1,253 | Keep the last media filter option clickable beyond the edge of a short drawer. |
-| [REA #26551](https://github.com/morluto/rea/pull/26551)<br>Draft | ★&nbsp;516,786 | Keep focused footer links visible under the language prompt on small screens. Checked at 320 × 540 with text at 125%. |
-| [Frictionless #1918](https://github.com/frictionlessdata/frictionless-py/pull/1918)<br>Open PR | ★&nbsp;870 | Preserve four-digit years such as 0001 through a calendar field round trip. |
-
-</details>
-
-**Bug report · [QwenPaw #9554](https://github.com/agentscope-ai/QwenPaw/issues/9554) · ★ 38,832 upstream.** One valid notification arrived with 499 newer records for missing chats ahead of it. With 500, it never arrived in three passes. The AI-assisted [offline reproduction](https://zfen0061-lang.github.io/open-source/#notification-report) uses synthetic data and awaits independent verification.
-
-**Reproductions and discussions** &nbsp; In Hello-Agents I traced [missing forecasts and incorrect temperatures](https://github.com/datawhalechina/hello-agents/issues/542#issuecomment-8190831108) and shared a [multiline note regression](https://github.com/datawhalechina/hello-agents/pull/1129#issuecomment-8190822996) on another author’s PR. I also wrote about [Chinese fallback fonts](https://github.com/stablyai/orca/discussions/6231#discussioncomment-20884344) and [amending a local commit](https://github.com/stablyai/orca/discussions/7833#discussioncomment-20884411) in Orca, and [isolating build directories](https://github.com/raine/workmux/discussions/409#discussioncomment-20884401) in workmux.
-
-[Search all contributions](https://zfen0061-lang.github.io/open-source/#patches) · [Engineering evidence](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/ENGINEERING.md) · [Upstream merges](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+-user%3Azfen0061-lang+is%3Amerged&type=pullrequests)
 
 [Contact](https://zfen0061-lang.github.io/contact/) &nbsp; · &nbsp; [All projects](https://zfen0061-lang.github.io/projects/) &nbsp; · &nbsp; [中文技术栈](https://zfen0061-lang.github.io/zh/about/)
 
