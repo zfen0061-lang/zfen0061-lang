@@ -2,31 +2,35 @@
 
 [Profile](https://github.com/zfen0061-lang) · [Interactive examples](https://zfen0061-lang.github.io/engineering/) · [中文项目笔记](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/CASES.zh-CN.md)
 
+## [Optimus UI · Merged PR #2664](https://github.com/openng-org/optimus-ui/pull/2664) &nbsp; / &nbsp; Angular · 31 Dec 2026
+
+A date picker could slide off either side of a 414 px screen in a right-to-left layout. The [first review](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397) caught a second problem. Repositioning a partially scaled panel during its opening animation could leave a 5.25 px gap even in left-to-right mode.
+
+The [revision](https://github.com/zfen0061-lang/optimus-ui/commit/66fe3a5f3756de350631508da831bbba6837c8dc) uses the layout width and chooses the starting edge from the text direction. All 154 focused tests passed. The full run passed 7,706 tests and skipped 90, including the focused suite in those totals. Separate Chromium and WebKit checks covered both directions. Firefox verification remains incomplete.
+
+[Commit on main](https://github.com/openng-org/optimus-ui/commit/f9484e689f3ed4ca510b26b9b1c9ea82f6761d2d) · [Maintainer approval](https://github.com/openng-org/optimus-ui/pull/2664#pullrequestreview-6565902495) · [Completed issue](https://github.com/openng-org/optimus-ui/issues/2662)
+
 ## [M3E · Merged PR #222](https://github.com/matraic/m3e/pull/222) &nbsp; / &nbsp; TypeScript · Accessibility
 
 Keyboard users could reach the footer of a long dialog but had no way to scroll the message. The fix adds a tab stop when text overflows and the message has no other tabbable elements. Both new scenarios failed on the original build. **All 42 Chromium dialog scenarios passed** with the fix, including Tab and PageDown.
 
 [User report](https://github.com/matraic/m3e/issues/219) · [Commit on main](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [Maintainer feedback](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) · [Contributors](https://github.com/matraic/m3e/graphs/contributors)
 
-## [Optimus UI · PR #2664](https://github.com/openng-org/optimus-ui/pull/2664) &nbsp; / &nbsp; Angular · In review
-
-A date picker could slide off either side of a 414 px screen in a right-to-left layout. The [first review](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397) caught a second problem. Repositioning a partially scaled panel during its opening animation could leave a 5.25 px gap even in left-to-right mode.
-
-The [revision](https://github.com/zfen0061-lang/optimus-ui/commit/66fe3a5f3756de350631508da831bbba6837c8dc) uses the layout width and chooses the starting edge from the text direction. All 154 focused tests passed. The full run passed 7,706 tests and skipped 90, including the focused suite in those totals. Separate Chromium and WebKit checks covered both directions. Firefox verification remains incomplete.
-
-## [Apache ECharts · PR #22125](https://github.com/apache/echarts/pull/22125) &nbsp; / &nbsp; TypeScript
-
-A chart updated from 10 to 20 while its open data view still showed 10. I submitted a fix that refreshes the existing editor and preserves unsaved edits. Three of the five new tests failed on the original code. **All five passed with the patch.**
-
-[User report](https://github.com/apache/echarts/issues/12594) · [Implementation](https://github.com/zfen0061-lang/echarts/blob/e3f858e966e711b2250d1781b664445aa2c333e4/src/component/toolbox/feature/DataView.ts) · [Regression tests](https://github.com/zfen0061-lang/echarts/blob/e3f858e966e711b2250d1781b664445aa2c333e4/test/ut/spec/component/toolbox/dataView.test.ts)
-
-## [PaperMindAI · PR #44](https://github.com/sat-06/PaperMindAI/pull/44) &nbsp; / &nbsp; Python · ONNX · FAISS
+## [PaperMindAI · Merged PR #44](https://github.com/sat-06/PaperMindAI/pull/44) &nbsp; / &nbsp; Python · ONNX · FAISS · 31 Dec 2026
 
 The original offline retrieval benchmark covered eight questions over nine synthetic pages. The first result was relevant for every query, yet one comparison needed a second page ranked fourth. That left **Recall@3 at 93.75%** even with MRR@3 of 1.00. A community member reproduced the results on Linux.
 
 After [the maintainer asked about citation coverage](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8196835778), I [reworked the fixture and the metrics](https://github.com/zfen0061-lang/PaperMindAI/commit/ef35b958407bd22dd5e82a73c5f2047b8380079c). Each expected page maps to its first source number, or to a missing value. Moving from three to six results raised complete evidence from 7/8 to 8/8 questions. Mean evidence precision fell from 37.50% to 20.83%. Claim support still needs a separate review of the answer.
 
 [Original benchmark](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/benchmark_retrieval.py) · [Questions and labels](https://github.com/zfen0061-lang/PaperMindAI/blob/2dbd751b37e167a39de5e97c4f4468ed47fdc320/backend/scripts/retrieval_cases.json) · [Linux reproduction](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8189896328)
+
+[Commit on main](https://github.com/sat-06/PaperMindAI/commit/c9d4dc9f7403b0d05ecdf005d3caf8820756097c) · [Maintainer approval](https://github.com/sat-06/PaperMindAI/pull/44#pullrequestreview-6570940210) · [Completed issue](https://github.com/sat-06/PaperMindAI/issues/21)
+
+## [Apache ECharts · PR #22125](https://github.com/apache/echarts/pull/22125) &nbsp; / &nbsp; TypeScript
+
+A chart updated from 10 to 20 while its open data view still showed 10. I submitted a fix that refreshes the existing editor and preserves unsaved edits. Three of the five new tests failed on the original code. **All five passed with the patch.**
+
+[User report](https://github.com/apache/echarts/issues/12594) · [Implementation](https://github.com/zfen0061-lang/echarts/blob/e3f858e966e711b2250d1781b664445aa2c333e4/src/component/toolbox/feature/DataView.ts) · [Regression tests](https://github.com/zfen0061-lang/echarts/blob/e3f858e966e711b2250d1781b664445aa2c333e4/test/ut/spec/component/toolbox/dataView.test.ts)
 
 OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+-user%3Azfen0061-lang+is%3Amerged&type=pullrequests)
 
