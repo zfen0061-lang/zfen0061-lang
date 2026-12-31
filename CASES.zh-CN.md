@@ -12,24 +12,24 @@
 <tr>
 <td width="33%" valign="top">
 <a href="https://zfen0061-lang.github.io/csv-keycheck/?lang=zh&demo=join"><img src="./art/csv-keycheck.svg" width="100%" alt="保留前导零的订单号"></a>
-<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/csv-keycheck/">CSV KeyCheck</a></strong><br><sub>JavaScript · Web Workers · <a href="https://github.com/zfen0061-lang/csv-keycheck/releases/tag/v0.2.0">v0.2.0</a></sub></p>
-<p>离线核对两张表的编号。样例经 Excel 导入后，原来 <b>8 对匹配变成了 14 对</b>。逐行追查额外的 6 对来自哪里。</p>
+<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/csv-keycheck/">CSV KeyCheck</a></strong><br><sub>JavaScript · Web Workers · <a href="https://github.com/zfen0061-lang/csv-keycheck/releases/tag/v0.3.0">v0.3.0</a></sub></p>
+<p>拖入两张表，看看 <b>8 对匹配为什么变成 14 对</b>。逐对查看原始编号和行号，把多出来的 6 对导出成 Excel。</p>
 </td>
 <td width="33%" valign="top">
-<a href="https://zfen0061-lang.github.io/pytest-rollcall/#zh"><img src="./art/pytest-rollcall.svg" width="100%" alt="对照多轮测试的覆盖范围"></a>
-<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/pytest-rollcall/">pytest-rollcall</a></strong><br><sub>Python · pytest · xdist · <a href="https://github.com/zfen0061-lang/pytest-rollcall/releases/tag/v0.1.0">v0.1.0</a></sub></p>
-<p>两轮各通过 60 项，合起来却<b>漏跑了 10 项</b>。按测试 ID 对照记录，补跑遗漏用例，识别过期结果。</p>
+<a href="https://zfen0061-lang.github.io/pytest-rollcall/junit/#zh"><img src="./art/pytest-rollcall.svg" width="100%" alt="对照多轮测试的覆盖范围"></a>
+<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/pytest-rollcall/">pytest-rollcall</a></strong><br><sub>Python · pytest · xdist · <a href="https://github.com/zfen0061-lang/pytest-rollcall/releases/tag/v0.2.0">v0.2.0</a></sub></p>
+<p>两轮各通过 60 项，怎么还<b>漏了 10 项</b>？在浏览器里对比 pytest 的 XML 报告，查出重复、漏跑和结果不一致的测试。</p>
 </td>
 <td width="33%" valign="top">
-<a href="https://zfen0061-lang.github.io/queueweave-llm/"><img src="./art/queueweave-llm.svg" width="100%" alt="聊天和代码任务的调度队列"></a>
-<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/queueweave-llm/">QueueWeave LLM</a></strong><br><sub>Go · WebAssembly · SSE · <a href="https://github.com/zfen0061-lang/queueweave-llm/releases/tag/v1.1.0">v1.1.0</a></sub></p>
-<p>在浏览器中用 Go 调度器回放 <b>3,921 个请求</b>。调整聊天和代码任务的优先级，比较等待时间、超时和拒绝数。</p>
+<a href="https://zfen0061-lang.github.io/queueweave-llm/#replay=azure-later&lang=zh&workers=12&chat=24"><img src="./art/queueweave-llm.svg" width="100%" alt="聊天和代码任务的调度队列"></a>
+<p><strong><a href="https://zfen0061-lang.github.io/zh/projects/queueweave-llm/">QueueWeave LLM</a></strong><br><sub>Go · WebAssembly · SSE · <a href="https://github.com/zfen0061-lang/queueweave-llm/releases/tag/v1.2.0">v1.2.0</a></sub></p>
+<p>把对话权重从 24 调到 1。为什么<b>总达标数多了 65，聊天达标数却少了 612</b>？用 3,921 条公开请求和模拟耗时重放。</p>
 </td>
 </tr>
 <tr>
 <td><a href="https://zfen0061-lang.github.io/csv-keycheck/?lang=zh&demo=join">演示</a> · <a href="https://github.com/zfen0061-lang/csv-keycheck">源码</a> · <a href="https://github.com/zfen0061-lang/csv-keycheck/commits/main/?author=zfen0061-lang">提交</a></td>
-<td><a href="https://zfen0061-lang.github.io/pytest-rollcall/#zh">演示</a> · <a href="https://github.com/zfen0061-lang/pytest-rollcall">源码</a> · <a href="https://github.com/zfen0061-lang/pytest-rollcall/commits/main/?author=zfen0061-lang">提交</a></td>
-<td><a href="https://zfen0061-lang.github.io/queueweave-llm/">演示</a> · <a href="https://github.com/zfen0061-lang/queueweave-llm">源码</a> · <a href="https://github.com/zfen0061-lang/queueweave-llm/commits/main/?author=zfen0061-lang">提交</a></td>
+<td><a href="https://zfen0061-lang.github.io/pytest-rollcall/junit/#zh">演示</a> · <a href="https://github.com/zfen0061-lang/pytest-rollcall">源码</a> · <a href="https://github.com/zfen0061-lang/pytest-rollcall/commits/main/?author=zfen0061-lang">提交</a></td>
+<td><a href="https://zfen0061-lang.github.io/queueweave-llm/#replay=azure-later&lang=zh&workers=12&chat=24">演示</a> · <a href="https://github.com/zfen0061-lang/queueweave-llm">源码</a> · <a href="https://github.com/zfen0061-lang/queueweave-llm/commits/main/?author=zfen0061-lang">提交</a></td>
 </tr>
 </table>
 
@@ -128,7 +128,7 @@ MySQL 全文检索和 Chroma 语义检索分别找候选，用 RRF 融合排名�
 
 ### [QueueWeave LLM · 可交互的推理调度实验](https://zfen0061-lang.github.io/zh/projects/queueweave-llm/)
 
-<a href="https://zfen0061-lang.github.io/queueweave-llm/"><img align="right" width="22%" src="./art/queueweave-llm.svg" alt="在浏览器调节权重并重放"></a>
+<a href="https://zfen0061-lang.github.io/queueweave-llm/#replay=azure-later&lang=zh&workers=12&chat=24"><img align="right" width="22%" src="./art/queueweave-llm.svg" alt="在浏览器调节权重并重放"></a>
 
 **Go · WebAssembly · Server-Sent Events**
 
@@ -136,7 +136,7 @@ MySQL 全文检索和 Chroma 语义检索分别找候选，用 RRF 融合排名�
 
 在后续验证窗口，选定权重比先进先出多达标 **457 次**，同时多拒绝 108 次，完成请求的首个输出耗时 P95 从 4,215 毫秒增至 9,019 毫秒。另用本机 SSE 服务验证慢客户端、取消与过载。
 
-[在浏览器调节权重并重放](https://zfen0061-lang.github.io/queueweave-llm/) &nbsp; · &nbsp; [查看代码](https://github.com/zfen0061-lang/queueweave-llm)
+[重放权重 24 的实验](https://zfen0061-lang.github.io/queueweave-llm/#replay=azure-later&lang=zh&workers=12&chat=24) · [改为权重 1](https://zfen0061-lang.github.io/queueweave-llm/#replay=azure-later&lang=zh&workers=12&chat=1) &nbsp; · &nbsp; [查看代码](https://github.com/zfen0061-lang/queueweave-llm)
 
 ### [Job Gap Agent · 岗位发现、定制简历与模拟面试](https://zfen0061-lang.github.io/zh/projects/job-gap-agent/)
 
@@ -166,8 +166,8 @@ React 19 编辑器通过 FastAPI 保存到 PostgreSQL 17。每次修订追加一
 
 | 项目与技术栈 | 应用场景和工程验证 | 仓库 |
 | --- | --- | --- |
-| [CSV KeyCheck 编号核对](https://zfen0061-lang.github.io/zh/projects/csv-keycheck/)<br>JavaScript · Web Workers · Node.js | [原来只有 8 对，合表后为什么变成了 14 对？](https://zfen0061-lang.github.io/csv-keycheck/?lang=zh&demo=join)我做了一个离线工具，直接分组计数，定位被误配的原始行，导出 XLSX 后逐格回读。用桌面 Excel 打开同一组示例，也复现了**额外的 6 对匹配**。 | [代码](https://github.com/zfen0061-lang/csv-keycheck) |
-| [pytest-rollcall 测试遗漏检查](https://zfen0061-lang.github.io/zh/projects/pytest-rollcall/)<br>Python · pytest · xdist | [两轮各通过 60 项](https://zfen0061-lang.github.io/pytest-rollcall/#zh)，去重后只覆盖了 100 项里的 90 项。按 ID 补跑遗漏并识别过期结果。两个真实 Python 包的 **186 项结果**与独立全量执行逐项一致。 | [代码](https://github.com/zfen0061-lang/pytest-rollcall) |
+| [CSV KeyCheck 编号核对](https://zfen0061-lang.github.io/zh/projects/csv-keycheck/)<br>JavaScript · Web Workers · Node.js | [原来只有 8 对，合表后为什么变成了 14 对？](https://zfen0061-lang.github.io/csv-keycheck/?lang=zh&demo=join)用分组计数和索引直接定位任意一对新增匹配，导出 XLSX 后逐格回读。用桌面 Excel 打开同一组示例，也复现了**额外的 6 对匹配**。 | [代码](https://github.com/zfen0061-lang/csv-keycheck) |
+| [pytest-rollcall 测试遗漏检查](https://zfen0061-lang.github.io/zh/projects/pytest-rollcall/)<br>Python · pytest · xdist | [两轮各通过 60 项](https://zfen0061-lang.github.io/pytest-rollcall/#zh)，去重后只覆盖了 100 项里的 90 项。[直接对比 XML](https://zfen0061-lang.github.io/pytest-rollcall/junit/#zh)，或用命令行补跑遗漏并识别过期结果。两个真实 Python 包的 **186 项结果**与独立全量执行逐项一致。 | [代码](https://github.com/zfen0061-lang/pytest-rollcall) |
 | [多租户证书管理控制台](https://zfen0061-lang.github.io/zh/projects/certificate-admin-console/)<br>FastAPI · React · SQLAlchemy Core | [模拟重复签发](https://zfen0061-lang.github.io/zh/engineering/#retries)。四个请求并发到达，重试、重启回放后仍只有一张证书和一条审计。两次 10 万行 CSV 导出逐字节一致。 | [代码](https://github.com/zfen0061-lang/certificate-admin-console) |
 | [FitWise 生活计划](https://zfen0061-lang.github.io/zh/projects/fitwise/)<br>PostgreSQL · TypeScript · Express 5 | [从上次进度继续测评](https://fitwise-assessment.onrender.com/)，生成七日计划。事务内行锁和版本检查防止旧标签页覆盖新答案，重复提交同样内容不增加版本。 | [代码](https://github.com/zfen0061-lang/FitWise) |
 | [乡野集 · 农产品电商](https://zfen0061-lang.github.io/zh/projects/xiangye-platform/)<br>Java · Spring Boot · Vue 3 | 多人抢最后一件库存时防止超卖，多件商品有一件不足时整单回滚。12 项后端测试覆盖库存、角色隔离与订单流转。 | [🔒 源码私有](https://zfen0061-lang.github.io/zh/projects/xiangye-platform/#repository) |

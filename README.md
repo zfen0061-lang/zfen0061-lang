@@ -12,24 +12,24 @@ I study **Computer Science at Monash University** and I’m looking for software
 <tr>
 <td width="33%" valign="top">
 <a href="https://zfen0061-lang.github.io/csv-keycheck/?lang=en&demo=join"><img src="./art/csv-keycheck.svg" width="100%" alt="Order IDs with and without leading zeroes"></a>
-<p><strong><a href="https://zfen0061-lang.github.io/projects/csv-keycheck/">CSV KeyCheck</a></strong><br><sub>JavaScript · Web Workers · <a href="https://github.com/zfen0061-lang/csv-keycheck/releases/tag/v0.2.0">v0.2.0</a></sub></p>
-<p>Catch spreadsheet joins that silently duplicate orders. In the sample, Excel turns <b>8 matches into 14</b>. Trace each extra pair back to the original rows.</p>
+<p><strong><a href="https://zfen0061-lang.github.io/projects/csv-keycheck/">CSV KeyCheck</a></strong><br><sub>JavaScript · Web Workers · <a href="https://github.com/zfen0061-lang/csv-keycheck/releases/tag/v0.3.0">v0.3.0</a></sub></p>
+<p>Drop in two CSVs. Why did <b>8 matches become 14</b>? Trace the six new pairs to both source lines and export them to Excel.</p>
 </td>
 <td width="33%" valign="top">
-<a href="https://zfen0061-lang.github.io/pytest-rollcall/#en"><img src="./art/pytest-rollcall.svg" width="100%" alt="Overlapping test runs and untested cases"></a>
-<p><strong><a href="https://zfen0061-lang.github.io/projects/pytest-rollcall/">pytest-rollcall</a></strong><br><sub>Python · pytest · xdist · <a href="https://github.com/zfen0061-lang/pytest-rollcall/releases/tag/v0.1.0">v0.1.0</a></sub></p>
-<p>Two green runs each passed 60 tests but missed <b>10 of 100</b>. Compare test IDs, rerun the gaps and flag stale results.</p>
+<a href="https://zfen0061-lang.github.io/pytest-rollcall/junit/#en"><img src="./art/pytest-rollcall.svg" width="100%" alt="Overlapping test runs and untested cases"></a>
+<p><strong><a href="https://zfen0061-lang.github.io/projects/pytest-rollcall/">pytest-rollcall</a></strong><br><sub>Python · pytest · xdist · <a href="https://github.com/zfen0061-lang/pytest-rollcall/releases/tag/v0.2.0">v0.2.0</a></sub></p>
+<p>Two green runs of 60 tests still <b>missed 10 of 100</b>. Compare pytest XML files locally to find gaps, overlap and conflicting outcomes.</p>
 </td>
 <td width="33%" valign="top">
-<a href="https://zfen0061-lang.github.io/queueweave-llm/"><img src="./art/queueweave-llm.svg" width="100%" alt="A scheduling experiment with two request queues"></a>
-<p><strong><a href="https://zfen0061-lang.github.io/projects/queueweave-llm/">QueueWeave LLM</a></strong><br><sub>Go · WebAssembly · SSE · <a href="https://github.com/zfen0061-lang/queueweave-llm/releases/tag/v1.1.0">v1.1.0</a></sub></p>
-<p>Replay <b>3,921 requests</b> through a Go scheduler. Adjust priority for chat and code, then compare wait times, missed deadlines and rejections.</p>
+<a href="https://zfen0061-lang.github.io/queueweave-llm/#replay=azure-later&lang=en&workers=12&chat=24"><img src="./art/queueweave-llm.svg" width="100%" alt="A scheduling experiment with two request queues"></a>
+<p><strong><a href="https://zfen0061-lang.github.io/projects/queueweave-llm/">QueueWeave LLM</a></strong><br><sub>Go · WebAssembly · SSE · <a href="https://github.com/zfen0061-lang/queueweave-llm/releases/tag/v1.2.0">v1.2.0</a></sub></p>
+<p>Change chat weight from 24 to 1. Why do <b>65 more requests</b> meet the target while <b>612 fewer chats</b> do? Simulate 3,921 public arrivals.</p>
 </td>
 </tr>
 <tr>
 <td><a href="https://zfen0061-lang.github.io/csv-keycheck/?lang=en&demo=join">Demo</a> · <a href="https://github.com/zfen0061-lang/csv-keycheck">Code</a> · <a href="https://github.com/zfen0061-lang/csv-keycheck/commits/main/?author=zfen0061-lang">Commits</a></td>
-<td><a href="https://zfen0061-lang.github.io/pytest-rollcall/#en">Demo</a> · <a href="https://github.com/zfen0061-lang/pytest-rollcall">Code</a> · <a href="https://github.com/zfen0061-lang/pytest-rollcall/commits/main/?author=zfen0061-lang">Commits</a></td>
-<td><a href="https://zfen0061-lang.github.io/queueweave-llm/">Demo</a> · <a href="https://github.com/zfen0061-lang/queueweave-llm">Code</a> · <a href="https://github.com/zfen0061-lang/queueweave-llm/commits/main/?author=zfen0061-lang">Commits</a></td>
+<td><a href="https://zfen0061-lang.github.io/pytest-rollcall/junit/#en">Demo</a> · <a href="https://github.com/zfen0061-lang/pytest-rollcall">Code</a> · <a href="https://github.com/zfen0061-lang/pytest-rollcall/commits/main/?author=zfen0061-lang">Commits</a></td>
+<td><a href="https://zfen0061-lang.github.io/queueweave-llm/#replay=azure-later&lang=en&workers=12&chat=24">Demo</a> · <a href="https://github.com/zfen0061-lang/queueweave-llm">Code</a> · <a href="https://github.com/zfen0061-lang/queueweave-llm/commits/main/?author=zfen0061-lang">Commits</a></td>
 </tr>
 </table>
 
@@ -122,13 +122,13 @@ Each group is sorted by upstream stars. “In review” counts open PRs labeled 
 
 ### [QueueWeave LLM · Inference scheduling](https://zfen0061-lang.github.io/projects/queueweave-llm/)
 
-<a href="https://zfen0061-lang.github.io/queueweave-llm/"><img align="right" width="22%" src="./art/queueweave-llm.svg" alt="Run the scheduler in your browser"></a>
+<a href="https://zfen0061-lang.github.io/queueweave-llm/#replay=azure-later&lang=en&workers=12&chat=24"><img align="right" width="22%" src="./art/queueweave-llm.svg" alt="Run the scheduler in your browser"></a>
 
 **Go · WebAssembly · Server-Sent Events**
 
 **Who waits longer when more chats get a fast first token?** Re-run **3,921 requests** in the browser with the same arrival times and token counts. In a held-out window, one weighted policy beat FIFO by **457 deadline hits**, at the cost of 108 extra rejections and a longer tail. The browser and CLI share a Go scheduler. Service time is simulated.
 
-[Run the scheduler in your browser](https://zfen0061-lang.github.io/queueweave-llm/) &nbsp; · &nbsp; [Source](https://github.com/zfen0061-lang/queueweave-llm)
+[Replay at weight 24](https://zfen0061-lang.github.io/queueweave-llm/#replay=azure-later&lang=en&workers=12&chat=24) · [Compare weight 1](https://zfen0061-lang.github.io/queueweave-llm/#replay=azure-later&lang=en&workers=12&chat=1) &nbsp; · &nbsp; [Source](https://github.com/zfen0061-lang/queueweave-llm)
 
 ### [Job Gap Agent · Evidence-based applications](https://zfen0061-lang.github.io/projects/job-gap-agent/)
 
@@ -154,8 +154,8 @@ Each group is sorted by upstream stars. “In review” counts open PRs labeled 
 
 | Project and tools | What you can verify | Source |
 | --- | --- | --- |
-| [CSV KeyCheck](https://zfen0061-lang.github.io/projects/csv-keycheck/)<br>JavaScript · Web Workers · Node.js | [Why did 8 matches become 14?](https://zfen0061-lang.github.io/csv-keycheck/?lang=en&demo=join) I built an offline tool that counts extra matches without building the whole join, points to the original lines and checks each XLSX cell on export. I reproduced the **6 extra pairs** in desktop Excel. | [Code](https://github.com/zfen0061-lang/csv-keycheck) |
-| [pytest-rollcall](https://zfen0061-lang.github.io/projects/pytest-rollcall/)<br>Python · pytest · xdist | [Two green runs of 60 tests](https://zfen0061-lang.github.io/pytest-rollcall/#en) still missed 10 of 100. The CLI identifies the gaps, runs the missing tests and flags stale results. **186 case outcomes** across two packages matched independent full runs. | [Code](https://github.com/zfen0061-lang/pytest-rollcall) |
+| [CSV KeyCheck](https://zfen0061-lang.github.io/projects/csv-keycheck/)<br>JavaScript · Web Workers · Node.js | [Why did 8 matches become 14?](https://zfen0061-lang.github.io/csv-keycheck/?lang=en&demo=join) The offline index jumps to any extra match without building the full join. Each exported XLSX cell is read back for verification. I reproduced the **6 extra pairs** in desktop Excel. | [Code](https://github.com/zfen0061-lang/csv-keycheck) |
+| [pytest-rollcall](https://zfen0061-lang.github.io/projects/pytest-rollcall/)<br>Python · pytest · xdist | [Two green runs of 60 tests](https://zfen0061-lang.github.io/pytest-rollcall/#en) still missed 10 of 100. [Compare existing reports](https://zfen0061-lang.github.io/pytest-rollcall/junit/#en) or use the CLI to rerun missing tests and flag stale results. **186 case outcomes** across two packages matched independent full runs. | [Code](https://github.com/zfen0061-lang/pytest-rollcall) |
 | [Certificate Admin Console](https://zfen0061-lang.github.io/projects/certificate-admin-console/)<br>FastAPI · React · SQLAlchemy Core | [Retry issuance](https://zfen0061-lang.github.io/engineering/#retries) after four simultaneous requests and a restart. One certificate and one audit entry remain. Two 100,000-row CSV exports matched byte for byte. | [Code](https://github.com/zfen0061-lang/certificate-admin-console) |
 | [FitWise](https://zfen0061-lang.github.io/projects/fitwise/)<br>PostgreSQL · TypeScript · Express 5 | [Resume a multi-step assessment](https://fitwise-assessment.onrender.com/) after refresh. A row lock and revision check stop an older tab from overwriting a newer answer. | [Code](https://github.com/zfen0061-lang/FitWise) |
 | [Xiangye Market](https://zfen0061-lang.github.io/projects/xiangye-platform/)<br>Java · Spring Boot · Vue 3 | Reserve the last unit under concurrent demand. If any line fails, the entire order rolls back. **12 backend tests** cover stock, roles and the order lifecycle. | [🔒 Private code](https://zfen0061-lang.github.io/projects/xiangye-platform/#repository) |
