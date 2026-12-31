@@ -33,7 +33,7 @@ I study **Computer Science at Monash University** and I’m looking for software
 </tr>
 </table>
 
-[CSV challenge · Six matches. Which two are wrong?](https://zfen0061-lang.github.io/csv-keycheck/six/?lang=en) &nbsp; · &nbsp; [All public projects](https://zfen0061-lang.github.io/open-source/?category=projects#patches)
+[Try three quick challenges](https://zfen0061-lang.github.io/try/?lang=en) &nbsp; · &nbsp; [CSV challenge · Six matches. Which two are wrong?](https://zfen0061-lang.github.io/csv-keycheck/six/?lang=en) &nbsp; · &nbsp; [All public projects](https://zfen0061-lang.github.io/open-source/?category=projects#patches)
 
 **16 projects to explore** &nbsp; [15 case studies](https://zfen0061-lang.github.io/projects/) and the standalone [expense calculator](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2). Seven projects have public source. 🔒 marks eight private repositories with public write-ups.
 

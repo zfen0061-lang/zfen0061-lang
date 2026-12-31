@@ -33,7 +33,7 @@
 </tr>
 </table>
 
-[合表挑战 · 同样匹配六对，哪两对有误？](https://zfen0061-lang.github.io/csv-keycheck/six/?lang=zh)　·　[查看全部公开项目](https://zfen0061-lang.github.io/zh/open-source/?category=projects#patches)
+[试试三道开源小实验](https://zfen0061-lang.github.io/try/?lang=zh)　·　[合表挑战 · 同样匹配六对，哪两对有误？](https://zfen0061-lang.github.io/csv-keycheck/six/?lang=zh)　·　[查看全部公开项目](https://zfen0061-lang.github.io/zh/open-source/?category=projects#patches)
 
 **16 个可体验或阅读的作品**　[15 个项目案例](https://zfen0061-lang.github.io/zh/projects/)和独立在线工具[屋檐下](https://w-6ts0xkfp.24hw.cn/i3to4U-wbDC2)。7 个项目已公开源码，另 8 个标有 🔒，可阅读介绍，访问仓库需要权限。账本、财报、简历和订单演示使用虚构数据。
 
