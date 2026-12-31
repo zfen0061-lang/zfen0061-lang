@@ -32,6 +32,16 @@ A chart updated from 10 to 20 while its open data view still showed 10. I submit
 
 [User report](https://github.com/apache/echarts/issues/12594) · [Implementation](https://github.com/zfen0061-lang/echarts/blob/e3f858e966e711b2250d1781b664445aa2c333e4/src/component/toolbox/feature/DataView.ts) · [Regression tests](https://github.com/zfen0061-lang/echarts/blob/e3f858e966e711b2250d1781b664445aa2c333e4/test/ut/spec/component/toolbox/dataView.test.ts)
 
+## Orca · Windows terminal menu
+
+[Issue #75777](https://github.com/stablyai/orca/issues/75777) describes two ways of opening a terminal that disagree. With a custom Windows executable saved, Ctrl+T selects it. The **+** menu offers PowerShell first, and searching for the saved shell finds nothing.
+
+| Before | After |
+| --- | --- |
+| <img src="art/orca-shell-before.png" width="360" alt="The first option in the new-tab menu is PowerShell."> | <img src="art/orca-shell-after.png" width="360" alt="The first option is my-shell, with PowerShell and CMD still available."> |
+
+I used a synthetic workspace and the path `C:\Program Files\Portable Shell\my-shell.exe` in the project's tab bar fixture. The patched menu shows only the executable name. Both a click and a search for `my-shell` use the same default action as Ctrl+T. I verified the selected executable through the shell resolver in a local Chromium test. The test stopped before launching a terminal process.
+
 OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+-user%3Azfen0061-lang+is%3Amerged&type=pullrequests)
 
 ## Application verification
