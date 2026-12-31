@@ -39,7 +39,7 @@
 
 ## 开源贡献
 
-**24 个外部 PR**　[已合并 3](https://zfen0061-lang.github.io/zh/open-source/?category=merged#patches) · 评审中 0 · [开放中 21](https://zfen0061-lang.github.io/zh/open-source/?category=open#patches) · 草稿 0
+**26 个外部 PR**　[已合并 3](https://zfen0061-lang.github.io/zh/open-source/?category=merged#patches) · 评审中 0 · [开放中 22](https://zfen0061-lang.github.io/zh/open-source/?category=open#patches) · [草稿 1](https://zfen0061-lang.github.io/zh/open-source/?category=draft#patches)
 
 各组按上游星数降序排列。仅将仍开放且标有 `in-review` 的 PR 单列为评审中。数据截至 2026-12-31 UTC。
 
@@ -48,14 +48,15 @@
 | [Optimus UI #2664](https://github.com/openng-org/optimus-ui/pull/2664)<br>[原始问题 #2662](https://github.com/openng-org/optimus-ui/issues/2662) | **已合并**<br><sub>2026-12-31</sub> | 880 | 修复从右向左布局下日期选择器越界的问题。按[初次评审](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397)意见消除展开动画中 5.25 像素的偏移，**154 项针对性测试通过**。<br>[主分支提交](https://github.com/openng-org/optimus-ui/commit/f9484e689f3ed4ca510b26b9b1c9ea82f6761d2d) · [批准记录](https://github.com/openng-org/optimus-ui/pull/2664#pullrequestreview-6565902495) |
 | [M3E #222](https://github.com/matraic/m3e/pull/222)<br>[原始问题 #219](https://github.com/matraic/m3e/issues/219) | **已合并**<br><sub>2026-12-29</sub> | 382 | 恢复键盘滚动长弹窗正文的能力。新增的两个场景在原版失败，修复后 Chromium 弹窗测试 **42/42** 通过。<br>[主分支提交](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [维护者反馈](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) |
 | [PaperMindAI #44](https://github.com/sat-06/PaperMindAI/pull/44)<br>[原始问题 #21](https://github.com/sat-06/PaperMindAI/issues/21) | **已合并**<br><sub>2026-12-31</sub> | 2 | 开发离线检索评测工具，按[维护者建议](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8196835778)逐页核对引用。在合成样本中，检索深度从 3 增至 6 时，证据齐全的问题从 **7/8 增至 8/8**。<br>[主分支提交](https://github.com/sat-06/PaperMindAI/commit/c9d4dc9f7403b0d05ecdf005d3caf8820756097c) · [批准记录](https://github.com/sat-06/PaperMindAI/pull/44#pullrequestreview-6570940210) |
-| [REA #26551](https://github.com/morluto/rea/pull/26551)<br>[回归测试](https://github.com/morluto/rea/pull/26551/files)<br>[自动检查](https://github.com/morluto/rea/pull/26551/checks) | 开放中 | 517,864 | 语言提示换行会遮挡页脚链接。让提示条按自身高度留出空间后，在 320 像素宽、125% 字号下，26 种语言提示均通过 Tab 导航与点击测试。已送审。 |
-| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>[原始问题 #86002](https://github.com/stablyai/orca/issues/86002)<br>[自动检查](https://github.com/stablyai/orca/pull/93592/checks) | 开放中 | 227,488 | 允许同一主机上的多个工作区共用 Git 并发上限，复用成功获取的目录列表，保留原有默认行为。 |
-| [Apache ECharts #22125](https://github.com/apache/echarts/pull/22125)<br>[原始问题 #12594](https://github.com/apache/echarts/issues/12594) | 开放中 | 68,178 | 刷新数据视图的同时保留未提交编辑。5 个回归测试在原版失败 3 项，补丁版全部通过。[体验编辑器](https://zfen0061-lang.github.io/zh/engineering/#editor) · 等待评审 |
+| [REA #26551](https://github.com/morluto/rea/pull/26551)<br>[回归测试](https://github.com/morluto/rea/pull/26551/files)<br>[自动检查](https://github.com/morluto/rea/pull/26551/checks) | 开放中 | 517,963 | 语言提示换行会遮挡页脚链接。让提示条按自身高度留出空间后，在 320 像素宽、125% 字号下，26 种语言提示均通过 Tab 导航与点击测试。已送审。 |
+| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>[原始问题 #86002](https://github.com/stablyai/orca/issues/86002)<br>[自动检查](https://github.com/stablyai/orca/pull/93592/checks) | 开放中 | 227,681 | 允许同一主机上的多个工作区共用 Git 并发上限，复用成功获取的目录列表，保留原有默认行为。 |
+| [Orca #98997](https://github.com/stablyai/orca/pull/98997)<br>[原始问题 #75777](https://github.com/stablyai/orca/issues/75777)<br>[自动检查](https://github.com/stablyai/orca/pull/98997/checks) | 开放中 | 227,681 | 让 Windows「+」菜单与 Ctrl+T 选中同一个自定义终端。用 Chromium 验证了点击和搜索结果。[查看前后对比](ENGINEERING.md#orca--windows-terminal-menu) |
+| [Apache ECharts #22125](https://github.com/apache/echarts/pull/22125)<br>[原始问题 #12594](https://github.com/apache/echarts/issues/12594) | 开放中 | 68,179 | 刷新数据视图的同时保留未提交编辑。5 个回归测试在原版失败 3 项，补丁版全部通过。[体验编辑器](https://zfen0061-lang.github.io/zh/engineering/#editor) · 等待评审 |
 | [Editor.js #3125](https://github.com/codex-team/editor.js/pull/3125)<br>[原始问题 #2976](https://github.com/codex-team/editor.js/issues/2976) | 开放中 | 32,029 | 跳过隐藏输入框，用第一个实际显示的控件定位工具栏。两个新增场景复现原版问题，修复后 11 项 Cypress 测试通过。 |
-| [MDX #2723](https://github.com/mdx-js/mdx/pull/2723)<br>[原始问题 #2722](https://github.com/mdx-js/mdx/issues/2722) | 开放中 | 19,918 | 编译为函数体时，把 recma 插件追加的导出也纳入最终结果。 |
+| [MDX #2723](https://github.com/mdx-js/mdx/pull/2723)<br>[原始问题 #2722](https://github.com/mdx-js/mdx/issues/2722) | 开放中 | 19,917 | 编译为函数体时，把 recma 插件追加的导出也纳入最终结果。 |
 
 <details>
-<summary>展开其余 16 个开放 PR</summary>
+<summary>展开其余 16 个开放 PR 和 1 个草稿</summary>
 
 | 项目与原始问题 | 进度 | 上游星数 | 解决的问题与验证 |
 | --- | --- | ---: | --- |
@@ -64,7 +65,7 @@
 | [AntV G2 #8653](https://github.com/antvis/G2/pull/8653)<br>[原始问题 #5500](https://github.com/antvis/G2/issues/5500) | 开放中 | 12,699 | 柱宽受限时，让堆叠柱之间的连接线贴合实际渲染边缘。 |
 | [Prompt Toolkit #2230](https://github.com/prompt-toolkit/python-prompt-toolkit/pull/2230)<br>[原始问题 #1864](https://github.com/prompt-toolkit/python-prompt-toolkit/issues/1864) | 开放中 | 10,647 | 路径补全可选追加本机目录分隔符，避免重复斜杠。 |
 | [Sphinx #15046](https://github.com/sphinx-doc/sphinx/pull/15046)<br>[原始问题 #9502](https://github.com/sphinx-doc/sphinx/issues/9502) | 开放中 | 8,135 | 从书名生成 EPUB 默认文件名时，保留中文等 Unicode 字母和数字。 |
-| [AlaSQL #3407](https://github.com/AlaSQL/alasql/pull/3407)<br>[原始问题 #3326](https://github.com/AlaSQL/alasql/issues/3326) | 开放中 | 7,304 | 保留索引创建时绑定的参数，使后续插入和已有行使用同一套键值。 |
+| [AlaSQL #3407](https://github.com/AlaSQL/alasql/pull/3407)<br>[原始问题 #3326](https://github.com/AlaSQL/alasql/issues/3326) | 开放中 | 7,304 | 保留索引参数，确保后续插入使用相同的键值。已[解决上游冲突](https://github.com/AlaSQL/alasql/pull/3407/commits/954d4265ca0667926d870efb148e51ea857948dc)，全套测试 3,635 项通过，206 项跳过，0 项失败。 |
 | [Choices.js #1523](https://github.com/Choices-js/Choices/pull/1523)<br>[原始问题 #1348](https://github.com/Choices-js/Choices/issues/1348) | 开放中 | 6,817 | 多选搜索控件将删除按钮放到列表选项之外，改善辅助技术下的交互。 |
 | [Chrono #760](https://github.com/wanasit/chrono/pull/760)<br>[原始问题 #438](https://github.com/wanasit/chrono/issues/438) | 开放中 | 5,311 | 解析英语中的 “Monday after next”，并正确合并后面的时间。 [覆盖率检查](https://github.com/wanasit/chrono/pull/760#issuecomment-8206841677)通过。 |
 | [autopep8 #888](https://github.com/hhatto/autopep8/pull/888)<br>[原始问题 #241](https://github.com/hhatto/autopep8/issues/241) | 开放中 | 4,652 | 选区覆盖整份文件时执行全局修复，局部选区仍限制修改范围。 |
@@ -75,6 +76,7 @@
 | [Django REST JSON:API #1375](https://github.com/django-json-api/django-rest-framework-json-api/pull/1375)<br>[原始问题 #1236](https://github.com/django-json-api/django-rest-framework-json-api/issues/1236) | 开放中 | 1,254 | 把序列化得到的 StringRelatedField 值用作关联标识，省去重复查询。 |
 | [Advanced Camera Card #3043](https://github.com/dermotduffy/advanced-camera-card/pull/3043)<br>[原始问题 #2638](https://github.com/dermotduffy/advanced-camera-card/issues/2638) | 开放中 | 1,253 | 调整媒体筛选下拉层，让较矮抽屉外的最后一个选项仍可点击。 |
 | [Frictionless #1918](https://github.com/frictionlessdata/frictionless-py/pull/1918)<br>[原始问题 #1849](https://github.com/frictionlessdata/frictionless-py/issues/1849) | 开放中 | 870 | 读写日期字段时保留 0001 等四位年份，避免写回后丢失前导零。 |
+| [REA #27021](https://github.com/morluto/rea/pull/27021)<br>[回归测试](https://github.com/morluto/rea/pull/27021/files)<br>[自动检查](https://github.com/morluto/rea/pull/27021/checks) | 草稿 | 517,963 | 修复 WebKit 按 Esc 无法清空贡献者搜索的问题。测试页从 0 条匹配恢复到 644 位贡献者，输入法组字时保留原内容。11 项搜索测试通过。 |
 
 </details>
 
