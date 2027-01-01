@@ -4,7 +4,7 @@
 
 我在莫纳什大学读计算机科学，正在寻找软件工程与 AI 应用开发实习。我做的工具可以把财报里的数字追溯到原始表格，把口播稿剪成短片，也能找出测试通过时漏掉的用例。
 
-**已合并的开源贡献**　[Optimus UI 日期选择器](https://github.com/openng-org/optimus-ui/pull/2664) · [M3E 键盘无障碍](https://github.com/matraic/m3e/pull/222) · [PaperMindAI 检索评测](https://github.com/sat-06/PaperMindAI/pull/44) · [贡献日历](https://github.com/zfen0061-lang#contributions)
+**已合并的开源贡献**　[Optimus UI 日期选择器](https://github.com/openng-org/optimus-ui/pull/2664) · [M3E v2.18.0 键盘无障碍](https://github.com/matraic/m3e/releases/tag/v2.18.0) · [PaperMindAI 检索评测](https://github.com/sat-06/PaperMindAI/pull/44) · [贡献日历](https://github.com/zfen0061-lang#contributions)
 
 ## 近期项目
 
@@ -46,7 +46,7 @@
 | 项目与原始问题 | 进度 | 上游星数 | 解决的问题与验证 |
 | --- | --- | ---: | --- |
 | [Optimus UI #2664](https://github.com/openng-org/optimus-ui/pull/2664)<br>[原始问题 #2662](https://github.com/openng-org/optimus-ui/issues/2662) | **已合并**<br><sub>2026-12-31</sub> | 880 | 修复从右向左布局下日期选择器越界的问题。按[初次评审](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397)意见消除展开动画中 5.25 像素的偏移，**154 项针对性测试通过**。<br>[主分支提交](https://github.com/openng-org/optimus-ui/commit/f9484e689f3ed4ca510b26b9b1c9ea82f6761d2d) · [批准记录](https://github.com/openng-org/optimus-ui/pull/2664#pullrequestreview-6565902495) |
-| [M3E #222](https://github.com/matraic/m3e/pull/222)<br>[原始问题 #219](https://github.com/matraic/m3e/issues/219) | **已合并**<br><sub>2026-12-29</sub> | 382 | 恢复键盘滚动长弹窗正文的能力。新增的两个场景在原版失败，修复后 Chromium 弹窗测试 **42/42** 通过。<br>[主分支提交](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [维护者反馈](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) |
+| [M3E #222](https://github.com/matraic/m3e/pull/222)<br>[原始问题 #219](https://github.com/matraic/m3e/issues/219) | **已合并**<br><sub>2026-12-29</sub> | 382 | 恢复键盘滚动长弹窗正文的能力。新增的两个场景在原版失败，修复后 Chromium 弹窗测试 **42/42** 通过。<br>[主分支提交](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [维护者反馈](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) · [v2.18.0 首次贡献者署名](https://github.com/matraic/m3e/releases/tag/v2.18.0) |
 | [PaperMindAI #44](https://github.com/sat-06/PaperMindAI/pull/44)<br>[原始问题 #21](https://github.com/sat-06/PaperMindAI/issues/21) | **已合并**<br><sub>2026-12-31</sub> | 3 | 开发离线检索评测工具，按[维护者建议](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8196835778)逐页核对引用。在合成样本中，检索深度从 3 增至 6 时，证据齐全的问题从 **7/8 增至 8/8**。<br>[主分支提交](https://github.com/sat-06/PaperMindAI/commit/c9d4dc9f7403b0d05ecdf005d3caf8820756097c) · [批准记录](https://github.com/sat-06/PaperMindAI/pull/44#pullrequestreview-6570940210) |
 | [REA #26551](https://github.com/morluto/rea/pull/26551)<br>[回归测试](https://github.com/morluto/rea/pull/26551/files)<br>[自动检查](https://github.com/morluto/rea/pull/26551/checks) | 开放中 | 518,274 | 语言提示换行会遮挡页脚链接。让提示条按自身高度留出空间后，在 320 像素宽、125% 字号下，26 种语言提示均通过 Tab 导航与点击测试。已送审。 |
 | [REA #27021](https://github.com/morluto/rea/pull/27021)<br>[回归测试](https://github.com/morluto/rea/pull/27021/files)<br>[自动检查](https://github.com/morluto/rea/pull/27021/checks) | 开放中 | 518,274 | 修复 WebKit 按 Esc 无法清空贡献者搜索的问题。测试页从 0 条匹配恢复到 644 位贡献者，输入法组字时保留原内容。11 项搜索测试通过。 |
@@ -183,7 +183,7 @@ React 19 编辑器通过 FastAPI 保存到 PostgreSQL 17。每次修订追加一
 
 ### 只用键盘，如何读完长对话框？
 
-[M3E 用户反馈](https://github.com/matraic/m3e/issues/219) · [已合并的 PR #222](https://github.com/matraic/m3e/pull/222) · [主分支提交](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [维护者反馈](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935)
+[M3E 用户反馈](https://github.com/matraic/m3e/issues/219) · [已合并的 PR #222](https://github.com/matraic/m3e/pull/222) · [主分支提交](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [维护者反馈](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) · [v2.18.0 发行说明与署名](https://github.com/matraic/m3e/releases/tag/v2.18.0)
 
 原版按 Tab 可以到达页脚按钮，焦点却进不了可滚动的正文区。继续按 PageDown 也读不到下面的内容。
 
