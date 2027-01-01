@@ -42,7 +42,11 @@ A chart updated from 10 to 20 while its open data view still showed 10. I submit
 | --- | --- |
 | <img src="art/orca-shell-before.png" width="360" alt="The first option in the new-tab menu is PowerShell."> | <img src="art/orca-shell-after.png" width="360" alt="The first option is my-shell, with PowerShell and CMD still available."> |
 
-I used a synthetic workspace and the path `C:\Program Files\Portable Shell\my-shell.exe` in the project's tab bar fixture. The patched menu shows only the executable name. Both a click and a search for `my-shell` use the same default action as Ctrl+T. I verified the selected executable through the shell resolver in a local Chromium test. The test stopped before launching a terminal process.
+I used a synthetic workspace and the path `C:\Program Files\Portable Shell\my-shell.exe` in the project's tab bar fixture. The patched menu shows only the executable name. Both a click and a search for `my-shell` use the same default action as Ctrl+T. A Chromium fixture verified the selection through the shell resolver.
+
+In a separate [Windows launch test](https://github.com/stablyai/orca/pull/98997), the saved path pointed to `pwsh.exe`. On the original code, the default action opened PowerShell 7, the first menu entry opened Windows PowerShell 5, and search found no match. With the patch, **all three paths launched PowerShell 7**. The explicit CMD entry still launched CMD.
+
+Both runs of the isolated ConPTY test completed seven launches with exit code 0. The test exercised the callbacks and shell resolver outside the full Electron app.
 
 OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+-user%3Azfen0061-lang+is%3Amerged&type=pullrequests)
 
