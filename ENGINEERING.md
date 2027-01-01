@@ -46,7 +46,7 @@ During [review](https://github.com/stablyai/orca/pull/102036#discussion_r5118047
 
 ## Orca · Sorting negative amounts in Hebrew exports
 
-[Reproduction #102175](https://github.com/stablyai/orca/issues/102175) · TypeScript · Local verification
+[Reproduction #102175](https://github.com/stablyai/orca/issues/102175) · [Open PR #102187](https://github.com/stablyai/orca/pull/102187) · TypeScript
 
 Two cells that look like `-5` and `-25` contain an invisible direction mark before the minus sign. `Intl.NumberFormat('he-IL')` adds it to keep the sign on the correct side of the digits. Orca fell back to a text comparison, which put −5 first in ascending order.
 
@@ -56,11 +56,13 @@ Two cells that look like `-5` and `-25` contain an invisible direction mark befo
 
 The change ignores direction marks at amount boundaries and before a currency symbol or percent sign when sorting. A mark between digits still prevents them from being read as one number.
 
-I checked both sort directions in Orca’s `CsvViewer` with four synthetic rows. Every cell kept its original text, including the marks. The regression failed on the original code and all 15 inspection tests passed with the change. A separate set of 86 comparisons across six locale settings and mixed inputs went from 58 mismatches to zero.
+I checked both sort directions in Orca’s `CsvViewer` with four synthetic rows. Every cell kept its original text, including the marks. Across 86 comparisons with six locale settings and mixed inputs, the number of sorting errors fell from 58 to zero.
+
+[Automated review](https://github.com/stablyai/orca/pull/102187#discussion_r5118434765) caught two more cases. A run of marks could leave one behind, and removing one could expose a leading space before a number. The revision passed all 16 inspection tests and 20 additional comparisons, including a 60,000-character run between digits.
 
 ## Orca · Recovering from a failed folder import
 
-[Original report #101525](https://github.com/stablyai/orca/issues/101525) · TypeScript · Local verification
+[Original report #101525](https://github.com/stablyai/orca/issues/101525) · [Open PR #102193](https://github.com/stablyai/orca/pull/102193) · TypeScript
 
 The picker returns `web`, `broken`, `api` and `docs`. Orca opens `web` and stops at `broken`. The [existing warning](https://github.com/stablyai/orca/pull/101527) leaves the user guessing which other folders need to be added again.
 
