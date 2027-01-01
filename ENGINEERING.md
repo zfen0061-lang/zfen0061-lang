@@ -2,6 +2,34 @@
 
 [Profile](https://github.com/zfen0061-lang) · [Interactive examples](https://zfen0061-lang.github.io/engineering/) · [中文项目笔记](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/CASES.zh-CN.md)
 
+## Orca · Reading iteration dates in French
+
+**[Merged PR #102118](https://github.com/stablyai/orca/pull/102118)** · TypeScript · 1 Jan 2027 UTC · [My commit on Orca’s main branch](https://github.com/stablyai/orca/commit/9adda14a2f9001db3cae7b38c34c66afe0a0be72)
+
+A seven-day iteration starting on 3 April appeared as `4/3 – 4/9` in the French interface. [Orca #102116](https://github.com/stablyai/orca/issues/102116) shows how that range can be read as March to September. Both the table and roadmap use the same header.
+
+| Original French display | With French date order |
+| --- | --- |
+| <img src="art/orca-iteration-before.png" width="425" alt="French table and roadmap show 4/3 to 4/9 and 12/29 to 1/4"> | <img src="art/orca-iteration-after.png" width="425" alt="French headers display 03/04 to 09/04 and 29/12 to 04/01"> |
+
+I switched one mounted header in each layout from English to French and back in Chromium, using synthetic project data. The English labels stayed the same and the French labels changed immediately. The browser stayed in English on Los Angeles time.
+
+GitHub iteration dates represent calendar days. The patch formats both ends in UTC using Orca’s display language. A separate function check matched the expected local date order for 12 locale settings, six date ranges and four system time zones, including a leap day and a year boundary.
+
+## Orca · Preserving links in Linear descriptions
+
+**[Merged PR #102099](https://github.com/stablyai/orca/pull/102099)** · TypeScript · 1 Jan 2027 UTC · [My commit on Orca’s main branch](https://github.com/stablyai/orca/commit/54bd00bac2d67437a6c9a8128f5be2fad8acf60e)
+
+A description can contain a link to `app/users/[id]/page.tsx` and a separate reference to a guide called `[id]`. In [Orca #102094](https://github.com/stablyai/orca/issues/102094), typing one word at the beginning changed the destination of the first link. Nothing in its visible label warned the author.
+
+| Original code, saved and reopened | After the fix, saved and reopened |
+| --- | --- |
+| <img src="art/orca-linear-before.png" width="425" alt="Page points to app/users/[id](/guide/ids)/page.tsx"> | <img src="art/orca-linear-after.png" width="425" alt="Page keeps the route app/users/[id]/page.tsx and the separate id link opens the guide"> |
+
+I mounted Orca’s Linear description editor with synthetic text in Chromium, typed `Updated `, moved focus away and reopened the Markdown returned by `onSave`. The comparison shows the actual link targets and saved text. The fixture used no live Linear workspace.
+
+The regression test caught two different failures. The original code rewrote the path, and the first patch missed a reference after an unmatched `](`. The [revision](https://github.com/stablyai/orca/pull/102099#discussion_r5118276040) reuses the parser’s paragraph and table cell boundaries. All 169 tests in seven related suites passed. The [maintainer](https://github.com/stablyai/orca/pull/102099#discussion_r5118322631) accepted a remaining edge case involving a linked image and unmatched backticks.
+
 ## Orca · Sorting a Danish price list
 
 **[Merged PR #102036](https://github.com/stablyai/orca/pull/102036)** · TypeScript · 1 Jan 2027 UTC · [My commit on Orca’s main branch](https://github.com/stablyai/orca/commit/6e949022a476edb212372deed2ff0514e56023b8)
@@ -68,7 +96,9 @@ Both runs of the isolated ConPTY test completed seven launches with exit code 0.
 
 [PR #102061](https://github.com/stablyai/orca/pull/102061) · [Review follow-up](https://github.com/stablyai/orca/pull/102061#discussion_r5118135483)
 
-A bot listed a skill with the description “İstanbul team review”, yet a search for `istanbul` returned an empty list. [Issue #102056](https://github.com/stablyai/orca/issues/102056) traces the mismatch to a separate filter in Bots settings. Reusing Orca’s existing text search helpers fixes the match while keeping the original spelling on screen.
+The [maintainer kept the existing search behavior](https://github.com/stablyai/orca/pull/102061#issuecomment-8288226909). The team would reconsider if someone encountered this in a real list. These examples use synthetic data, and the patch was closed without a merge.
+
+In my test, a bot listed a skill with the description “İstanbul team review”, yet a search for `istanbul` returned an empty list. [Issue #102056](https://github.com/stablyai/orca/issues/102056) traces the mismatch to a separate filter in Bots settings. The proposed patch reused Orca’s text search helpers to fix the match while keeping the original spelling on screen.
 
 | Before | After |
 | --- | --- |
@@ -77,30 +107,6 @@ A bot listed a skill with the description “İstanbul team review”, yet a sea
 A ten-skill Chromium fixture exposed five missed searches including Turkish text, composed and decomposed accents, Hangul and a curly apostrophe. I also checked that pressing Escape clears the filter, the collapsed list still shows five skills, and a phrase cannot match across two separate fields.
 
 CodeRabbit flagged a case where two combining marks change how the letter I is stored. Searching for one spelling originally found just one of three equivalent descriptions. The revised filter found all three and kept the existing match for `cafe` in decomposed `Café`.
-
-## Orca · Preserving links in Linear descriptions
-
-A description can contain a link to `app/users/[id]/page.tsx` and a separate reference to a guide called `[id]`. In [Orca #102094](https://github.com/stablyai/orca/issues/102094), typing one word at the beginning changed the destination of the first link. Nothing in its visible label warned the author.
-
-| Original code, saved and reopened | After the fix, saved and reopened |
-| --- | --- |
-| <img src="art/orca-linear-before.png" width="425" alt="Page points to app/users/[id](/guide/ids)/page.tsx"> | <img src="art/orca-linear-after.png" width="425" alt="Page keeps the route app/users/[id]/page.tsx and the separate id link opens the guide"> |
-
-I mounted Orca’s Linear description editor with synthetic text in Chromium, typed `Updated `, moved focus away and reopened the Markdown returned by `onSave`. The comparison shows the actual link targets and saved text. The fixture used no live Linear workspace.
-
-The parser already knows where a link destination ends. Reusing that boundary keeps the path intact while expanding the nearby reference. The regression test failed on the original code. All 148 tests across the reference scanner, Markdown round trips and raw HTML line breaks passed after the change.
-
-## Orca · Reading iteration dates in French
-
-A seven-day iteration starting on 3 April appeared as `4/3 – 4/9` in the French interface. [Orca #102116](https://github.com/stablyai/orca/issues/102116) shows how that range can be read as March to September. Both the table and roadmap use the same header.
-
-| Original French display | With French date order |
-| --- | --- |
-| <img src="art/orca-iteration-before.png" width="425" alt="French table and roadmap show 4/3 to 4/9 and 12/29 to 1/4"> | <img src="art/orca-iteration-after.png" width="425" alt="French headers display 03/04 to 09/04 and 29/12 to 04/01"> |
-
-I switched one mounted header in each layout from English to French and back in Chromium, using synthetic project data. The English labels stayed the same and the French labels changed immediately. The browser stayed in English on Los Angeles time.
-
-GitHub iteration dates represent calendar days. The patch formats both ends in UTC using Orca’s display language. A separate function check matched the expected local date order for 12 locale settings, six date ranges and four system time zones, including a leap day and a year boundary.
 
 OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+-user%3Azfen0061-lang+is%3Amerged&type=pullrequests)
 
