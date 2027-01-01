@@ -78,6 +78,18 @@ A ten-skill Chromium fixture exposed five missed searches including Turkish text
 
 CodeRabbit flagged a case where two combining marks change how the letter I is stored. Searching for one spelling originally found just one of three equivalent descriptions. The revised filter found all three and kept the existing match for `cafe` in decomposed `Café`.
 
+## Orca · Preserving links in Linear descriptions
+
+A description can contain a link to `app/users/[id]/page.tsx` and a separate reference to a guide called `[id]`. In [Orca #102094](https://github.com/stablyai/orca/issues/102094), typing one word at the beginning changed the destination of the first link. Nothing in its visible label warned the author.
+
+| Original code, saved and reopened | After the fix, saved and reopened |
+| --- | --- |
+| <img src="art/orca-linear-before.png" width="425" alt="Page points to app/users/[id](/guide/ids)/page.tsx"> | <img src="art/orca-linear-after.png" width="425" alt="Page keeps the route app/users/[id]/page.tsx and the separate id link opens the guide"> |
+
+I mounted Orca’s Linear description editor with synthetic text in Chromium, typed `Updated `, moved focus away and reopened the Markdown returned by `onSave`. The comparison shows the actual link targets and saved text. The fixture used no live Linear workspace.
+
+The parser already knows where a link destination ends. Reusing that boundary keeps the path intact while expanding the nearby reference. The regression test failed on the original code. All 148 tests across the reference scanner, Markdown round trips and raw HTML line breaks passed after the change.
+
 OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+-user%3Azfen0061-lang+is%3Amerged&type=pullrequests)
 
 ## Application verification
