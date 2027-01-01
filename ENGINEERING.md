@@ -10,6 +10,8 @@ The [revision](https://github.com/zfen0061-lang/optimus-ui/commit/66fe3a5f3756de
 
 [Commit on main](https://github.com/openng-org/optimus-ui/commit/f9484e689f3ed4ca510b26b9b1c9ea82f6761d2d) · [Maintainer approval](https://github.com/openng-org/optimus-ui/pull/2664#pullrequestreview-6565902495) · [Completed issue](https://github.com/openng-org/optimus-ui/issues/2662)
 
+After the merge, [MeAkib ported the fix and its tests to `next`](https://github.com/openng-org/optimus-ui/pull/2698). The DatePicker test now calls `overlay()` to read the signal on that branch.
+
 ## [M3E · Merged PR #222](https://github.com/matraic/m3e/pull/222) &nbsp; / &nbsp; TypeScript · Accessibility
 
 Keyboard users could reach the footer of a long dialog but had no way to scroll the message. The fix adds a tab stop when text overflows and the message has no other tabbable elements. Both new scenarios failed on the original build. **All 42 Chromium dialog scenarios passed** with the fix, including Tab and PageDown. [M3E v2.18.0](https://github.com/matraic/m3e/releases/tag/v2.18.0) shipped the fix and listed `@zfen0061-lang` under **New Contributors**.
