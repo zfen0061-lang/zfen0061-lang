@@ -44,6 +44,20 @@ I generated three synthetic prices with `Intl.NumberFormat('da-DK', { style: 'cu
 
 During [review](https://github.com/stablyai/orca/pull/102036#discussion_r5118047829), I checked the currency symbols against the Unicode locale data for [Danish](https://github.com/unicode-org/cldr/blob/10396d06bab94d47ec94e06c95cc5d8f7d38ec24/common/main/da.xml#L6307-L6313) and [Swedish](https://github.com/unicode-org/cldr/blob/10396d06bab94d47ec94e06c95cc5d8f7d38ec24/common/main/sv.xml#L8303-L8309). The distinction matters. Treating `kr.` and `kr` as the same currency could sort mixed amounts as if they shared a unit.
 
+## Orca · Sorting negative amounts in Hebrew exports
+
+[Reproduction #102175](https://github.com/stablyai/orca/issues/102175) · TypeScript · Local verification
+
+Two cells that look like `-5` and `-25` contain an invisible direction mark before the minus sign. `Intl.NumberFormat('he-IL')` adds it to keep the sign on the correct side of the digits. Orca fell back to a text comparison, which put −5 first in ascending order.
+
+| Before · −5 precedes −25 | Change · −25 precedes −5 |
+| --- | --- |
+| <img src="art/orca-rtl-before.png" width="425" alt="Ascending order starts with items A then C"> | <img src="art/orca-rtl-after.png" width="425" alt="Ascending order starts with items C then A"> |
+
+The change ignores direction marks at amount boundaries and before a currency symbol or percent sign when sorting. A mark between digits still prevents them from being read as one number.
+
+I checked both sort directions in Orca’s `CsvViewer` with four synthetic rows. Every cell kept its original text, including the marks. The regression failed on the original code and all 15 inspection tests passed with the change. A separate set of 86 comparisons across six locale settings and mixed inputs went from 58 mismatches to zero.
+
 ## [Optimus UI · Merged PR #2664](https://github.com/openng-org/optimus-ui/pull/2664) &nbsp; / &nbsp; Angular · 31 Dec 2026
 
 A date picker could slide off either side of a 414 px screen in a right-to-left layout. The [first review](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397) caught a second problem. Repositioning a partially scaled panel during its opening animation could leave a 5.25 px gap even in left-to-right mode.
