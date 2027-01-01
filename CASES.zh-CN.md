@@ -4,7 +4,7 @@
 
 我在莫纳什大学读计算机科学，正在寻找软件工程与 AI 应用开发实习。我做的工具可以把财报里的数字追溯到原始表格，把口播稿剪成短片，也能找出测试通过时漏掉的用例。
 
-**已合并的开源贡献**　[Optimus UI 日期选择器](https://github.com/openng-org/optimus-ui/pull/2664) · [M3E v2.18.0 键盘无障碍](https://github.com/matraic/m3e/releases/tag/v2.18.0) · [PaperMindAI 检索评测](https://github.com/sat-06/PaperMindAI/pull/44) · [贡献日历](https://github.com/zfen0061-lang#contributions)
+**已合并的开源贡献**　[Orca 金额排序](https://github.com/stablyai/orca/pull/102036) · [Optimus UI 日期选择器](https://github.com/openng-org/optimus-ui/pull/2664) · [M3E v2.18.0 键盘无障碍](https://github.com/matraic/m3e/releases/tag/v2.18.0) · [PaperMindAI 检索评测](https://github.com/sat-06/PaperMindAI/pull/44) · [贡献日历](https://github.com/zfen0061-lang#contributions)
 
 ## 近期项目
 
@@ -39,28 +39,30 @@
 
 ## 开源贡献
 
-**26 个外部 PR**　[已合并 3](https://zfen0061-lang.github.io/zh/open-source/?category=merged#patches) · 评审中 0 · [开放中 23](https://zfen0061-lang.github.io/zh/open-source/?category=open#patches) · 草稿 0
+**28 个外部 PR**　[已合并 4](https://zfen0061-lang.github.io/zh/open-source/?category=merged#patches) · 评审中 0 · [开放中 24](https://zfen0061-lang.github.io/zh/open-source/?category=open#patches) · 草稿 0
 
 各组按上游星数降序排列。仅将仍开放且标有 `in-review` 的 PR 单列为评审中。数据截至 2027-01-01 UTC。
 
 | 项目与原始问题 | 进度 | 上游星数 | 解决的问题与验证 |
 | --- | --- | ---: | --- |
+| [Orca #102036](https://github.com/stablyai/orca/pull/102036)<br>[原始问题 #102030](https://github.com/stablyai/orca/issues/102030)<br>[自动检查](https://github.com/stablyai/orca/pull/102036/checks) | **已合并**<br><sub>2027-01-01</sub> | 229,591 | 修复丹麦克朗金额按文本排序的问题。现在 `75,00 kr.` 排在 `1.250,50 kr.` 前面。新增用例在原版失败，修复后 **13 项测试全部通过**。<br>[主分支提交](https://github.com/stablyai/orca/commit/6e949022a476edb212372deed2ff0514e56023b8) · [修复前后对照](ENGINEERING.md#orca--sorting-a-danish-price-list) |
 | [Optimus UI #2664](https://github.com/openng-org/optimus-ui/pull/2664)<br>[原始问题 #2662](https://github.com/openng-org/optimus-ui/issues/2662) | **已合并**<br><sub>2026-12-31</sub> | 880 | 修复从右向左布局下日期选择器越界的问题。按[初次评审](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397)意见消除展开动画中 5.25 像素的偏移，**154 项针对性测试通过**。<br>[主分支提交](https://github.com/openng-org/optimus-ui/commit/f9484e689f3ed4ca510b26b9b1c9ea82f6761d2d) · [批准记录](https://github.com/openng-org/optimus-ui/pull/2664#pullrequestreview-6565902495) · [MeAkib 将修复移植到 `next`](https://github.com/openng-org/optimus-ui/pull/2698) |
 | [M3E #222](https://github.com/matraic/m3e/pull/222)<br>[原始问题 #219](https://github.com/matraic/m3e/issues/219) | **已合并**<br><sub>2026-12-29</sub> | 388 | 恢复键盘滚动长弹窗正文的能力。新增的两个场景在原版失败，修复后 Chromium 弹窗测试 **42/42** 通过。<br>[主分支提交](https://github.com/matraic/m3e/commit/57753340d6376dea0452f96e9f01eb8eba4c79c9) · [维护者反馈](https://github.com/matraic/m3e/pull/222#issuecomment-8195826935) · [v2.18.0 首次贡献者署名](https://github.com/matraic/m3e/releases/tag/v2.18.0) |
 | [PaperMindAI #44](https://github.com/sat-06/PaperMindAI/pull/44)<br>[原始问题 #21](https://github.com/sat-06/PaperMindAI/issues/21) | **已合并**<br><sub>2026-12-31</sub> | 3 | 开发离线检索评测工具，按[维护者建议](https://github.com/sat-06/PaperMindAI/issues/21#issuecomment-8196835778)逐页核对引用。在合成样本中，检索深度从 3 增至 6 时，证据齐全的问题从 **7/8 增至 8/8**。<br>[主分支提交](https://github.com/sat-06/PaperMindAI/commit/c9d4dc9f7403b0d05ecdf005d3caf8820756097c) · [批准记录](https://github.com/sat-06/PaperMindAI/pull/44#pullrequestreview-6570940210) |
-| [REA #26551](https://github.com/morluto/rea/pull/26551)<br>[回归测试](https://github.com/morluto/rea/pull/26551/files)<br>[自动检查](https://github.com/morluto/rea/pull/26551/checks) | 开放中 | 519,059 | 语言提示换行会遮挡页脚链接。让提示条按自身高度留出空间后，在 320 像素宽、125% 字号下，26 种语言提示均通过 Tab 导航与点击测试。已送审。 |
-| [REA #27021](https://github.com/morluto/rea/pull/27021)<br>[回归测试](https://github.com/morluto/rea/pull/27021/files)<br>[自动检查](https://github.com/morluto/rea/pull/27021/checks) | 开放中 | 519,059 | 修复 WebKit 按 Esc 无法清空贡献者搜索的问题。测试页从 0 条匹配恢复到 644 位贡献者，输入法组字时保留原内容。11 项搜索测试通过。 |
-| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>[原始问题 #86002](https://github.com/stablyai/orca/issues/86002)<br>[自动检查](https://github.com/stablyai/orca/pull/93592/checks) | 开放中 | 229,428 | 允许同一主机上的多个工作区共用 Git 并发上限，复用成功获取的目录列表，保留原有默认行为。 |
-| [Orca #98997](https://github.com/stablyai/orca/pull/98997)<br>[原始问题 #75777](https://github.com/stablyai/orca/issues/75777)<br>[自动检查](https://github.com/stablyai/orca/pull/98997/checks) | 开放中 | 229,428 | 让 Windows「+」菜单与 Ctrl+T 使用同一终端。隔离的 ConPTY 测试确认，菜单和搜索都能启动已保存的 PowerShell 7。[截图和启动结果](ENGINEERING.md#orca--windows-terminal-menu) |
+| [REA #26551](https://github.com/morluto/rea/pull/26551)<br>[回归测试](https://github.com/morluto/rea/pull/26551/files)<br>[自动检查](https://github.com/morluto/rea/pull/26551/checks) | 开放中 | 519,195 | 语言提示换行会遮挡页脚链接。让提示条按自身高度留出空间后，在 320 像素宽、125% 字号下，26 种语言提示均通过 Tab 导航与点击测试。已送审。 |
+| [REA #27021](https://github.com/morluto/rea/pull/27021)<br>[回归测试](https://github.com/morluto/rea/pull/27021/files)<br>[自动检查](https://github.com/morluto/rea/pull/27021/checks) | 开放中 | 519,195 | 修复 WebKit 按 Esc 无法清空贡献者搜索的问题。测试页从 0 条匹配恢复到 644 位贡献者，输入法组字时保留原内容。11 项搜索测试通过。 |
+| [Orca #102061](https://github.com/stablyai/orca/pull/102061)<br>[原始问题 #102056](https://github.com/stablyai/orca/issues/102056)<br>[自动检查](https://github.com/stablyai/orca/pull/102061/checks) | 开放中 | 229,591 | 让 `istanbul` 搜到含「İstanbul」的技能。修复 5 种漏搜情形后，按评审意见补测带多重音标的输入，3 种等价写法都能命中。[搜索对照](ENGINEERING.md#orca--finding-a-skill-across-languages) |
+| [Orca #98997](https://github.com/stablyai/orca/pull/98997)<br>[原始问题 #102066](https://github.com/stablyai/orca/issues/102066)<br>[关联需求 #75777](https://github.com/stablyai/orca/issues/75777)<br>[自动检查](https://github.com/stablyai/orca/pull/98997/checks) | 开放中 | 229,591 | 让 Windows「+」菜单与 Ctrl+T 使用同一终端。隔离的 ConPTY 测试确认，菜单和搜索都能启动已保存的 PowerShell 7。[截图和启动结果](ENGINEERING.md#orca--windows-terminal-menu) |
+| [Orca #93592](https://github.com/stablyai/orca/pull/93592)<br>[原始问题 #86002](https://github.com/stablyai/orca/issues/86002)<br>[自动检查](https://github.com/stablyai/orca/pull/93592/checks) | 开放中 | 229,591 | 允许同一主机上的多个工作区共用 Git 并发上限，复用成功获取的目录列表，保留原有默认行为。 |
 | [Apache ECharts #22125](https://github.com/apache/echarts/pull/22125)<br>[原始问题 #12594](https://github.com/apache/echarts/issues/12594) | 开放中 | 68,184 | 刷新数据视图的同时保留未提交编辑。5 个回归测试在原版失败 3 项，补丁版全部通过。[体验编辑器](https://zfen0061-lang.github.io/zh/engineering/#editor) · 等待评审 |
-| [Editor.js #3125](https://github.com/codex-team/editor.js/pull/3125)<br>[原始问题 #2976](https://github.com/codex-team/editor.js/issues/2976) | 开放中 | 32,029 | 跳过隐藏输入框，用第一个实际显示的控件定位工具栏。两个新增场景复现原版问题，修复后 11 项 Cypress 测试通过。 |
-| [MDX #2723](https://github.com/mdx-js/mdx/pull/2723)<br>[原始问题 #2722](https://github.com/mdx-js/mdx/issues/2722) | 开放中 | 19,919 | 编译为函数体时，把 recma 插件追加的导出也纳入最终结果。 |
 
 <details>
-<summary>展开其余 16 个开放 PR</summary>
+<summary>展开其余 18 个开放 PR</summary>
 
 | 项目与原始问题 | 进度 | 上游星数 | 解决的问题与验证 |
 | --- | --- | ---: | --- |
+| [Editor.js #3125](https://github.com/codex-team/editor.js/pull/3125)<br>[原始问题 #2976](https://github.com/codex-team/editor.js/issues/2976) | 开放中 | 32,029 | 跳过隐藏输入框，用第一个实际显示的控件定位工具栏。两个新增场景复现原版问题，修复后 11 项 Cypress 测试通过。 |
+| [MDX #2723](https://github.com/mdx-js/mdx/pull/2723)<br>[原始问题 #2722](https://github.com/mdx-js/mdx/issues/2722) | 开放中 | 19,919 | 编译为函数体时，把 recma 插件追加的导出也纳入最终结果。 |
 | [Spotify Luigi #3559](https://github.com/spotify/luigi/pull/3559)<br>[原始问题 #3036](https://github.com/spotify/luigi/issues/3036)<br>[自动检查](https://github.com/spotify/luigi/pull/3559/checks) | 开放中 | 18,814 | 让 Windows 使用 Python 流式 gzip 并保留原子写入。3 项新增测试通过。[调度器用例](https://github.com/spotify/luigi/actions/runs/52566787316/job/162648089489)在 Python 3.13 上失败。 |
 | [Chartist #1571](https://github.com/chartist-js/chartist/pull/1571)<br>[原始问题 #701](https://github.com/chartist-js/chartist/issues/701) | 开放中 | 13,473 | 为柱状图增加可设置的基线，展示正数低于目标时的差额。 |
 | [AntV G2 #8653](https://github.com/antvis/G2/pull/8653)<br>[原始问题 #5500](https://github.com/antvis/G2/issues/5500) | 开放中 | 12,698 | 柱宽受限时，让堆叠柱之间的连接线贴合实际渲染边缘。 |
@@ -76,7 +78,7 @@
 | [Django Tables 2 #1078](https://github.com/jieter/django-tables2/pull/1078)<br>[原始问题 #908](https://github.com/jieter/django-tables2/issues/908) | 开放中 | 2,004 | 允许表格和列为表头排序链接设置自定义 HTML 属性。 |
 | [Django REST JSON:API #1375](https://github.com/django-json-api/django-rest-framework-json-api/pull/1375)<br>[原始问题 #1236](https://github.com/django-json-api/django-rest-framework-json-api/issues/1236) | 开放中 | 1,254 | 把序列化得到的 StringRelatedField 值用作关联标识，省去重复查询。 |
 | [Advanced Camera Card #3043](https://github.com/dermotduffy/advanced-camera-card/pull/3043)<br>[原始问题 #2638](https://github.com/dermotduffy/advanced-camera-card/issues/2638) | 开放中 | 1,253 | 调整媒体筛选下拉层，让较矮抽屉外的最后一个选项仍可点击。 |
-| [Frictionless #1918](https://github.com/frictionlessdata/frictionless-py/pull/1918)<br>[原始问题 #1849](https://github.com/frictionlessdata/frictionless-py/issues/1849) | 开放中 | 870 | 读写日期字段时保留 0001 等四位年份，避免写回后丢失前导零。 |
+| [Frictionless #1918](https://github.com/frictionlessdata/frictionless-py/pull/1918)<br>[原始问题 #1849](https://github.com/frictionlessdata/frictionless-py/issues/1849) | 开放中 | 871 | 读写日期字段时保留 0001 等四位年份，避免写回后丢失前导零。 |
 
 </details>
 

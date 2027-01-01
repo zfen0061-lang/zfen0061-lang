@@ -2,6 +2,20 @@
 
 [Profile](https://github.com/zfen0061-lang) · [Interactive examples](https://zfen0061-lang.github.io/engineering/) · [中文项目笔记](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/CASES.zh-CN.md)
 
+## Orca · Sorting a Danish price list
+
+**[Merged PR #102036](https://github.com/stablyai/orca/pull/102036)** · TypeScript · 1 Jan 2027 UTC · [My commit on Orca’s main branch](https://github.com/stablyai/orca/commit/6e949022a476edb212372deed2ff0514e56023b8)
+
+In [Orca #102030](https://github.com/stablyai/orca/issues/102030), the price column is marked **ascending**, yet 1,250.50 kroner appears before 75. The period in the Danish currency symbol `kr.` makes the viewer treat the column as text. Recognizing the full symbol lets the existing number parser compare the values.
+
+| Before · A, B, C | After · B, C, A |
+| --- | --- |
+| <img src="art/orca-dkk-before.png" width="425" alt="Price ascending places 1.250,50 kr. before 75,00 kr."> | <img src="art/orca-dkk-after.png" width="425" alt="Price ascending shows 75,00 kr., 900,00 kr., then 1.250,50 kr."> |
+
+I generated three synthetic prices with `Intl.NumberFormat('da-DK', { style: 'currency', currency: 'DKK' })` and used Chromium to sort them in Orca’s `CsvViewer` fixture. Both directions preserved the item and price pairs. The new regression case failed on the original code, then all 13 tests in the inspection suite passed.
+
+During [review](https://github.com/stablyai/orca/pull/102036#discussion_r5118047829), I checked the currency symbols against the Unicode locale data for [Danish](https://github.com/unicode-org/cldr/blob/10396d06bab94d47ec94e06c95cc5d8f7d38ec24/common/main/da.xml#L6307-L6313) and [Swedish](https://github.com/unicode-org/cldr/blob/10396d06bab94d47ec94e06c95cc5d8f7d38ec24/common/main/sv.xml#L8303-L8309). The distinction matters. Treating `kr.` and `kr` as the same currency could sort mixed amounts as if they shared a unit.
+
 ## [Optimus UI · Merged PR #2664](https://github.com/openng-org/optimus-ui/pull/2664) &nbsp; / &nbsp; Angular · 31 Dec 2026
 
 A date picker could slide off either side of a 414 px screen in a right-to-left layout. The [first review](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397) caught a second problem. Repositioning a partially scaled panel during its opening animation could leave a 5.25 px gap even in left-to-right mode.
@@ -48,19 +62,11 @@ In a separate [Windows launch test](https://github.com/stablyai/orca/pull/98997)
 
 Both runs of the isolated ConPTY test completed seven launches with exit code 0. The test exercised the callbacks and shell resolver outside the full Electron app.
 
-OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+-user%3Azfen0061-lang+is%3Amerged&type=pullrequests)
-
-## Orca · Sorting a Danish price list
-
-In [Orca #102030](https://github.com/stablyai/orca/issues/102030), the price column is marked **ascending**, yet 1,250.50 kroner appears before 75. The period in the Danish currency symbol `kr.` makes the viewer treat the column as text. Recognizing the full symbol lets the existing number parser compare the values.
-
-| Before · A, B, C | After · B, C, A |
-| --- | --- |
-| <img src="art/orca-dkk-before.png" width="425" alt="Price ascending places 1.250,50 kr. before 75,00 kr."> | <img src="art/orca-dkk-after.png" width="425" alt="Price ascending shows 75,00 kr., 900,00 kr., then 1.250,50 kr."> |
-
-I generated three synthetic prices with `Intl.NumberFormat('da-DK', { style: 'currency', currency: 'DKK' })` and used Chromium to sort them in Orca’s `CsvViewer` fixture. Both directions preserved the item and price pairs. The new regression case failed on the original code, then all 13 tests in the inspection suite passed.
+[PR #98997](https://github.com/stablyai/orca/pull/98997) covers [the menu issue](https://github.com/stablyai/orca/issues/102066). I checked the menu label against the resolved executable in eleven synthetic folder and host configurations. Four disagreed on the first patch. All eleven agreed after the follow-up. This check stopped at shell resolution.
 
 ## Orca · Finding a skill across languages
+
+[PR #102061](https://github.com/stablyai/orca/pull/102061) · [Review follow-up](https://github.com/stablyai/orca/pull/102061#discussion_r5118135483)
 
 A bot listed a skill with the description “İstanbul team review”, yet a search for `istanbul` returned an empty list. [Issue #102056](https://github.com/stablyai/orca/issues/102056) traces the mismatch to a separate filter in Bots settings. Reusing Orca’s existing text search helpers fixes the match while keeping the original spelling on screen.
 
@@ -69,6 +75,10 @@ A bot listed a skill with the description “İstanbul team review”, yet a sea
 | <img src="art/orca-skills-before.png" width="400" alt="Searching for istanbul shows no matching skills."> | <img src="art/orca-skills-after.png" width="400" alt="The same search finds pr-review with İstanbul in its description."> |
 
 A ten-skill Chromium fixture exposed five missed searches including Turkish text, composed and decomposed accents, Hangul and a curly apostrophe. I also checked that pressing Escape clears the filter, the collapsed list still shows five skills, and a phrase cannot match across two separate fields.
+
+CodeRabbit flagged a case where two combining marks change how the letter I is stored. Searching for one spelling originally found just one of three equivalent descriptions. The revised filter found all three and kept the existing match for `cafe` in decomposed `Café`.
+
+OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+-user%3Azfen0061-lang+is%3Amerged&type=pullrequests)
 
 ## Application verification
 
