@@ -90,6 +90,18 @@ I mounted Orca’s Linear description editor with synthetic text in Chromium, ty
 
 The parser already knows where a link destination ends. Reusing that boundary keeps the path intact while expanding the nearby reference. The regression test failed on the original code. All 148 tests across the reference scanner, Markdown round trips and raw HTML line breaks passed after the change.
 
+## Orca · Reading iteration dates in French
+
+A seven-day iteration starting on 3 April appeared as `4/3 – 4/9` in the French interface. [Orca #102116](https://github.com/stablyai/orca/issues/102116) shows how that range can be read as March to September. Both the table and roadmap use the same header.
+
+| Original French display | With French date order |
+| --- | --- |
+| <img src="art/orca-iteration-before.png" width="425" alt="French table and roadmap show 4/3 to 4/9 and 12/29 to 1/4"> | <img src="art/orca-iteration-after.png" width="425" alt="French headers display 03/04 to 09/04 and 29/12 to 04/01"> |
+
+I switched one mounted header in each layout from English to French and back in Chromium, using synthetic project data. The English labels stayed the same and the French labels changed immediately. The browser stayed in English on Los Angeles time.
+
+GitHub iteration dates represent calendar days. The patch formats both ends in UTC using Orca’s display language. A separate function check matched the expected local date order for 12 locale settings, six date ranges and four system time zones, including a leap day and a year boundary.
+
 OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+-user%3Azfen0061-lang+is%3Amerged&type=pullrequests)
 
 ## Application verification
