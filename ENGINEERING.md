@@ -2,6 +2,24 @@
 
 [Profile](https://github.com/zfen0061-lang) · [Interactive examples](https://zfen0061-lang.github.io/engineering/) · [中文项目笔记](https://github.com/zfen0061-lang/zfen0061-lang/blob/main/CASES.zh-CN.md)
 
+## Orca · Sorting negative amounts in Hebrew exports
+
+**[Merged PR #102187](https://github.com/stablyai/orca/pull/102187)** · TypeScript · 2027-01-01 UTC · [My commit on Orca’s main branch](https://github.com/stablyai/orca/commit/be0e7834eea35c123987e58877b8daea7c50689a)
+
+In [Orca #102175](https://github.com/stablyai/orca/issues/102175), two cells that look like `-5` and `-25` contain an invisible direction mark before the minus sign. `Intl.NumberFormat('he-IL')` adds it to keep the sign on the correct side of the digits. Orca fell back to a text comparison, which put −5 first in ascending order.
+
+| Before · −5 precedes −25 | Change · −25 precedes −5 |
+| --- | --- |
+| <img src="art/orca-rtl-before.png" width="425" alt="Ascending order starts with items A then C"> | <img src="art/orca-rtl-after.png" width="425" alt="Ascending order starts with items C then A"> |
+
+My first change recognized direction marks near the sign and currency symbol. A mark between digits still prevents them from being read as one number.
+
+I checked both sort directions in Orca’s `CsvViewer` with four synthetic rows. Every cell kept its original text, including the marks. Across 86 comparisons with six locale settings and mixed inputs, the number of sorting errors fell from 58 to zero.
+
+[Automated review](https://github.com/stablyai/orca/pull/102187#discussion_r5118434765) caught two more cases. A run of marks could leave one behind, and removing one could expose a leading space before a number. [Neil confirmed](https://github.com/stablyai/orca/pull/102187#discussion_r5118474894) that my follow-up fixed both cases. All 16 inspection tests and 20 additional comparisons passed, including a 60,000-character run between digits.
+
+Neil [extended the fix](https://github.com/stablyai/orca/commit/793f0cf69f5c1395f5cfc4b1ef429de72dc4c7b3) to cover prefix symbols and currency codes. I checked his version against 1,472 pairs of marked and unmarked inputs. Each pair sorted the same way. This comparison checks consistency, including inputs whose punctuation is ambiguous.
+
 ## Orca · Reading iteration dates in French
 
 **[Merged PR #102118](https://github.com/stablyai/orca/pull/102118)** · TypeScript · 1 Jan 2027 UTC · [My commit on Orca’s main branch](https://github.com/stablyai/orca/commit/9adda14a2f9001db3cae7b38c34c66afe0a0be72)
@@ -44,27 +62,11 @@ I generated three synthetic prices with `Intl.NumberFormat('da-DK', { style: 'cu
 
 During [review](https://github.com/stablyai/orca/pull/102036#discussion_r5118047829), I checked the currency symbols against the Unicode locale data for [Danish](https://github.com/unicode-org/cldr/blob/10396d06bab94d47ec94e06c95cc5d8f7d38ec24/common/main/da.xml#L6307-L6313) and [Swedish](https://github.com/unicode-org/cldr/blob/10396d06bab94d47ec94e06c95cc5d8f7d38ec24/common/main/sv.xml#L8303-L8309). The distinction matters. Treating `kr.` and `kr` as the same currency could sort mixed amounts as if they shared a unit.
 
-## Orca · Sorting negative amounts in Hebrew exports
-
-[Reproduction #102175](https://github.com/stablyai/orca/issues/102175) · [Open PR #102187](https://github.com/stablyai/orca/pull/102187) · TypeScript
-
-Two cells that look like `-5` and `-25` contain an invisible direction mark before the minus sign. `Intl.NumberFormat('he-IL')` adds it to keep the sign on the correct side of the digits. Orca fell back to a text comparison, which put −5 first in ascending order.
-
-| Before · −5 precedes −25 | Change · −25 precedes −5 |
-| --- | --- |
-| <img src="art/orca-rtl-before.png" width="425" alt="Ascending order starts with items A then C"> | <img src="art/orca-rtl-after.png" width="425" alt="Ascending order starts with items C then A"> |
-
-The change ignores direction marks at amount boundaries and before a currency symbol or percent sign when sorting. A mark between digits still prevents them from being read as one number.
-
-I checked both sort directions in Orca’s `CsvViewer` with four synthetic rows. Every cell kept its original text, including the marks. Across 86 comparisons with six locale settings and mixed inputs, the number of sorting errors fell from 58 to zero.
-
-[Automated review](https://github.com/stablyai/orca/pull/102187#discussion_r5118434765) caught two more cases. A run of marks could leave one behind, and removing one could expose a leading space before a number. The revision passed all 16 inspection tests and 20 additional comparisons, including a 60,000-character run between digits.
-
 ## Orca · Recovering from a failed folder import
 
 [Original report #101525](https://github.com/stablyai/orca/issues/101525) · [Open PR #102193](https://github.com/stablyai/orca/pull/102193) · TypeScript
 
-The picker returns `web`, `broken`, `api` and `docs`. Orca opens `web` and stops at `broken`. The [existing warning](https://github.com/stablyai/orca/pull/101527) leaves the user guessing which other folders need to be added again.
+In [Orca #101525](https://github.com/stablyai/orca/issues/101525), the picker returns `web`, `broken`, `api` and `docs`. Orca opens `web` and stops at `broken`. The [existing warning](https://github.com/stablyai/orca/pull/101527) leaves the user guessing which other folders need to be added again.
 
 | Before · generic warning | Change · names and selection positions |
 | --- | --- |
@@ -72,7 +74,9 @@ The picker returns `web`, `broken`, `api` and `docs`. Orca opens `web` and stops
 
 The notice lists up to three untried folder names. Their original positions distinguish folders with the same name without exposing their parent paths. The batch still stops at the first failure.
 
-I compared 19 simulated batches, including a 50,000-folder selection and an offline WSL filter. I also ran ten scenarios before and after in Chromium using Orca’s batch handler and notification component. The picker and per-folder results were simulated. English and Chinese notices fit the window.
+[Review](https://github.com/stablyai/orca/pull/102193#discussion_r5118489252) caught an extra count when an earlier folder had already been scanned for individual confirmation. I reproduced the error and limited the count to the untried tail.
+
+I compared 21 simulated batches, including 50,000 folders and an offline WSL filter. In Chromium, I used the real batch handler and notification component with simulated picker and folder results. Ten original scenarios and two review cases passed. I checked the English and Chinese layouts.
 
 ## [Optimus UI · Merged PR #2664](https://github.com/openng-org/optimus-ui/pull/2664) &nbsp; / &nbsp; Angular · 31 Dec 2026
 
