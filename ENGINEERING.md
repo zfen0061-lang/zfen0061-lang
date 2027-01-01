@@ -58,6 +58,20 @@ The change ignores direction marks at amount boundaries and before a currency sy
 
 I checked both sort directions in Orca’s `CsvViewer` with four synthetic rows. Every cell kept its original text, including the marks. The regression failed on the original code and all 15 inspection tests passed with the change. A separate set of 86 comparisons across six locale settings and mixed inputs went from 58 mismatches to zero.
 
+## Orca · Recovering from a failed folder import
+
+[Original report #101525](https://github.com/stablyai/orca/issues/101525) · TypeScript · Local verification
+
+The picker returns `web`, `broken`, `api` and `docs`. Orca opens `web` and stops at `broken`. The [existing warning](https://github.com/stablyai/orca/pull/101527) leaves the user guessing which other folders need to be added again.
+
+| Before · generic warning | Change · names and selection positions |
+| --- | --- |
+| <img src="art/orca-folders-before.png" width="425" alt="The warning below the four example folders says some were skipped"> | <img src="art/orca-folders-after.png" width="425" alt="The warning names number 3, api, and number 4, docs"> |
+
+The notice lists up to three untried folder names. Their original positions distinguish folders with the same name without exposing their parent paths. The batch still stops at the first failure.
+
+I compared 19 simulated batches, including a 50,000-folder selection and an offline WSL filter. I also ran ten scenarios before and after in Chromium using Orca’s batch handler and notification component. The picker and per-folder results were simulated. English and Chinese notices fit the window.
+
 ## [Optimus UI · Merged PR #2664](https://github.com/openng-org/optimus-ui/pull/2664) &nbsp; / &nbsp; Angular · 31 Dec 2026
 
 A date picker could slide off either side of a 414 px screen in a right-to-left layout. The [first review](https://github.com/openng-org/optimus-ui/pull/2664#issuecomment-8198686397) caught a second problem. Repositioning a partially scaled panel during its opening animation could leave a 5.25 px gap even in left-to-right mode.
