@@ -106,9 +106,11 @@
 
 <a href="https://zfen0061-lang.github.io/zh/projects/knowledgeops-ai/#example"><img align="right" width="22%" src="./art/knowledgeops-ai.svg" alt="回查一个单季数字的两份来源"></a>
 
-**MySQL 8.4 · Chroma · LlamaIndex · SQLAlchemy · FastEmbed**
+**MySQL 8.4 · Chroma · LlamaIndex · SQLAlchemy · FastEmbed · PyMuPDF**
 
 **财报只披露了累计现金流，问单季数字时，该引用哪一份？** 我在 Kotaemon 基础上接入 A 股公告与美股 SEC EDGAR，支持同一市场最多四家公司对齐报告期。用中文提问后，可以查到英文原文。遇到累计值相减才能得到的单季数字，界面标明推算过程，保留两份报告。
+
+季报里，三个月营收和六个月累计营收可能写着同一个截止日。实验性表格索引把金额与报告期、覆盖时长和披露单位一起保存。解析 PDF 时还记录页码、表格位置和行号，方便回查原文。
 
 MySQL 全文检索和 Chroma 语义检索分别找候选，用 RRF 融合排名，再按需交给 Cross-Encoder 重排。**两轮 MySQL 8.4 迁移**都核对了五份 SEC 文件中的 7,636 条索引关系、3,818 个文本块和 1,751 条财务事实，复用已有向量。加入表格证据后，历史题集前五条命中从 32/36 升到 34/36。换到另五家公司，两版同为 11/24，仍需继续优化。
 
@@ -144,11 +146,13 @@ MySQL 全文检索和 Chroma 语义检索分别找候选，用 RRF 融合排名�
 
 <a href="https://zfen0061-lang.github.io/zh/projects/job-gap-agent/#example"><img align="right" width="22%" src="./art/job-gap-agent.svg" alt="逐条核对岗位与经历"></a>
 
-**LangGraph · Pydantic · Flask · Playwright · Chrome Extension**
+**LangGraph · Pydantic · Flask · Playwright · Chrome Extension · Windows OCR**
 
 **同一个项目写进不同岗位的简历，哪些能力有证据，哪些还要补？** 一次北森招聘采样覆盖 **515 个企业门户、8,715 条去重职位标题**。标题只作为找岗线索。拿到职位正文后，系统从技能、项目、专业、硬性资格、偏好和迁移能力六个维度对照本人经历，改写建议保留原文依据。
 
 10 个 LangGraph 节点保存检查点和输入指纹，避免恢复任务时串用另一份简历。支持导出 PDF 和 Word，提供八类模拟面试和逐题追问。BOSS 直聘一键投递入口负责打开专用浏览器和扩展。由本人登录、选岗、预览招呼语并确认沟通，不自动附加简历。登录后的流程在模拟会话中验证。
+
+群里只发了招聘截图时，Windows OCR 在本机提取文字。求职者可以对照原图核对薪资、班次和地点，修改识别结果后再做岗位匹配。导入 PDF 简历需要文件带有文字层。
 
 [逐条核对岗位与经历](https://zfen0061-lang.github.io/zh/projects/job-gap-agent/#example) &nbsp; · &nbsp; [🔒 源码私有](https://zfen0061-lang.github.io/zh/projects/job-gap-agent/#repository)
 

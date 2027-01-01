@@ -106,9 +106,11 @@ Each group is sorted by upstream stars. “In review” counts open PRs labeled 
 
 <a href="https://zfen0061-lang.github.io/projects/knowledgeops-ai/#example"><img align="right" width="22%" src="./art/knowledgeops-ai.svg" alt="Trace a figure to its sources"></a>
 
-**MySQL 8.4 · Chroma · LlamaIndex · SQLAlchemy · FastEmbed**
+**MySQL 8.4 · Chroma · LlamaIndex · SQLAlchemy · FastEmbed · PyMuPDF**
 
 **One quarterly figure can depend on two different filings.** I extended Kotaemon to compare Chinese and US disclosures, combine full-text and semantic search, and keep both citations when a quarter is derived by subtraction. Two migrations to MySQL reconciled **7,636 index relationships, 3,818 text chunks and 1,751 financial facts** across five SEC filings without re-embedding them.
+
+Three-month and six-month revenue can share the same end date. My experimental table index keeps each amount with its reporting period, duration and unit. For PDFs, it also records the page, table and row so a reader can check the source.
 
 [Trace a figure to its sources](https://zfen0061-lang.github.io/projects/knowledgeops-ai/#example) &nbsp; · &nbsp; [🔒 Private code](https://zfen0061-lang.github.io/projects/knowledgeops-ai/#repository)
 
@@ -136,9 +138,11 @@ Each group is sorted by upstream stars. “In review” counts open PRs labeled 
 
 <a href="https://zfen0061-lang.github.io/projects/job-gap-agent/#example"><img align="right" width="22%" src="./art/job-gap-agent.svg" alt="Check three requirements"></a>
 
-**LangGraph · Pydantic · Flask · Playwright · Chrome Extension**
+**LangGraph · Pydantic · Flask · Playwright · Chrome Extension · Windows OCR**
 
 **Which résumé claim can the applicant defend in an interview?** A ten-node workflow compares six dimensions of a job description with confirmed experience, drafts a role-specific résumé and prepares follow-up questions. One snapshot covered **515 employer portals and 8,715 distinct job titles**. The BOSS Zhipin assistant lets the applicant select roles and review each greeting before contact.
+
+When a job ad arrives as a screenshot, Windows OCR extracts editable text on the device. Applicants can check pay, shifts and location against the image before matching. PDF résumés need a text layer.
 
 [Check three requirements](https://zfen0061-lang.github.io/projects/job-gap-agent/#example) &nbsp; · &nbsp; [🔒 Private code](https://zfen0061-lang.github.io/projects/job-gap-agent/#repository)
 
