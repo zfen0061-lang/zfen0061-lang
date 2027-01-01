@@ -50,6 +50,16 @@ Both runs of the isolated ConPTY test completed seven launches with exit code 0.
 
 OpenAI Codex assisted with the code and tests for these contributions. [View merged pull requests](https://github.com/search?q=is%3Apr+author%3Azfen0061-lang+is%3Apublic+-user%3Azfen0061-lang+is%3Amerged&type=pullrequests)
 
+## Orca · Sorting a Danish price list
+
+In [Orca #102030](https://github.com/stablyai/orca/issues/102030), the price column is marked **ascending**, yet 1,250.50 kroner appears before 75. The period in the Danish currency symbol `kr.` makes the viewer treat the column as text. Recognizing the full symbol lets the existing number parser compare the values.
+
+| Before · A, B, C | After · B, C, A |
+| --- | --- |
+| <img src="art/orca-dkk-before.png" width="425" alt="Price ascending places 1.250,50 kr. before 75,00 kr."> | <img src="art/orca-dkk-after.png" width="425" alt="Price ascending shows 75,00 kr., 900,00 kr., then 1.250,50 kr."> |
+
+I generated three synthetic prices with `Intl.NumberFormat('da-DK', { style: 'currency', currency: 'DKK' })` and used Chromium to sort them in Orca’s `CsvViewer` fixture. Both directions preserved the item and price pairs. The new regression case failed on the original code, then all 13 tests in the inspection suite passed.
+
 ## Application verification
 
 **[Certificate Admin Console](https://github.com/zfen0061-lang/certificate-admin-console)** · FastAPI, React, SQLAlchemy Core
