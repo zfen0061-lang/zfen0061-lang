@@ -60,6 +60,16 @@ In [Orca #102030](https://github.com/stablyai/orca/issues/102030), the price col
 
 I generated three synthetic prices with `Intl.NumberFormat('da-DK', { style: 'currency', currency: 'DKK' })` and used Chromium to sort them in Orca’s `CsvViewer` fixture. Both directions preserved the item and price pairs. The new regression case failed on the original code, then all 13 tests in the inspection suite passed.
 
+## Orca · Finding a skill across languages
+
+A bot listed a skill with the description “İstanbul team review”, yet a search for `istanbul` returned an empty list. [Issue #102056](https://github.com/stablyai/orca/issues/102056) traces the mismatch to a separate filter in Bots settings. Reusing Orca’s existing text search helpers fixes the match while keeping the original spelling on screen.
+
+| Before | After |
+| --- | --- |
+| <img src="art/orca-skills-before.png" width="400" alt="Searching for istanbul shows no matching skills."> | <img src="art/orca-skills-after.png" width="400" alt="The same search finds pr-review with İstanbul in its description."> |
+
+A ten-skill Chromium fixture exposed five missed searches including Turkish text, composed and decomposed accents, Hangul and a curly apostrophe. I also checked that pressing Escape clears the filter, the collapsed list still shows five skills, and a phrase cannot match across two separate fields.
+
 ## Application verification
 
 **[Certificate Admin Console](https://github.com/zfen0061-lang/certificate-admin-console)** · FastAPI, React, SQLAlchemy Core
